@@ -25,3 +25,6 @@ Open http://localhost:3000.
 - Configure the production domain and deploy on Vercel.
 
 The current enquiry form is intentionally disabled until a real, verified submission endpoint is configured. No customer data is currently collected or stored.
+
+## Vercel
+This repository is a Next.js App Router project. Set the Vercel framework preset to **Next.js** and leave the output directory on automatic detection (do not set it to `public`).
