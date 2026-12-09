@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, ShieldCheck, FileCheck2, Globe2, GraduationCap, Plane, ClipboardCheck, CircleHelp, Mail, CheckCircle2, Compass, BookOpen, Landmark } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShieldCheck, FileCheck2, Globe2, GraduationCap, Plane, ClipboardCheck, Mail, BookOpen } from "lucide-react";
 
 const visaServices = [
   { number: "01", title: "USA B1/B2 Visitor Visa", image: "photo-1485738422979-f5c462d49f74", text: "General information about temporary tourism and permitted business-visitor application steps, supporting information and interview preparation.", icon: ShieldCheck, detail: "Understand the general visitor-visa process, prepare a personal checklist and review official application guidance before taking the next step." },
