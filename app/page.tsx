@@ -8,12 +8,12 @@ const destinations = [
 ];
 
 const services = [
-  { number: "01", title: "Visa assistance", description: "Understand destination requirements and get guided support for your travel documentation.", icon: ShieldCheck },
-  { number: "02", title: "USA visa assistance", description: "Guidance for US visitor and business-visitor visa applications, document preparation and interview readiness. Decisions remain with the US authorities.", icon: ShieldCheck },
-  { number: "03", title: "B2B travel partnerships", description: "A dedicated travel support option for agents, businesses and corporate partners seeking dependable booking assistance.", icon: Globe2 },
-  { number: "04", title: "Holiday packages", description: "Thoughtfully planned escapes, from quick getaways to once-in-a-lifetime journeys.", icon: Compass },
-  { number: "05", title: "Flights", description: "Share your route and travel dates. Our team can help you explore suitable flight options.", icon: Plane },
-  { number: "06", title: "Hotels & stays", description: "Find a stay that fits your itinerary, preferences and travel style.", icon: Globe2 },
+  { number: "01", title: "International visa assistance", description: "Get organised with destination-specific visa information, application checklists and document-preparation guidance for international travel. Requirements vary by nationality, destination and travel purpose.", icon: ShieldCheck },
+  { number: "02", title: "USA B1/B2 & F1 visa guidance", description: "Understand the general steps for US visitor and business-visitor (B1/B2) applications or student (F1) visa processes, including application information, document organisation and interview preparation. The US authorities make every visa decision.", icon: ShieldCheck },
+  { number: "03", title: "B2B travel agent partnerships", description: "Explore travel coordination support for travel agents, sub-agents, tour operators and corporate teams, including flight, hotel and holiday-package enquiries.", icon: Globe2 },
+  { number: "04", title: "Domestic & international holiday packages", description: "Discover customisable holiday ideas for family holidays, couple getaways, group tours, beach breaks, cultural trips and scenic escapes. Itineraries and prices are confirmed after enquiry.", icon: Compass },
+  { number: "05", title: "Flight booking assistance", description: "Plan domestic and international air travel by sharing your route, preferred dates and passenger requirements. Flight options, fares and availability are subject to confirmation.", icon: Plane },
+  { number: "06", title: "Hotel & accommodation assistance", description: "Explore hotel and accommodation options for leisure trips, family holidays, business travel and group itineraries, based on your destination, budget and preferences.", icon: Globe2 },
 ];
 
 const packages = [
@@ -37,7 +37,7 @@ export default function Home() {
       <header className="site-header">
         <Wordmark />
         <nav className="desktop-nav" aria-label="Main navigation">
-          <a href="/visa">Visa assistance</a><a href="/b2b">B2B partners</a><a href="#services">Our services</a><a href="/visa">Visa assistance</a><a href="/b2b">B2B partners</a><a href="#destinations">Destinations</a><a href="#packages">Holiday packages</a><a href="#about">About us</a>
+          <a href="#services">Our services</a><a href="#destinations">Destinations</a><a href="#packages">Holiday packages</a><a href="#about">About us</a><a href="/visa">Visa assistance</a><a href="/b2b">B2B partnerships</a>
         </nav>
         <a className="header-cta" href="/visa">Visa & B2B support <ArrowUpRight size={15} /></a>
         <a className="mobile-menu" href="#services" aria-label="Jump to services"><Menu /></a>
@@ -91,7 +91,31 @@ export default function Home() {
         <div className="contact-panel"><div className="panel-heading"><span>YOUR JOURNEY STARTS HERE</span><span>01 — 04</span></div><form action="https://formsubmit.co/" method="POST"><label>Your name<input name="name" placeholder="How should we address you?" required /></label><label>Email address<input name="email" type="email" placeholder="you@example.com" required /></label><label>What can we help you with?<select name="service" defaultValue="" required><option value="" disabled>Select a service</option><option>General visa assistance</option><option>USA visitor visa (B1/B2) assistance</option><option>USA business visa guidance</option><option>B2B travel partnership</option><option>Holiday package</option><option>Flight enquiry</option><option>Hotel enquiry</option><option>Something else</option></select></label><label>Where would you like to go?<input name="destination" placeholder="Your dream destination" /></label><label>A little more about your plans<textarea name="message" rows={3} placeholder="Travel dates, number of travellers or questions..." /></label><p className="form-note">Enquiries are not being submitted yet. A verified business email, privacy notice and secure form endpoint must be configured before launch. Do not enter passport numbers, identity documents or payment details here.</p><button className="button button-dark form-button" type="button" disabled>Enquiry form not active yet <ArrowUpRight size={16} /></button></form></div>
       </section>
 
-      <section className="closing-quote"><Photo id="photo-1464822759023-fed622ff2c3b" /><div className="closing-overlay" /><div className="closing-content"><span className="eyebrow eyebrow-light">THE WORLD IS A BIG PLACE</span><h2>Make room for<br /><em>the extraordinary.</em></h2><a className="button button-gold" href="#contact">Let’s plan your journey <ArrowUpRight size={16} /></a></div></section>
+
+      <section className="section-wrap services-section" aria-labelledby="travel-support-heading">
+        <div className="section-heading"><div><span className="eyebrow">YOUR TRAVEL PLANNING RESOURCE</span><h2 id="travel-support-heading">Travel support for<br /><em>every kind of journey.</em></h2></div><p>Flyamor Travel Solutions brings travel planning and documentation guidance together, helping travellers and travel partners understand their options before they set off.</p></div>
+        <div className="seo-copy">
+          <h3>International travel and visa assistance</h3>
+          <p>Planning an overseas trip often involves more than choosing a destination. Travellers may need to understand entry rules, visa categories, application steps, travel dates and supporting documents. Flyamor provides general visa-process information and organised application-preparation assistance for a range of destinations. The exact requirements depend on your passport, destination, reason for travel and current government rules. Always check the relevant official immigration or consular website before applying.</p>
+          <h3>USA visitor, business visitor and student visa guidance</h3>
+          <p>For travellers considering the United States, Flyamor can explain the general application journey for B1/B2 visitor visas and F1 student visas. B1/B2 is intended for permitted temporary business-visitor or tourism activities; it is not a work or student visa. F1 is the student visa category for eligible academic study. The appropriate category depends on the applicant’s real purpose and circumstances. We do not issue visas, make eligibility decisions or guarantee an appointment or approval.</p>
+          <h3>Holiday packages, flights and hotel planning</h3>
+          <p>Whether you are considering a relaxing island holiday, a city break, a family vacation, a cultural itinerary or a scenic international tour, share your travel preferences with our team. We can discuss holiday-package ideas, flight enquiries and hotel accommodation requirements. Final itineraries, supplier availability, inclusions, fares and prices are confirmed separately before any booking is made.</p>
+          <h3>B2B travel services for agents and businesses</h3>
+          <p>Flyamor also welcomes enquiries from travel agents, sub-agents, tour operators and corporate travel teams. Potential areas of collaboration include flight and hotel coordination, holiday-package enquiries and general visa-documentation support. Partnership scope, responsibilities, commercial terms and service timelines must be agreed in writing.</p>
+          <h3>Why choose Flyamor Travel Solutions?</h3>
+          <p>Our approach is centred on clear communication, practical travel information and support shaped around each enquiry. We aim to help travellers understand the next steps, compare suitable options and organise their plans with greater confidence. We encourage customers to verify important travel and immigration information with official sources and to review all booking details before confirming.</p>
+          <h3>Frequently asked questions</h3>
+          <div className="seo-faq">
+            <h4>Does Flyamor guarantee visa approval?</h4><p>No. Visa decisions are made only by the relevant government authority. Flyamor does not guarantee approval, appointments or processing times.</p>
+            <h4>Can Flyamor help with USA B1/B2 and F1 visa processes?</h4><p>We provide general process information and application-preparation guidance. Applicants should confirm the correct category and current instructions through the official US Department of State website.</p>
+            <h4>Can I enquire about flights, hotels and holiday packages together?</h4><p>Yes. You can describe your destination, dates and travel preferences in one enquiry. Availability and final pricing are confirmed separately.</p>
+            <h4>Does Flyamor work with travel agents?</h4><p>Yes. Travel agents, tour operators and corporate teams can enquire about possible B2B coordination and partnership arrangements.</p>
+            <h4>Is Flyamor an embassy or government visa office?</h4><p>No. Flyamor is an independent travel assistance service and is not affiliated with any embassy, consulate or government department.</p>
+          </div>
+        </div>
+      </section>
+\n      <section className="closing-quote"><Photo id="photo-1464822759023-fed622ff2c3b" /><div className="closing-overlay" /><div className="closing-content"><span className="eyebrow eyebrow-light">THE WORLD IS A BIG PLACE</span><h2>Make room for<br /><em>the extraordinary.</em></h2><a className="button button-gold" href="#contact">Let’s plan your journey <ArrowUpRight size={16} /></a></div></section>
 
       <footer className="footer"><div className="footer-main"><div className="footer-brand"><Wordmark light /><p>Thoughtful travel and visa assistance for journeys worth remembering.</p></div><div className="footer-column"><span>EXPLORE</span><a href="#services">Our services</a><a href="#destinations">Destinations</a><a href="#packages">Holiday packages</a></div><div className="footer-column"><span>FLYAMOR</span><a href="#about">About us</a><a href="#contact">Contact</a><a href="#contact">Make an enquiry</a></div><div className="footer-column"><span>GET IN TOUCH</span><p>Business contact details<br />will be added before launch.</p><div className="socials"><a href="#contact" aria-label="Instagram"><Instagram size={17} /></a><a href="#contact" aria-label="Facebook"><Facebook size={17} /></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Flyamor Travel Solutions. All rights reserved.</span><span>DISCOVER. DREAM. DEPART.</span></div></footer>
     </main>
