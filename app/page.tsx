@@ -57,8 +57,8 @@ export default function Home() {
       </section>
 
       <section className="intro section-wrap" id="about">
-        <div className="intro-label"><span className="eyebrow">A MORE CONSIDERED WAY TO TRAVEL</span><span className="line" /></div>
-        <div className="intro-copy"><h2>Big journeys begin<br />with <em>small details.</em></h2><p>Travel should open up the world, not overwhelm you with the planning. Flyamor brings visa assistance and travel services together, with thoughtful guidance at every step.</p><a className="text-link" href="#services">Get to know our services <ArrowRight size={16} /></a></div>
+        <div className="intro-label"><span className="eyebrow">ABOUT FLYAMOR · A MORE CONSIDERED WAY TO TRAVEL</span><span className="line" /></div>
+        <div className="intro-copy"><h2>About Flyamor.<br />Big journeys begin<br />with <em>small details.</em></h2><p>Travel should open up the world, not overwhelm you with the planning. Flyamor brings visa assistance and travel services together, with thoughtful guidance at every step.</p><a className="text-link" href="#services">Get to know our services <ArrowRight size={16} /></a></div>
         <div className="intro-note"><Globe2 size={27} /><span>Made for curious minds<br />and meaningful journeys.</span></div>
       </section>
 
@@ -77,7 +77,7 @@ export default function Home() {
 
       <section className="packages-section section-wrap" id="packages">
         <div className="section-heading"><div><span className="eyebrow">TRAVEL, THOUGHTFULLY PLANNED</span><h2>Find your kind<br />of <em>getaway.</em></h2></div><p>Explore a few journey ideas. Every itinerary can be discussed and tailored to your preferences.</p></div>
-        <div className="package-grid">{packages.map((item) => <article className="package-card" key={item.title}><div className="package-image"><Photo id={item.image} /><span>{item.label}</span></div><div className="package-details"><div className="package-meta"><span><Clock3 size={13} /> {item.duration}</span><span>{item.price}</span></div><h3>{item.title}</h3><a href="#contact" className="text-link">Enquire about this trip <ArrowRight size={15} /></a></div></article>)}</div>
+        <div className="package-grid">{packages.map((item) => <article className="package-card" key={item.title} tabIndex={0} aria-label={`${item.title} travel package idea`}><div className="package-card-inner"><div className="package-card-face package-card-front"><div className="package-image"><Photo id={item.image} /><span>{item.label}</span></div><div className="package-details"><div className="package-meta"><span><Clock3 size={13} /> {item.duration}</span><span>{item.price}</span></div><h3>{item.title}</h3><span className="flip-hint">Hover or tap to discover <ArrowRight size={13}/></span></div></div><div className="package-card-face package-card-back"><span className="eyebrow">A FLYAMOR JOURNEY IDEA</span><h3>{item.title}</h3><p>Discover a thoughtfully planned {item.label.toLowerCase()} with travel details discussed around your dates, interests and preferences.</p><p className="flip-duration"><Clock3 size={14}/> {item.duration}</p><a href="#contact" className="button button-gold">Enquire about this trip <ArrowUpRight size={15}/></a><span className="flip-back-note">Illustrative package · Final details confirmed after enquiry</span></div></div></article>)}</div>
         <p className="disclaimer">Package ideas are illustrative. Final availability, inclusions and pricing are confirmed after enquiry.</p>
       </section>
 
