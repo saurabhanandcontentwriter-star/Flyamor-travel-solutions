@@ -1,12 +1,12 @@
 import { ArrowRight, ArrowUpRight, ShieldCheck, FileCheck2, Globe2, GraduationCap, Plane, ClipboardCheck, CircleHelp, Mail, Menu } from "lucide-react";
 
 const visaServices = [
-  { number: "01", title: "USA B1/B2 Visitor Visa", text: "General information about temporary tourism and permitted business-visitor application steps, supporting information and interview preparation.", icon: ShieldCheck },
-  { number: "02", title: "USA F1 Student Visa", text: "Understand the student visa process, study-related application steps and the role of your school documents.", icon: GraduationCap },
-  { number: "03", title: "UK Visa Guidance", text: "Explore general visitor and other UK visa route information, application steps and official requirement checklists.", icon: Globe2 },
-  { number: "04", title: "Schengen Visa Guidance", text: "Understand short-stay Schengen application basics, destination rules, travel purpose and supporting-document categories.", icon: Plane },
-  { number: "05", title: "Canada & Australia", text: "Get oriented with official visitor and study visa information and the application processes for these destinations.", icon: Globe2 },
-  { number: "06", title: "UAE & Other Destinations", text: "Destination-specific process information for the UAE and other countries, subject to current official rules.", icon: FileCheck2 },
+  { number: "01", title: "USA B1/B2 Visitor Visa", image: "photo-1485738422979-f5c462d49f74", text: "General information about temporary tourism and permitted business-visitor application steps, supporting information and interview preparation.", icon: ShieldCheck },
+  { number: "02", title: "USA F1 Student Visa", image: "photo-1519452635265-7b1fbfd1e4e0", text: "Understand the student visa process, study-related application steps and the role of your school documents.", icon: GraduationCap },
+  { number: "03", title: "UK Visa Guidance", image: "photo-1513635269975-59663e0ac1ad", text: "Explore general visitor and other UK visa route information, application steps and official requirement checklists.", icon: Globe2 },
+  { number: "04", title: "Schengen Visa Guidance", image: "photo-1511739001486-6bfe10ce785f", text: "Understand short-stay Schengen application basics, destination rules, travel purpose and supporting-document categories.", icon: Plane },
+  { number: "05", title: "Canada & Australia", image: "photo-1503614472-8c93d56cd938", text: "Get oriented with official visitor and study visa information and the application processes for these destinations.", icon: Globe2 },
+  { number: "06", title: "UAE & Other Destinations", image: "photo-1512453979798-5ea266f8880c", text: "Destination-specific process information for the UAE and other countries, subject to current official rules.", icon: FileCheck2 },
 ];
 
 const destinations = ["United States", "United Kingdom", "Schengen Area", "Canada", "Australia", "United Arab Emirates", "New Zealand", "Asia-Pacific & other destinations"];
@@ -43,12 +43,12 @@ export default function Home() {
     <section className="visa-about" id="about">
       <div><span className="visa-kicker">ABOUT FLYAMOR</span><span className="visa-rule"/></div>
       <div><h2>Visa guidance with<br/><em>a human perspective.</em></h2><p>Flyamor Travel Solutions is focused on helping people understand general visa processes and organise the information they may need before applying. Our aim is to make complex steps easier to follow through clear explanations, practical checklists and responsible guidance.</p><p>We are an independent assistance service—not an embassy, consulate, immigration authority or law firm.</p></div>
-      <div className="visa-about-mark"><ShieldCheck size={32}/><span>Clear information.<br/>Responsible guidance.</span></div>
+      <div className="visa-about-mark" role="img" aria-label="Flyamor visa guidance and support"><div><ShieldCheck size={32}/><span>FLYAMOR APPROACH</span><strong>Clear information.<br/>Responsible guidance.</strong></div></div>
     </section>
 
     <section className="visa-services" id="services">
       <div className="visa-section-head"><div><span className="visa-kicker">HOW WE CAN HELP</span><h2>Visa assistance<br/><em>by destination.</em></h2></div><p>Explore general visa-process information for popular destinations. The right route and requirements depend on your passport, travel purpose and current government rules.</p></div>
-      <div className="visa-service-grid">{visaServices.map(({number,title,text,icon:Icon})=><article className="visa-service-card" key={number}><div className="visa-card-top"><span>{number}</span><Icon size={25}/></div><h3>{title}</h3><p>{text}</p><a href="#contact">Learn about the process <ArrowUpRight size={14}/></a></article>)}</div>
+      <div className="visa-service-grid">{visaServices.map(({number,title,text,icon:Icon,image})=><article className="visa-service-card" key={number} tabIndex={0} aria-label={`${title}. Focus or hover to see more information.`}><div className="visa-service-card-inner"><div className="visa-service-face visa-service-front"><div className="visa-card-image" style={{backgroundImage:`url(https://images.unsplash.com/${image}?auto=format&fit=crop&w=900&q=85)`}}/><div className="visa-card-content"><div className="visa-card-top"><span>{number}</span><Icon size={25}/></div><h3>{title}</h3><p>{text}</p><span className="visa-flip-hint">Hover to discover <ArrowUpRight size={13}/></span></div></div><div className="visa-service-face visa-service-back" style={{backgroundImage:`linear-gradient(180deg,rgba(8,29,39,.15),rgba(8,29,39,.92)),url(https://images.unsplash.com/${image}?auto=format&fit=crop&w=1000&q=85)`}}><span className="visa-back-number">{number} / VISA GUIDANCE</span><Icon size={30}/><h3>{title}</h3><p>{text}</p><a href="#contact">Ask about this visa process <ArrowUpRight size={14}/></a></div></div></article>)}</div>
     </section>
 
     <section className="visa-destinations" id="destinations">
