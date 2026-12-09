@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Flyamor Travel Solutions | Discover. Dream. Depart.",
+  title: "Flyamor Travel Solutions | Visa Assistance, Flights & Holiday Packages",
   description:
-    "Explore destinations, discover holiday experiences and get expert visa assistance with Flyamor Travel Solutions.",
+    "Flyamor Travel Solutions offers international visa assistance, USA B1/B2 and F1 visa process guidance, holiday packages, flight and hotel enquiries, and B2B travel support for agents and businesses.",
   metadataBase: new URL("https://flyamor-travel-solutions.vercel.app"),
   openGraph: {
     title: "Flyamor Travel Solutions",
-    description: "Your journey begins with a dream.",
+    description: "International travel planning, visa-process guidance, holiday packages, flights, hotels and B2B travel partnerships.",
     type: "website",
   },
 };
