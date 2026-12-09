@@ -9,7 +9,16 @@ const visaServices = [
   { number: "06", title: "UAE & Other Destinations", image: "photo-1512453979798-5ea266f8880c", text: "Destination-specific process information for the UAE and other countries, subject to current official rules.", icon: FileCheck2 },
 ];
 
-const destinations = ["United States", "United Kingdom", "Schengen Area", "Canada", "Australia", "United Arab Emirates", "New Zealand", "Asia-Pacific & other destinations"];
+const destinations = [
+  { name: "United States", description: "Explore general information about temporary visitor visa routes such as B1/B2, and student visa guidance such as F1. The correct category depends on your actual purpose and circumstances. Check current instructions with the US Department of State.", link: "https://travel.state.gov/content/travel/en/us-visas.html" },
+  { name: "United Kingdom", description: "Learn about UK Standard Visitor visa information and other available immigration routes. Eligibility, supporting evidence and application steps depend on the route you are applying under. Check the official UK government guidance.", link: "https://www.gov.uk/browse/visas-immigration" },
+  { name: "Schengen Area", description: "Understand short-stay Schengen visa basics for visits of up to 90 days in any 180-day period, where applicable. The country responsible for your application depends on your main destination and travel plan. Confirm the rules with official EU guidance and the relevant consulate.", link: "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/visa-policy_en" },
+  { name: "Canada", description: "Explore official information about visitor visas, study permits and other Canadian immigration pathways. The document or permission you need depends on your nationality, travel purpose and individual situation.", link: "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html" },
+  { name: "Australia", description: "Review visitor, student and other visa options through the Australian Department of Home Affairs. Visa subclasses, eligibility and evidence requirements vary by purpose and applicant circumstances.", link: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing" },
+  { name: "United Arab Emirates", description: "Find general UAE entry-permit and visa information, including visitor-related requirements. Rules may depend on nationality, travel purpose and the relevant UAE authority or airline channel.", link: "https://u.ae/en/information-and-services/visa-and-emirates-id" },
+  { name: "New Zealand", description: "Explore visitor and student visa information, including application steps and evidence requirements. The correct visa depends on the purpose and length of your stay.", link: "https://www.immigration.govt.nz/new-zealand-visas" },
+  { name: "Asia-Pacific & other destinations", description: "Visa rules differ widely across Asia-Pacific and other regions. Check the destination country's official immigration website or embassy for entry rules, transit requirements and current application instructions before making travel plans.", link: "https://www.iatatravelcentre.com/" }
+];
 const steps = [
   ["01", "Understand your purpose", "Start with your destination, nationality and genuine reason for travel. The correct visa category depends on your individual circumstances."],
   ["02", "Review official requirements", "Use the relevant government website to check current eligibility rules, forms, fees, supporting documents and appointment instructions."],
@@ -53,7 +62,7 @@ export default function Home() {
 
     <section className="visa-destinations" id="destinations">
       <div className="visa-section-head visa-section-head-light"><div><span className="visa-kicker">DESTINATIONS WE COVER</span><h2>One place to start.<br/><em>Many routes to explore.</em></h2></div><p>Visa requirements can change. Always verify the latest application instructions with the official government or immigration authority for your destination.</p></div>
-      <div className="visa-destination-list">{destinations.map((name,i)=><div key={name}><span>0{i+1}</span><strong>{name}</strong><ArrowUpRight size={17}/></div>)}</div>
+      <div className="visa-destination-list">{destinations.map((destination,i)=><details className="visa-destination-item" key={destination.name}><summary><span className="visa-destination-number">0{i+1}</span><strong>{destination.name}</strong><span className="visa-destination-arrow"><ArrowUpRight size={17}/></span></summary><div className="visa-destination-detail"><p>{destination.description}</p><a href={destination.link} target="_blank" rel="noreferrer">View official visa information <ArrowUpRight size={13}/></a></div></details>)}</div>
     </section>
 
     <section className="visa-process" id="process">
