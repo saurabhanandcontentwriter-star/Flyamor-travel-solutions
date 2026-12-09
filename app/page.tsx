@@ -30,12 +30,12 @@ export default function Home() {
   return <main className="visa-site" id="top">
     <div className="visa-announcement">INDEPENDENT VISA PROCESS GUIDANCE · CLEAR INFORMATION, RESPONSIBLE SUPPORT</div>
     <header className="visa-header">
-      <a className="visa-wordmark" href="#top">FLYAMOR<span>VISA ASSISTANCE</span></a>
+      <a className="visa-wordmark" href="/">FLYAMOR<span>VISA ASSISTANCE</span></a>
       <nav aria-label="Main navigation">
-        <a href="#services">Visa services</a><a href="#destinations">Destinations</a><a href="#process">Our process</a><a href="#about">About us</a><a href="#faq">FAQs</a>
+        <a href="/services">Visa services</a><a href="/destinations">Destinations</a><a href="/process">Our process</a><a href="/about">About us</a><a href="/faq">FAQs</a>
       </nav>
-      <a className="visa-header-cta" href="#contact">Visa enquiry <ArrowUpRight size={15}/></a>
-      <a className="visa-mobile-menu" href="#services" aria-label="Jump to visa services"><Menu/></a>
+      <a className="visa-header-cta" href="/contact">Visa enquiry <ArrowUpRight size={15}/></a>
+      <a className="visa-mobile-menu" href="/services" aria-label="Jump to visa services"><Menu/></a>
     </header>
 
     <section className="visa-home-hero">
@@ -44,7 +44,7 @@ export default function Home() {
         <span className="visa-kicker">YOUR VISA JOURNEY, MADE CLEARER</span>
         <h1>Move forward<br/>with <em>clarity.</em></h1>
         <p>Understand visa categories, organise your application information and prepare for the next step with clear, destination-focused guidance.</p>
-        <div className="visa-hero-actions"><a className="visa-btn visa-btn-gold" href="#services">Explore visa services <ArrowUpRight size={16}/></a><a className="visa-hero-link" href="#process">How the process works <ArrowRight size={15}/></a></div>
+        <div className="visa-hero-actions"><a className="visa-btn visa-btn-gold" href="/services">Explore visa services <ArrowUpRight size={16}/></a><a className="visa-hero-link" href="/process">How the process works <ArrowRight size={15}/></a></div>
       </div>
       <div className="visa-hero-foot"><span>FLYAMOR VISA ASSISTANCE</span><span>INFORMATION · PREPARATION · GUIDANCE</span></div>
     </section>
@@ -57,7 +57,7 @@ export default function Home() {
 
     <section className="visa-services" id="services">
       <div className="visa-section-head"><div><span className="visa-kicker">HOW WE CAN HELP</span><h2>Visa assistance<br/><em>by destination.</em></h2></div><p>Explore general visa-process information for popular destinations. The right route and requirements depend on your passport, travel purpose and current government rules.</p></div>
-      <div className="visa-service-grid">{visaServices.map(({number,title,text,icon:Icon,image})=><article className="visa-service-card" key={number} tabIndex={0} aria-label={`${title}. Focus or hover to see more information.`}><div className="visa-service-card-inner"><div className="visa-service-face visa-service-front"><div className="visa-card-image"><img src={`https://images.unsplash.com/${image}?auto=format&fit=crop&w=900&q=85`} alt={`${title} destination`} loading="lazy"/></div><div className="visa-card-content"><div className="visa-card-top"><span>{number}</span><Icon size={25}/></div><h3>{title}</h3><p>{text}</p><span className="visa-flip-hint">Hover to discover <ArrowUpRight size={13}/></span></div></div><div className="visa-service-face visa-service-back" style={{backgroundImage:`linear-gradient(180deg,rgba(8,29,39,.15),rgba(8,29,39,.92)),url(https://images.unsplash.com/${image}?auto=format&fit=crop&w=1000&q=85)`}}><span className="visa-back-number">{number} / VISA GUIDANCE</span><Icon size={30}/><h3>{title}</h3><p>{text}</p><a href="#contact">Ask about this visa process <ArrowUpRight size={14}/></a></div></div></article>)}</div>
+      <div className="visa-service-grid">{visaServices.map(({number,title,text,icon:Icon,image})=><article className="visa-service-card" key={number} tabIndex={0} aria-label={`${title}. Focus or hover to see more information.`}><div className="visa-service-card-inner"><div className="visa-service-face visa-service-front"><div className="visa-card-image"><img src={`https://images.unsplash.com/${image}?auto=format&fit=crop&w=900&q=85`} alt={`${title} destination`} loading="lazy"/></div><div className="visa-card-content"><div className="visa-card-top"><span>{number}</span><Icon size={25}/></div><h3>{title}</h3><p>{text}</p><span className="visa-flip-hint">Hover to discover <ArrowUpRight size={13}/></span></div></div><div className="visa-service-face visa-service-back" style={{backgroundImage:`linear-gradient(180deg,rgba(8,29,39,.15),rgba(8,29,39,.92)),url(https://images.unsplash.com/${image}?auto=format&fit=crop&w=1000&q=85)`}}><span className="visa-back-number">{number} / VISA GUIDANCE</span><Icon size={30}/><h3>{title}</h3><p>{text}</p><a href="/contact">Ask about this visa process <ArrowUpRight size={14}/></a></div></div></article>)}</div>
     </section>
 
     <section className="visa-destinations" id="destinations">
@@ -88,6 +88,6 @@ export default function Home() {
 
     <section className="visa-contact" id="contact"><span className="visa-kicker">START WITH THE RIGHT INFORMATION</span><h2>Have a visa question?<br/><em>Let’s clarify the next step.</em></h2><p>Business contact and secure enquiry details will be published once verified and configured.</p><div className="visa-contact-note"><Mail size={19}/><span>Enquiry facility is being prepared. Please do not send personal identity documents or payment information.</span></div></section>
 
-    <footer className="visa-footer"><a className="visa-wordmark visa-wordmark-light" href="#top">FLYAMOR<span>VISA ASSISTANCE</span></a><p>Independent visa-process information and application-preparation guidance.</p><div><a href="#services">Visa services</a><a href="#destinations">Destinations</a><a href="#faq">FAQs</a><a href="/visa">USA visa guidance</a></div><small>© {new Date().getFullYear()} Flyamor Travel Solutions. All rights reserved.</small><small className="visa-disclaimer">Flyamor is not a government agency or law firm. No visa approval or appointment is guaranteed. Always verify current rules with official authorities.</small></footer>
+    <footer className="visa-footer"><a className="visa-wordmark visa-wordmark-light" href="/">FLYAMOR<span>VISA ASSISTANCE</span></a><p>Independent visa-process information and application-preparation guidance.</p><div><a href="/services">Visa services</a><a href="/destinations">Destinations</a><a href="/faq">FAQs</a><a href="/visa">USA visa guidance</a></div><small>© {new Date().getFullYear()} Flyamor Travel Solutions. All rights reserved.</small><small className="visa-disclaimer">Flyamor is not a government agency or law firm. No visa approval or appointment is guaranteed. Always verify current rules with official authorities.</small></footer>
   </main>;
 }
