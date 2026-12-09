@@ -1,4 +1,7 @@
-import { ArrowLeft, ArrowUpRight, ShieldCheck, FileCheck2, Globe2 } from "lucide-react";\nimport type { Metadata } from "next";\n\nexport const metadata: Metadata = { title: "International Visa Assistance | USA B1/B2 & F1 Guidance | Flyamor", description: "Explore general visa-process guidance for the USA, UK, Schengen, UAE, Canada, Australia and more. Flyamor helps organise application information; visa decisions remain with authorities." };
+import { ArrowLeft, ArrowUpRight, ShieldCheck, FileCheck2, Globe2 } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "International Visa Assistance | USA B1/B2 & F1 Guidance | Flyamor", description: "Explore general visa-process guidance for the USA, UK, Schengen, UAE, Canada, Australia and more. Flyamor helps organise application information; visa decisions remain with authorities." };
 
 const regions = ["United States", "United Kingdom", "Schengen Area", "United Arab Emirates", "Canada", "Australia & New Zealand", "Asia-Pacific and other destinations"];
 
