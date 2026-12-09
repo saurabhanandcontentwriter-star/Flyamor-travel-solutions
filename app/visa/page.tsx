@@ -15,6 +15,6 @@ export default function VisaPage() {
     <p className="legal-note">Important: Flyamor is an independent travel assistance service, not an embassy, consulate or government agency. We do not guarantee appointments, visa approval or processing times. Final decisions are made only by the relevant government authority. Always verify current rules on official government websites. Never submit false or altered information.</p>
     <a className="button button-dark" href="/#contact">Ask about visa assistance <ArrowUpRight size={16}/></a>
     </section>
-    <footer className="info-footer">© {new Date().getFullYear()} Flyamor Travel Solutions · <a href="/b2b">B2B partnerships</a></footer>
+    <footer className="info-footer">© {new Date().getFullYear()} Flyamor Travel Solutions · <a href="/#services">Visa services</a></footer>
   </main>;
 }
