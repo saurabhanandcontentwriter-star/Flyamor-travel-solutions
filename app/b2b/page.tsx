@@ -1,4 +1,7 @@
-import { ArrowLeft, ArrowUpRight, Handshake, Plane, Building2 } from "lucide-react";\nimport type { Metadata } from "next";\n\nexport const metadata: Metadata = { title: "B2B Travel Partnerships for Agents & Tour Operators | Flyamor", description: "Connect with Flyamor Travel Solutions for B2B travel support enquiries covering flights, hotels, holiday packages and travel coordination for agents and corporate teams." };
+import { ArrowLeft, ArrowUpRight, Handshake, Plane, Building2 } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "B2B Travel Partnerships for Agents & Tour Operators | Flyamor", description: "Connect with Flyamor Travel Solutions for B2B travel support enquiries covering flights, hotels, holiday packages and travel coordination for agents and corporate teams." };
 
 const offers = [
   { icon: Plane, title: "Flights & hotels", text: "Coordinate itinerary and accommodation enquiries for your clients." },
