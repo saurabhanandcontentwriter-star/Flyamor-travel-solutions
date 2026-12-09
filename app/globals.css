@@ -35,3 +35,6 @@
 .visa-home-only{min-height:100vh;background:var(--navy)}
 .visa-home-only .visa-home-hero{min-height:calc(100vh - 120px);height:calc(100vh - 120px)}
 @media(max-width:640px){.visa-home-only .visa-home-hero{height:calc(100svh - 112px);min-height:560px}}
+
+/* Explicitly remove the old Understand / Organise / Verify strip from the homepage. */
+.visa-home-only .visa-intro-strip{display:none!important}
