@@ -22,15 +22,16 @@ export default function WhatsAppEnquiryForm() {
       `Visa category: ${visa}`,
       `Message: ${message.trim() || "Not provided"}`,
     ].join("\n");
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(enquiry)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
+    // Use WhatsApp's native app URL scheme instead of sending users to the WhatsApp website.
+    const url = `whatsapp://send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(enquiry)}`;
+    window.location.href = url;
   }
 
   return <section className="wa-enquiry-section" id="whatsapp-enquiry">
     <div className="wa-enquiry-intro">
       <span className="eyebrow">WHATSAPP ENQUIRY</span>
       <h2>Let’s talk about<br/><em>your next journey.</em></h2>
-      <p>Share a few details about your travel plans. Submit the form and WhatsApp will open with your enquiry message ready to send to our team.</p>
+      <p>Share a few details about your travel plans. Submit the form and the WhatsApp app will open with your enquiry message ready to send to our team.</p>
       <div className="wa-enquiry-promise"><MessageCircle size={19}/><span><strong>Direct WhatsApp connection</strong><small>+91 96934 45362</small></span></div>
     </div>
     <form className="wa-enquiry-form" onSubmit={submitEnquiry}>
@@ -45,8 +46,8 @@ export default function WhatsAppEnquiryForm() {
       </div>
       <label htmlFor="wa-message">How can we help? <span>(optional)</span></label>
       <textarea id="wa-message" name="message" value={message} onChange={e=>setMessage(e.target.value)} placeholder="Tell us briefly about your travel plans..." rows={4} maxLength={1000}/>
-      <button className="wa-submit-button" type="submit"><MessageCircle size={18}/> Submit &amp; continue to WhatsApp <Send size={15}/></button>
-      <p className="wa-form-note">WhatsApp will open with your details filled in. Please review and tap Send in WhatsApp to deliver your enquiry. Do not include passport numbers, identity documents, passwords or payment details.</p>
+      <button className="wa-submit-button" type="submit"><MessageCircle size={18}/> Open WhatsApp App <Send size={15}/></button>
+      <p className="wa-form-note">The WhatsApp app must be installed on your device. Your enquiry will be pre-filled; review it and tap Send in WhatsApp. Do not include passport numbers, identity documents, passwords or payment details.</p>
     </form>
   </section>;
 }
