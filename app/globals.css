@@ -157,3 +157,29 @@
 @media(max-width:900px){.route-service-flip,.route-flip-inner,.route-flip-face{min-height:445px}.route-flip-front>img{height:180px}}
 @media(max-width:640px){.route-service-flip,.route-flip-inner,.route-flip-face{min-height:420px}.route-flip-front>img{height:190px}.route-flip-front .route-service-copy{padding:20px}.route-flip-back{padding:25px 22px}}
 @media(prefers-reduced-motion:reduce){.route-flip-inner{transition:none}}
+
+/* WhatsApp enquiry form */
+.wa-enquiry-section{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(30px,6vw,85px);padding:70px 8%;background:#f1f0e9;align-items:start}
+.wa-enquiry-intro{position:sticky;top:35px;padding-top:14px}
+.wa-enquiry-intro h2{font:400 clamp(36px,4vw,51px)/1.1 'Playfair Display',serif;color:#102f3b;letter-spacing:-.035em;margin:17px 0}
+.wa-enquiry-intro h2 em{color:#397a73}
+.wa-enquiry-intro>p{font-size:11px;line-height:1.95;color:#718084;max-width:380px}
+.wa-enquiry-promise{display:flex;align-items:center;gap:12px;margin-top:30px;color:#267b59}
+.wa-enquiry-promise span{display:grid;gap:4px}
+.wa-enquiry-promise strong{font-size:11px;color:#173d40}
+.wa-enquiry-promise small{font-size:10px;color:#718084}
+.wa-enquiry-form{background:#fff;padding:clamp(23px,4vw,38px);box-shadow:0 18px 55px rgba(16,44,58,.07);display:flex;flex-direction:column}
+.wa-form-heading{display:flex;justify-content:space-between;align-items:center;color:#397a73;margin-bottom:25px}
+.wa-form-heading span{font-size:9px;letter-spacing:.16em;font-weight:700}
+.wa-enquiry-form label{font-size:10px;font-weight:700;color:#24434b;margin:0 0 8px}
+.wa-enquiry-form label span{font-weight:400;color:#879294}
+.wa-enquiry-form input,.wa-enquiry-form select,.wa-enquiry-form textarea{width:100%;min-width:0;border:1px solid #e1e5e1;border-radius:2px;background:#fcfcfa;color:#193741;padding:13px 14px;font:400 11px 'DM Sans',sans-serif;margin-bottom:18px;outline:none}
+.wa-enquiry-form input:focus,.wa-enquiry-form select:focus,.wa-enquiry-form textarea:focus{border-color:#57958a;box-shadow:0 0 0 3px rgba(57,122,115,.1)}
+.wa-enquiry-form textarea{resize:vertical;line-height:1.7}
+.wa-form-two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.wa-submit-button{width:100%;border:0;background:#188653;color:white;display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 14px;font:700 11px 'DM Sans',sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.wa-submit-button:hover{background:#116b42;transform:translateY(-1px)}
+.wa-submit-button:focus-visible{outline:3px solid #e1c28e;outline-offset:3px}
+.wa-form-note{font-size:9px;line-height:1.8;color:#849092;margin:14px 0 0}
+@media(max-width:760px){.wa-enquiry-section{grid-template-columns:1fr;padding:55px 7%;gap:28px}.wa-enquiry-intro{position:static}.wa-enquiry-intro h2{font-size:40px}}
+@media(max-width:460px){.wa-form-two{grid-template-columns:1fr;gap:0}.wa-enquiry-form{padding:23px 18px}.wa-submit-button{font-size:10px}}
