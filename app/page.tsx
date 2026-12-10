@@ -46,6 +46,18 @@ export default function Home() {
         <a href="/destinations" className="home-destination-card home-destination-ca"><span>04 / MORE TO EXPLORE</span><strong>Canada & beyond</strong><small>Discover more destinations <ArrowUpRight size={14}/></small></a>
       </div>
     </section>
+    <section className="home-purpose">
+      <div className="home-purpose-heading"><span className="home-section-eyebrow">START WITH YOUR REASON TO TRAVEL</span><h2>Every journey has a <em>purpose.</em></h2><p>Whether you are planning a holiday, considering studies overseas or travelling for a professional opportunity, begin by understanding the visa category that matches your plans.</p></div>
+      <div className="home-purpose-grid">
+        <article className="home-purpose-card home-purpose-tourism"><div><span>01 / LEISURE & VISITS</span><h3>Explore somewhere new.</h3><p>Learn about visitor routes, short stays, travel plans and the information commonly involved in preparing for a trip.</p><a href="/services">Visitor visa guidance <ArrowUpRight size={14}/></a></div></article>
+        <article className="home-purpose-card home-purpose-study"><div><span>02 / EDUCATION</span><h3>Take your learning further.</h3><p>Understand where to find student visa information, institution-related requirements and the steps to review before applying.</p><a href="/services">Student visa guidance <ArrowUpRight size={14}/></a></div></article>
+        <article className="home-purpose-card home-purpose-work"><div><span>03 / WORK & BUSINESS</span><h3>Make room for opportunity.</h3><p>Explore general work and business travel pathways, and check the eligibility rules published by the destination authority.</p><a href="/services">Explore visa services <ArrowUpRight size={14}/></a></div></article>
+      </div>
+    </section>
+    <section className="home-featured-journey">
+      <div className="home-featured-photo" role="img" aria-label="Airplane wing above clouds at sunset"/>
+      <div className="home-featured-copy"><span className="home-section-eyebrow">BE INFORMED BEFORE YOU APPLY</span><h2>Good preparation begins with <em>good information.</em></h2><p>Visa rules, document lists, fees and processing arrangements can change. Use Flyamor as a starting point to understand the process, then confirm the latest details on the official immigration or embassy website before taking action.</p><div className="home-featured-points"><span><ShieldCheck size={16}/> Check official requirements</span><span><Globe2 size={16}/> Review destination-specific rules</span><span><ClipboardCheck size={16}/> Keep your information organised</span></div><a href="/faq">Read common questions <ArrowUpRight size={15}/></a></div>
+    </section>
     <section className="home-approach">
       <div><span className="home-section-eyebrow">A SIMPLE PLACE TO START</span><h2>Clarity at every<br/><em>step of the journey.</em></h2><p>Visa requirements can feel complex. We make the general process easier to understand, while keeping official information at the centre of every decision.</p><a href="/process">Discover our process <ArrowUpRight size={15}/></a></div>
       <div className="home-approach-steps">
