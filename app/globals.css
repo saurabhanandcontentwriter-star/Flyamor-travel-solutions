@@ -183,3 +183,11 @@
 .wa-form-note{font-size:9px;line-height:1.8;color:#849092;margin:14px 0 0}
 @media(max-width:760px){.wa-enquiry-section{grid-template-columns:1fr;padding:55px 7%;gap:28px}.wa-enquiry-intro{position:static}.wa-enquiry-intro h2{font-size:40px}}
 @media(max-width:460px){.wa-form-two{grid-template-columns:1fr;gap:0}.wa-enquiry-form{padding:23px 18px}.wa-submit-button{font-size:10px}}
+
+/* Refined enquiry form helper copy */
+.wa-form-subheading{font-size:11px;line-height:1.7;color:#84918e;margin:-12px 0 25px;padding:11px 13px;background:linear-gradient(100deg,#f2f6f1,#f8f8f4);border-left:2px solid #57958a;border-radius:0 3px 3px 0}
+.wa-enquiry-form label{letter-spacing:.01em}
+.wa-enquiry-form label .wa-optional-label{font-size:9px;color:#8a9692;margin-left:4px}
+.wa-email-field{position:relative;display:flex;align-items:center;margin-bottom:18px}
+.wa-email-field>svg{position:absolute;left:13px;color:#7d9991;pointer-events:none}
+.wa-enquiry-form .wa-email-field input{padding-left:40px;margin:0}
