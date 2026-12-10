@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShieldCheck, Globe2, ClipboardCheck, Compass } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Flyamor Visa Assistance | Clear Guidance for Your Visa Journey",
@@ -8,33 +8,57 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return <main className="visa-site visa-home-only">
+  return <main className="visa-site home-modern">
     <div className="visa-announcement">INDEPENDENT VISA PROCESS GUIDANCE <span>·</span> CLEAR INFORMATION, RESPONSIBLE SUPPORT</div>
-    <header className="visa-header">
+    <header className="visa-header home-modern-header">
       <a className="visa-wordmark" href="/" aria-label="Flyamor home">FLYAMOR<span>VISA ASSISTANCE</span></a>
-      <nav aria-label="Main navigation">
-        <a href="/services">Visa services</a>
-        <a href="/destinations">Destinations</a>
-        <a href="/process">Our process</a>
-        <a href="/about">About us</a>
-        <a href="/faq">FAQs</a>
-      </nav>
+      <nav aria-label="Main navigation"><a href="/services">Visa services</a><a href="/destinations">Destinations</a><a href="/process">Our process</a><a href="/about">About us</a><a href="/faq">FAQs</a></nav>
       <a className="visa-header-cta" href="/contact">Visa enquiry <ArrowUpRight size={15}/></a>
       <a className="visa-mobile-menu" href="/services" aria-label="Explore visa services"><span>EXPLORE</span><ArrowUpRight size={16}/></a>
     </header>
-    <section className="visa-home-hero" aria-labelledby="home-title">
-      <div className="visa-home-shade"/>
-      <div className="visa-home-content">
-        <span className="visa-kicker">YOUR VISA JOURNEY, MADE CLEARER</span>
-        <h1 id="home-title">Move forward<br/>with <em>clarity.</em></h1>
+    <section className="visa-home-hero home-modern-hero" aria-labelledby="home-title">
+      <div className="visa-home-shade"/><div className="home-modern-glow"/>
+      <div className="visa-home-content home-modern-content">
+        <span className="visa-kicker"><span className="home-kicker-dot"/> YOUR VISA JOURNEY, MADE CLEARER</span>
+        <h1 id="home-title">A world of possibilities.<br/><em>A clearer way forward.</em></h1>
         <p>Thoughtful visa-process guidance for international destinations. Understand the requirements, organise your information and prepare for your next step with confidence.</p>
-        <div className="visa-hero-actions">
-          <a className="visa-btn visa-btn-gold" href="/services">Explore visa services <ArrowUpRight size={16}/></a>
-          <a className="visa-hero-link" href="/about">Discover Flyamor <ArrowRight size={15}/></a>
-        </div>
+        <div className="visa-hero-actions"><a className="visa-btn visa-btn-gold home-primary-btn" href="/services">Explore visa services <ArrowUpRight size={16}/></a><a className="visa-hero-link" href="/about">Discover Flyamor <ArrowRight size={15}/></a></div>
+        <div className="home-hero-proof"><ShieldCheck size={16}/><span>Independent guidance</span><i/><span>Official-source first</span></div>
       </div>
+      <aside className="home-floating-card" aria-label="Visa preparation overview">
+        <div className="home-card-top"><span className="home-card-icon"><Globe2 size={18}/></span><span>YOUR NEXT CHAPTER</span></div>
+        <h2>Make every step<br/><em>feel more certain.</em></h2><p>Start with the right information for your destination.</p>
+        <div className="home-card-divider"/><a href="/destinations"><span>Explore destinations</span><ArrowUpRight size={16}/></a><div className="home-card-orbit" aria-hidden="true"/>
+      </aside>
       <div className="visa-hero-foot"><span>FLYAMOR VISA ASSISTANCE</span><span>INFORMATION · PREPARATION · GUIDANCE</span></div>
-      <div className="visa-hero-stamp"><ShieldCheck size={19}/><span>INDEPENDENT<br/>VISA GUIDANCE</span></div>
     </section>
+    <section className="home-trust-strip" aria-label="Our approach">
+      <div><span className="home-trust-icon"><Compass size={19}/></span><p><strong>Clear direction</strong><small>Understand the process</small></p></div>
+      <div><span className="home-trust-icon"><ClipboardCheck size={19}/></span><p><strong>Thoughtful preparation</strong><small>Organise your information</small></p></div>
+      <div><span className="home-trust-icon"><ShieldCheck size={19}/></span><p><strong>Responsible guidance</strong><small>Verify official requirements</small></p></div>
+    </section>
+    <section className="home-destinations">
+      <div className="home-section-heading"><div><span className="home-section-eyebrow">WHERE WOULD YOU LIKE TO GO?</span><h2>Explore your next <em>destination.</em></h2></div><a href="/destinations">View all destinations <ArrowUpRight size={15}/></a></div>
+      <div className="home-destination-grid">
+        <a href="/destinations" className="home-destination-card home-destination-us"><span>01 / NORTH AMERICA</span><strong>United States</strong><small>Visitor & student visa information <ArrowUpRight size={14}/></small></a>
+        <a href="/destinations" className="home-destination-card home-destination-uk"><span>02 / EUROPE</span><strong>United Kingdom</strong><small>Explore visa routes <ArrowUpRight size={14}/></small></a>
+        <a href="/destinations" className="home-destination-card home-destination-eu"><span>03 / EUROPE</span><strong>Schengen Area</strong><small>Understand short-stay guidance <ArrowUpRight size={14}/></small></a>
+        <a href="/destinations" className="home-destination-card home-destination-ca"><span>04 / MORE TO EXPLORE</span><strong>Canada & beyond</strong><small>Discover more destinations <ArrowUpRight size={14}/></small></a>
+      </div>
+    </section>
+    <section className="home-approach">
+      <div><span className="home-section-eyebrow">A SIMPLE PLACE TO START</span><h2>Clarity at every<br/><em>step of the journey.</em></h2><p>Visa requirements can feel complex. We make the general process easier to understand, while keeping official information at the centre of every decision.</p><a href="/process">Discover our process <ArrowUpRight size={15}/></a></div>
+      <div className="home-approach-steps">
+        <article><span>01</span><div><h3>Understand your route</h3><p>Explore the visa category and destination information relevant to your travel purpose.</p></div><ArrowUpRight size={17}/></article>
+        <article><span>02</span><div><h3>Organise your information</h3><p>Build a clear picture of the application steps and information you may need.</p></div><ArrowUpRight size={17}/></article>
+        <article><span>03</span><div><h3>Verify before you apply</h3><p>Check current forms, fees and requirements with the relevant official authority.</p></div><ArrowUpRight size={17}/></article>
+      </div>
+    </section>
+    <footer className="home-modern-footer">
+      <a className="visa-wordmark" href="/">FLYAMOR<span>VISA ASSISTANCE</span></a>
+      <p>Independent visa-process information and application-preparation guidance.</p>
+      <div><a href="/services">Services</a><a href="/destinations">Destinations</a><a href="/about">About</a><a href="/faq">FAQs</a><a href="/contact">Contact</a></div>
+      <small>Flyamor is not a government agency or law firm. Visa decisions are made only by the relevant authorities. No approval is guaranteed.</small>
+    </footer>
   </main>;
 }
