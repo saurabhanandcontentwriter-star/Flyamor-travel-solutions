@@ -130,3 +130,30 @@
 .home-featured-copy>a{display:inline-flex;align-items:center;gap:8px;color:#397a73;font-size:10px;font-weight:700;border-bottom:1px solid #b5ccc5;padding-bottom:7px}
 @media(max-width:760px){.home-purpose{padding:65px 6%}.home-purpose-grid{grid-template-columns:1fr 1fr}.home-purpose-card{min-height:300px}.home-featured-copy{padding:45px 7%}}
 @media(max-width:560px){.home-purpose{padding:58px 7%}.home-purpose-grid{grid-template-columns:1fr}.home-purpose-card{min-height:270px}.home-purpose-card>div{padding:22px}.home-featured-journey{grid-template-columns:1fr}.home-featured-photo{min-height:240px}.home-featured-copy{padding:42px 7%}.home-featured-copy h2{font-size:35px}}
+
+/* Interactive 3D flip cards for the visa services grid */
+.route-service-flip{perspective:1200px;background:transparent;box-shadow:none;overflow:visible;min-height:435px}
+.route-flip-inner{position:relative;width:100%;height:100%;min-height:435px;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.75,.2,1)}
+.route-service-flip.is-flipped .route-flip-inner{transform:rotateY(180deg)}
+.route-flip-face{position:absolute;inset:0;min-height:435px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 32px rgba(16,44,58,.075);background:#fff;display:flex;flex-direction:column}
+.route-flip-front>img{width:100%;height:190px;object-fit:cover;display:block;flex:none;transition:transform .6s}
+.route-service-flip:hover .route-flip-front>img{transform:scale(1.035)}
+.route-flip-front .route-service-copy{display:flex;flex:1;flex-direction:column;padding:22px 23px 21px}
+.route-flip-front .route-service-copy h2{margin:18px 0 9px}
+.route-flip-front .route-service-copy>p{flex:1;margin-bottom:17px}
+.route-flip-action{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;align-self:flex-start;border:0;border-top:1px solid #e6e3dc;background:transparent;padding:13px 0 0;width:100%;color:#397a73;font:700 10px 'DM Sans',sans-serif;cursor:pointer;text-align:left;transition:color .2s,gap .2s}
+.route-flip-action:hover{color:#102f3b;gap:17px}
+.route-flip-action:focus-visible{outline:2px solid #397a73;outline-offset:4px}
+.route-flip-back{transform:rotateY(180deg);padding:28px 25px;background:linear-gradient(145deg,#163d49,#0d2935);color:#fff}
+.route-flip-back-kicker{font-size:8px;letter-spacing:.16em;color:#d9bb86}
+.route-flip-back-icon{width:48px;height:48px;margin-top:30px;border:1px solid rgba(225,194,142,.45);border-radius:50%;display:grid;place-items:center;color:#e1c28e}
+.route-flip-back h2{font:400 25px/1.18 'Playfair Display',serif;color:#fff;margin:18px 0 10px}
+.route-flip-tag{font-size:8px;letter-spacing:.13em;color:#e1c28e}
+.route-flip-back>p{font-size:11px;line-height:1.9;color:#d6e0dd;margin:19px 0;max-width:390px}
+.route-flip-back-foot{margin-top:auto}
+.route-flip-back-foot>span{display:block;font-size:8px;line-height:1.7;color:#aebfba;margin-bottom:15px}
+.route-flip-back-action{border-top-color:rgba(255,255,255,.22);color:#e1c28e}
+.route-flip-back-action:hover{color:#fff}
+@media(max-width:900px){.route-service-flip,.route-flip-inner,.route-flip-face{min-height:445px}.route-flip-front>img{height:180px}}
+@media(max-width:640px){.route-service-flip,.route-flip-inner,.route-flip-face{min-height:420px}.route-flip-front>img{height:190px}.route-flip-front .route-service-copy{padding:20px}.route-flip-back{padding:25px 22px}}
+@media(prefers-reduced-motion:reduce){.route-flip-inner{transition:none}}
