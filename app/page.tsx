@@ -9,7 +9,6 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return <main className="visa-site home-modern">
-    <div className="visa-announcement">INDEPENDENT VISA PROCESS GUIDANCE <span>·</span> CLEAR INFORMATION, RESPONSIBLE SUPPORT</div>
     <header className="visa-header home-modern-header">
       <a className="visa-logo-link" href="/" aria-label="Flyamor Visa Consultancy home"><img src="/flyamor-logo.svg" alt="Flyamor Visa Consultancy" /></a>
       <nav aria-label="Main navigation"><a href="/services">Visa services</a><a href="/destinations">Destinations</a><a href="/process">Our process</a><a href="/about">About us</a><a href="/faq">FAQs</a></nav>
