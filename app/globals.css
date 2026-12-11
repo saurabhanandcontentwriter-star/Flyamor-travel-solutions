@@ -423,3 +423,36 @@
  .flyamor-brand-logo img,.visa-header.home-modern-header .visa-logo-link img{transform:none}
 }
 @media(prefers-reduced-motion:reduce){.flyamor-brand-logo img,.visa-header.home-modern-header .visa-logo-link img{transition:none;transform:none}}
+
+
+/* Flyamor grand-opening countdown and ribbon-cutting moment */
+.flyamor-launch-screen{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#174653 0%,#082b38 48%,#041923 100%);color:#fff;padding:24px;animation:launch-screen-in .55s ease both}
+.launch-glow{position:absolute;width:min(78vw,760px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(240,177,55,.16),transparent 68%);pointer-events:none}
+.launch-content{position:relative;z-index:2;width:min(100%,680px);text-align:center;display:flex;flex-direction:column;align-items:center}
+.launch-logo{width:min(66vw,300px);height:118px;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.28));margin-bottom:18px}
+.launch-eyebrow{font-size:10px;letter-spacing:.24em;font-weight:700;color:#f2bd55}
+.launch-content h1{font:500 clamp(38px,6vw,64px)/1.12 'Playfair Display',Georgia,serif;letter-spacing:-.035em;margin:20px 0 16px}
+.launch-content h1 em{font-weight:400;color:#f3bd54}
+.launch-content>p{max-width:470px;color:#d4e0df;font-size:14px;line-height:1.8;margin:20px 0 26px}
+.launch-timer{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:16px}
+.launch-timer strong{font:600 clamp(54px,9vw,82px)/1 'DM Sans',Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.08em;color:#fff;text-shadow:0 5px 24px rgba(243,189,84,.24)}
+.launch-timer>span{font-size:9px;letter-spacing:.2em;color:#b9cece}
+.launch-progress{width:min(360px,78vw);height:4px;border-radius:10px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:23px}
+.launch-progress>span{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#d89525,#ffe09a);transition:width .25s linear}
+.launch-skip{border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:12px 22px;font-size:11px;font-weight:600;letter-spacing:.02em;cursor:pointer;transition:background .2s,border-color .2s}
+.launch-skip:hover{background:rgba(255,255,255,.17);border-color:#f3bd54}
+.launch-ribbon{position:relative;width:min(76vw,540px);height:15px;margin:30px 0 22px;display:flex;align-items:center;justify-content:center}
+.launch-ribbon span{position:absolute;top:0;width:52%;height:15px;background:linear-gradient(180deg,#ffe29a,#d99526 55%,#a96b14);box-shadow:0 5px 14px rgba(0,0,0,.25)}
+.launch-ribbon span:first-child{right:50%;transform-origin:right center}
+.launch-ribbon span:last-child{left:50%;transform-origin:left center}
+.is-celebrating .launch-ribbon span:first-child{animation:ribbon-left .95s .25s cubic-bezier(.2,.8,.2,1) forwards}
+.is-celebrating .launch-ribbon span:last-child{animation:ribbon-right .95s .25s cubic-bezier(.2,.8,.2,1) forwards}
+.launch-confetti{position:absolute;inset:-20vh -20vw;pointer-events:none;overflow:hidden}
+.launch-confetti i{position:absolute;left:calc((var(--i)* 3.7%));top:-12%;width:8px;height:15px;border-radius:2px;background:hsl(calc(var(--i)* 47),82%,65%);opacity:0;transform:rotate(calc(var(--i)* 29deg))}
+.is-celebrating .launch-confetti i{animation:launch-confetti-fall 2.8s calc(var(--i)* .065s) ease-out forwards}
+@keyframes launch-screen-in{from{opacity:0}to{opacity:1}}
+@keyframes ribbon-left{to{transform:translate(-125px,-32px) rotate(-24deg);opacity:0}}
+@keyframes ribbon-right{to{transform:translate(125px,32px) rotate(24deg);opacity:0}}
+@keyframes launch-confetti-fall{0%{top:-12%;opacity:0}12%{opacity:1}100%{top:115%;opacity:0;transform:translateX(calc((var(--i) - 14)* 10px)) rotate(760deg)}}
+@media(max-width:600px){.flyamor-launch-screen{padding:18px}.launch-logo{height:90px;width:min(74vw,250px)}.launch-content h1{font-size:clamp(36px,10vw,52px)}.launch-content>p{font-size:12px}.launch-ribbon{margin:22px 0 18px}.launch-skip{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.flyamor-launch-screen,.is-celebrating .launch-ribbon span,.is-celebrating .launch-confetti i{animation:none!important}.launch-progress>span{transition:none}}
