@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, ArrowUpRight, ShieldCheck, Globe2, ClipboardCheck, Compass } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShieldCheck, Globe2, ClipboardCheck, Compass, Plane } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Flyamor Visa Assistance | Clear Guidance for Your Visa Journey",
@@ -17,7 +17,7 @@ export default function Home() {
       <a className="visa-mobile-menu" href="/services" aria-label="Explore visa services"><span>EXPLORE</span><ArrowUpRight size={16}/></a>
     </header>
     <section className="visa-home-hero home-modern-hero" aria-labelledby="home-title">
-      <div className="visa-home-shade"/><div className="home-modern-glow"/>
+      <div className="visa-home-shade"/><div className="home-modern-glow"/><div className="home-hero-motion" aria-hidden="true"><span className="home-orbit home-orbit-one"/><span className="home-orbit home-orbit-two"/><span className="home-flight-path"/><span className="home-flight-plane"><Plane size={24}/></span><span className="home-motion-star home-motion-star-one"/><span className="home-motion-star home-motion-star-two"/></div>
       <div className="visa-home-content home-modern-content">
         <span className="visa-kicker"><span className="home-kicker-dot"/> YOUR VISA JOURNEY, MADE CLEARER</span>
         <h1 id="home-title">A world of possibilities.<br/><em>A clearer way forward.</em></h1>
