@@ -223,3 +223,10 @@
 .fly-chat-footer>button:hover{background:#116b42}
 @media(max-width:560px){.fly-chat-launcher{right:15px;bottom:15px;min-height:50px;padding:0 16px}.fly-chat-panel{right:10px;bottom:76px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 95px));border-radius:14px}}
 @media(prefers-reduced-motion:reduce){.fly-chat-launcher{transition:none}}
+
+
+/* WhatsApp voice-call request action */
+.fly-chat-actions{display:grid;grid-template-columns:1fr;gap:8px}
+.fly-chat-footer .fly-chat-actions>button{min-height:40px}
+.fly-chat-footer .fly-chat-actions>.fly-chat-call-button{background:#fff;color:#176b4b;border:1px solid #b9d8c7}
+.fly-chat-footer .fly-chat-actions>.fly-chat-call-button:hover{background:#edf7f0}
