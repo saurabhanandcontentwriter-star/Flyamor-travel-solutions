@@ -627,3 +627,55 @@ body{color:var(--flyamor-ink);background:var(--flyamor-ivory)}
 @keyframes flyamor-tour-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:700px){.flyamor-cookie-banner{left:12px;right:12px;bottom:12px;grid-template-columns:36px minmax(0,1fr);gap:11px;padding:16px;border-radius:15px}.flyamor-cookie-icon{width:36px;height:36px;border-radius:11px}.flyamor-cookie-copy strong{font-size:17px}.flyamor-cookie-copy p{font-size:10px}.flyamor-cookie-actions{grid-column:1/-1;justify-content:flex-end}.flyamor-cookie-actions button{flex:1}.flyamor-tour-launch{right:14px;bottom:14px;min-height:42px;padding:0 14px}.flyamor-tour-card{padding:25px 21px;border-radius:18px}.flyamor-tour-backdrop{padding:14px}}
 @media(prefers-reduced-motion:reduce){.flyamor-tour-card,.flyamor-tour-launch,.flyamor-cookie-actions button,.flyamor-tour-controls button{animation:none;transition:none}}
+
+
+/* Cinematic hero motion and refined page-wide entrance animations */
+.visa-home-hero.home-modern-hero{isolation:isolate;overflow:hidden}
+.visa-home-hero.home-modern-hero:before{content:"";position:absolute;inset:-3%;z-index:0;pointer-events:none;background:linear-gradient(110deg,rgba(3,22,32,.18),transparent 48%,rgba(3,22,32,.16));animation:flyamor-cinematic-pan 24s ease-in-out infinite alternate;transform-origin:center}
+.visa-home-hero.home-modern-hero .visa-home-shade{z-index:0}
+.visa-home-hero.home-modern-hero .home-modern-glow{z-index:1;filter:blur(4px);animation:flyamor-glow-pulse 8s ease-in-out infinite alternate}
+.home-modern-content .visa-kicker{animation:flyamor-rise-in .8s .08s both}
+.home-modern-content h1{animation:flyamor-rise-in 1s .18s both}
+.home-modern-content>p{animation:flyamor-rise-in .9s .34s both}
+.home-modern-content .visa-hero-actions{animation:flyamor-rise-in .8s .48s both}
+.home-hero-proof{animation:flyamor-rise-in .8s .62s both}
+.home-floating-card{animation:flyamor-card-float 7s ease-in-out infinite!important;transform-origin:center}
+.home-floating-card h2 em{color:#4b8c80}
+.home-card-icon{animation:flyamor-icon-glow 4s ease-in-out infinite}
+.home-modern-hero .home-flight-plane{animation:flyamor-plane-cruise 11s ease-in-out infinite}
+.home-modern-hero .home-orbit-one{animation:hero-orbit-turn 55s linear infinite}
+.home-modern-hero .home-orbit-two{animation:hero-orbit-turn 75s linear infinite reverse}
+.home-modern-hero .home-flight-path{animation:flyamor-path-glow 5s ease-in-out infinite alternate}
+/* Gentle staggered reveals for sections and interactive content on every route */
+.expanded-info-page main>section,
+.visa-route-page main>section,
+.home-modern>main>section,
+.home-modern>section:not(.visa-home-hero),
+.home-trust-strip>div,
+.home-destination-card,
+.home-approach-steps .home-approach-step,
+.info-card,.service-card,.destination-card,.process-card,.faq-item{
+  animation:flyamor-rise-in .75s both;
+}
+.home-trust-strip>div:nth-child(2),.home-destination-card:nth-child(2),.home-approach-steps .home-approach-step:nth-child(2){animation-delay:.1s}
+.home-trust-strip>div:nth-child(3),.home-destination-card:nth-child(3),.home-approach-steps .home-approach-step:nth-child(3){animation-delay:.18s}
+.home-destination-card:nth-child(4){animation-delay:.24s}
+.home-destination-card,.info-card,.service-card,.destination-card,.process-card,.faq-item{transition:transform .28s ease,box-shadow .28s ease, border-color .28s ease}
+.home-destination-card:hover,.info-card:hover,.service-card:hover,.destination-card:hover,.process-card:hover,.faq-item:hover{transform:translateY(-5px);box-shadow:0 16px 38px rgba(8,43,59,.12)}
+a,button{ -webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:2px solid #e5aa35;outline-offset:4px}
+@keyframes flyamor-rise-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes flyamor-cinematic-pan{from{transform:scale(1.02) translate3d(-.5%,0,0)}to{transform:scale(1.09) translate3d(.6%,-.4%,0)}}
+@keyframes flyamor-glow-pulse{from{opacity:.45;transform:scale(.96)}to{opacity:.9;transform:scale(1.05)}}
+@keyframes flyamor-card-float{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-9px) rotateY(-1deg)}}
+@keyframes flyamor-icon-glow{0%,100%{box-shadow:0 0 0 rgba(229,170,53,0)}50%{box-shadow:0 0 22px rgba(229,170,53,.28)}}
+@keyframes flyamor-plane-cruise{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(-24px,-13px) rotate(-2deg)}}
+@keyframes flyamor-path-glow{from{opacity:.35}to{opacity:.9}}
+@media(max-width:700px){
+ .home-floating-card{animation:flyamor-card-float 8s ease-in-out infinite!important}
+ .visa-home-hero.home-modern-hero:before{animation-duration:32s}
+ .home-modern-content h1{animation-duration:.7s}
+}
+@media(prefers-reduced-motion:reduce){
+ .visa-home-hero.home-modern-hero:before,.visa-home-hero.home-modern-hero .home-modern-glow,.home-modern-content .visa-kicker,.home-modern-content h1,.home-modern-content>p,.home-modern-content .visa-hero-actions,.home-hero-proof,.home-floating-card,.home-card-icon,.home-modern-hero .home-flight-plane,.home-modern-hero .home-orbit-one,.home-modern-hero .home-orbit-two,.home-modern-hero .home-flight-path,.expanded-info-page main>section,.visa-route-page main>section,.home-modern>main>section,.home-modern>section:not(.visa-home-hero),.home-trust-strip>div,.home-destination-card,.home-approach-steps .home-approach-step,.info-card,.service-card,.destination-card,.process-card,.faq-item{animation:none!important;transition:none!important;transform:none!important}
+}
