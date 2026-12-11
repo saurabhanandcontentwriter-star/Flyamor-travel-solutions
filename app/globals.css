@@ -477,3 +477,85 @@ body{color:var(--flyamor-ink);background:var(--flyamor-ivory)}
 .flyamor-icon-accent{display:inline-block;width:22px;height:22px;background:url('/flyamor-icon.svg') center/contain no-repeat;vertical-align:middle}
 .home-modern-footer small,.expanded-info-footer small,.visa-route-page>footer small{color:rgba(255,255,255,.72)}
 @media(max-width:700px){.home-footer-logo{width:190px;height:70px;margin-left:0}.home-modern-footer,.expanded-info-footer,.visa-route-page>footer{padding-top:28px}}
+
+
+/* Header visibility and premium CTA refinement */
+.visa-header.home-modern-header,
+.expanded-info-page .info-header,
+.visa-route-page>header{
+  min-height:92px!important;height:92px!important;
+  padding:8px clamp(22px,4.2vw,64px)!important;
+  gap:clamp(22px,3vw,46px)!important;
+}
+.visa-header.home-modern-header .visa-logo-link,
+.expanded-info-page .info-header .flyamor-brand-logo,
+.visa-route-page>header .flyamor-brand-logo{
+  width:clamp(230px,21vw,290px)!important;height:76px!important;
+}
+.visa-header.home-modern-header nav,
+.expanded-info-nav{
+  display:flex;align-items:center;justify-content:center;
+  gap:clamp(18px,2.2vw,32px)!important;
+  flex:1 1 auto;min-width:0;
+}
+.visa-header.home-modern-header nav a,
+.expanded-info-nav a,
+.visa-route-page>header .visa-route-back{
+  position:relative;display:inline-flex;align-items:center;
+  min-height:42px;padding:8px 2px!important;
+  color:#fff!important;font-size:13px!important;font-weight:650!important;
+  letter-spacing:.01em;text-decoration:none;white-space:nowrap;
+  transition:color .2s ease,transform .2s ease;
+}
+.visa-header.home-modern-header nav a::after,
+.expanded-info-nav a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:3px;height:2px;
+  background:linear-gradient(90deg,var(--flyamor-gold),var(--flyamor-gold-light));
+  transition:right .24s ease;
+}
+.visa-header.home-modern-header nav a:hover,
+.expanded-info-nav a:hover{color:var(--flyamor-gold-light)!important;transform:translateY(-1px)}
+.visa-header.home-modern-header nav a:hover::after,
+.expanded-info-nav a:hover::after{right:0}
+.visa-header.home-modern-header .visa-header-cta,
+.expanded-info-page .info-header>.text-link,
+.visa-route-page>header .visa-route-back{
+  display:inline-flex!important;align-items:center;justify-content:center;gap:10px;
+  min-height:48px!important;padding:0 23px!important;border:1px solid #f4c65f!important;
+  border-radius:9px!important;background:linear-gradient(135deg,#f7d47d 0%,#e5aa35 55%,#c8871c 100%)!important;
+  color:#102b38!important;font-size:13px!important;font-weight:800!important;
+  letter-spacing:.025em;white-space:nowrap;text-decoration:none!important;
+  box-shadow:0 5px 0 #986417,0 9px 20px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.65);
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.visa-header.home-modern-header .visa-header-cta:hover,
+.expanded-info-page .info-header>.text-link:hover,
+.visa-route-page>header .visa-route-back:hover{
+  transform:translateY(-2px);filter:brightness(1.06);
+  box-shadow:0 7px 0 #986417,0 13px 24px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.visa-header.home-modern-header .visa-header-cta:active,
+.expanded-info-page .info-header>.text-link:active,
+.visa-route-page>header .visa-route-back:active{transform:translateY(3px);box-shadow:0 2px 0 #986417}
+.visa-header.home-modern-header .visa-mobile-menu{
+  min-height:44px;padding:0 16px;border-radius:8px;
+  background:linear-gradient(135deg,#f7d47d,#e5aa35);color:#102b38;
+  font-weight:800;box-shadow:0 4px 0 #986417;
+}
+@media(max-width:1050px) and (min-width:701px){
+ .visa-header.home-modern-header,.expanded-info-page .info-header,.visa-route-page>header{padding-inline:18px!important;gap:16px!important}
+ .visa-header.home-modern-header .visa-logo-link,.expanded-info-page .info-header .flyamor-brand-logo,.visa-route-page>header .flyamor-brand-logo{width:205px!important;height:68px!important}
+ .visa-header.home-modern-header nav,.expanded-info-nav{gap:13px!important}
+ .visa-header.home-modern-header nav a,.expanded-info-nav a{font-size:11px!important}
+ .visa-header.home-modern-header .visa-header-cta,.expanded-info-page .info-header>.text-link,.visa-route-page>header .visa-route-back{padding-inline:15px!important;font-size:11px!important}
+}
+@media(max-width:700px){
+ .visa-header.home-modern-header,.expanded-info-page .info-header,.visa-route-page>header{min-height:76px!important;height:auto!important;padding:7px 15px!important;gap:10px!important}
+ .visa-header.home-modern-header .visa-logo-link,.expanded-info-page .info-header .flyamor-brand-logo,.visa-route-page>header .flyamor-brand-logo{width:min(52vw,205px)!important;height:60px!important}
+ .expanded-info-nav{flex:0 0 100%;gap:5px!important;justify-content:space-between}
+ .expanded-info-nav a{font-size:10px!important;min-height:34px;padding:4px 1px!important}
+ .expanded-info-page .info-header>.text-link,.visa-route-page>header .visa-route-back{min-height:38px!important;padding:0 12px!important;font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .visa-header.home-modern-header nav a,.expanded-info-nav a,.visa-header.home-modern-header .visa-header-cta,.expanded-info-page .info-header>.text-link,.visa-route-page>header .visa-route-back{transition:none}
+}
