@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   description:
     "Flyamor provides independent visa-process information and application-preparation guidance for USA B1/B2 and F1, UK, Schengen, Canada, Australia, UAE and other destinations. No visa approval is guaranteed.",
   metadataBase: new URL("https://flyamor-travel-solutions.vercel.app"),
+  icons: { icon: "/flyamor-icon.svg", shortcut: "/flyamor-icon.svg", apple: "/flyamor-icon.svg" },
   openGraph: {
     title: "Flyamor Visa Assistance",
     description: "Independent international visa-process guidance, application preparation information and USA B1/B2 and F1 visa support.",
