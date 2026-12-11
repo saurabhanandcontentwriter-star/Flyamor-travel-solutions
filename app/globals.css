@@ -278,3 +278,25 @@
  .visa-header.home-modern-header .visa-mobile-menu{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:0;gap:0}
  .visa-header.home-modern-header .visa-mobile-menu svg{width:19px;height:19px}
 }
+
+
+/* Compact desktop header: reduce excess vertical and horizontal whitespace */
+.visa-announcement{height:25px;padding:0 10px;font-size:8px;letter-spacing:.13em}
+.visa-header.home-modern-header{height:92px;min-height:92px;padding:6px clamp(28px,5.5vw,74px);gap:28px}
+.visa-header.home-modern-header .visa-logo-link{width:260px;height:80px}
+.visa-header.home-modern-header nav{display:flex;align-items:center;gap:clamp(16px,1.8vw,25px);margin-left:auto}
+.visa-header.home-modern-header nav a{font-size:10px;white-space:nowrap}
+.visa-header.home-modern-header .visa-header-cta{display:flex;align-items:center;white-space:nowrap;padding:11px 14px;font-size:10px}
+.visa-header.home-modern-header .visa-mobile-menu{display:none}
+@media(max-width:900px) and (min-width:761px){
+ .visa-header.home-modern-header{padding-inline:24px;gap:18px}
+ .visa-header.home-modern-header .visa-logo-link{width:220px;height:74px}
+ .visa-header.home-modern-header nav{gap:12px}
+ .visa-header.home-modern-header nav a{font-size:9px}
+ .visa-header.home-modern-header .visa-header-cta{padding:10px;font-size:9px}
+}
+@media(max-width:760px){
+ .visa-announcement{height:27px;font-size:6px;letter-spacing:.08em}
+ .visa-header.home-modern-header{height:84px;min-height:84px;padding:4px 14px}
+ .visa-header.home-modern-header .visa-logo-link{width:min(65vw,250px);height:76px}
+}
