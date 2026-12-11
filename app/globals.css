@@ -755,3 +755,28 @@ a:focus-visible,button:focus-visible{outline:2px solid #e5aa35;outline-offset:4p
 @media(prefers-reduced-motion:reduce){
  .expanded-info-hero>img,.expanded-info-hero:after,.info-hero:after,.visa-route-hero:after,.expanded-info-hero-copy .eyebrow,.info-hero .eyebrow,.visa-route-hero>span,.expanded-info-hero-copy h1,.info-hero h1,.visa-route-hero h1,.expanded-info-hero-copy p,.info-hero p,.visa-route-hero p,.info-hero .button,.expanded-info-hero-copy a,.visa-route-hero a,.info-hero,.info-hero:before,.visa-route-hero:before{animation:none!important;transform:none!important}
 }
+
+
+/* Fix mobile hero headline clipping: keep every word inside the viewport */
+@media(max-width:760px){
+ .home-modern-hero{overflow:hidden}
+ .home-modern-content{
+  left:6%!important;right:6%!important;width:88%!important;max-width:88%!important;
+  top:43%!important;transform:translateY(-50%);
+ }
+ .home-modern-content h1{
+  width:100%;max-width:100%;font-size:clamp(34px,8.2vw,48px)!important;
+  line-height:1.06!important;letter-spacing:-.055em!important;
+  margin:17px 0 14px!important;overflow-wrap:normal;word-break:normal;
+  text-wrap:balance;
+ }
+ .home-modern-content h1 em{display:inline;white-space:normal}
+ .home-modern-content .visa-kicker{font-size:8px;letter-spacing:.13em;flex-wrap:wrap}
+ .home-modern-content>p{max-width:100%;font-size:11px;line-height:1.75}
+}
+@media(max-width:390px){
+ .home-modern-content{top:42%!important}
+ .home-modern-content h1{font-size:clamp(31px,8.4vw,36px)!important;line-height:1.08!important}
+ .home-modern-content .visa-kicker{font-size:7px;letter-spacing:.1em}
+ .home-modern .visa-hero-actions{gap:14px!important}
+}
