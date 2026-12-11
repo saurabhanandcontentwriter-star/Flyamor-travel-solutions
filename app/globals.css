@@ -191,3 +191,35 @@
 .wa-email-field{position:relative;display:flex;align-items:center;margin-bottom:18px}
 .wa-email-field>svg{position:absolute;left:13px;color:#7d9991;pointer-events:none}
 .wa-enquiry-form .wa-email-field input{padding-left:40px;margin:0}
+
+
+/* Floating Flyamor WhatsApp chat assistant */
+.fly-chat-launcher{position:fixed;right:25px;bottom:24px;z-index:80;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 20px;border:0;border-radius:999px;background:#168653;color:#fff;box-shadow:0 12px 34px rgba(10,45,35,.25);font:600 12px 'DM Sans',sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.fly-chat-launcher:hover{background:#116b42;transform:translateY(-2px)}
+.fly-chat-launcher.is-open{width:54px;padding:0}
+.fly-chat-panel{position:fixed;right:25px;bottom:91px;z-index:81;width:min(380px,calc(100vw - 30px));height:min(590px,calc(100dvh - 125px));display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #e5eae5;border-radius:16px;box-shadow:0 24px 75px rgba(10,35,44,.22);font-family:'DM Sans',sans-serif}
+.fly-chat-header{display:flex;align-items:center;gap:11px;padding:17px 18px;background:#102f3b;color:#fff}
+.fly-chat-avatar{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#e1c28e;color:#153b40}
+.fly-chat-header>span:nth-child(2){display:grid;gap:4px;flex:1}
+.fly-chat-header strong{font-size:12px;font-weight:600}
+.fly-chat-header small{display:flex;align-items:center;gap:6px;font-size:9px;color:#c5d4ce}
+.fly-chat-header small i{width:6px;height:6px;border-radius:50%;background:#72d6a1}
+.fly-chat-header>button{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+.fly-chat-body{flex:1;overflow:auto;padding:17px 15px;background:#f7f8f5}
+.fly-chat-date{text-align:center;font-size:8px;letter-spacing:.15em;color:#8b9993;margin:2px 0 16px}
+.fly-chat-message{width:fit-content;max-width:88%;padding:11px 13px;border-radius:12px;font-size:11px;line-height:1.7;margin:0 0 10px;white-space:pre-wrap}
+.fly-chat-message.is-bot{background:#fff;color:#3b5050;border:1px solid #e9ede7;border-top-left-radius:3px}
+.fly-chat-message.is-user{margin-left:auto;background:#dff1e5;color:#244d3b;border-top-right-radius:3px}
+.fly-chat-suggestions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.fly-chat-suggestions button{min-height:39px;display:flex;align-items:center;justify-content:flex-start;gap:7px;padding:8px 10px;border:1px solid #dce7df;border-radius:8px;background:#fff;color:#315e52;font:500 10px 'DM Sans',sans-serif;cursor:pointer;text-align:left}
+.fly-chat-suggestions button:hover{border-color:#6da28c;background:#f2f8f3}
+.fly-chat-compose{display:flex;gap:8px;padding:11px 13px;border-top:1px solid #edf0eb;background:#fff}
+.fly-chat-compose input{flex:1;min-width:0;border:1px solid #e2e8e1;border-radius:8px;padding:11px 12px;font:400 11px 'DM Sans',sans-serif;outline:none}
+.fly-chat-compose input:focus{border-color:#57958a}
+.fly-chat-compose button{width:40px;border:0;border-radius:8px;background:#168653;color:#fff;display:grid;place-items:center;cursor:pointer}
+.fly-chat-footer{padding:10px 13px 13px;background:#fff;display:grid;gap:9px}
+.fly-chat-footer>span{display:flex;align-items:center;gap:6px;font-size:8px;color:#7e8d87}
+.fly-chat-footer>button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border:0;border-radius:8px;background:#168653;color:#fff;font:600 10px 'DM Sans',sans-serif;cursor:pointer}
+.fly-chat-footer>button:hover{background:#116b42}
+@media(max-width:560px){.fly-chat-launcher{right:15px;bottom:15px;min-height:50px;padding:0 16px}.fly-chat-panel{right:10px;bottom:76px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 95px));border-radius:14px}}
+@media(prefers-reduced-motion:reduce){.fly-chat-launcher{transition:none}}
