@@ -28,7 +28,12 @@ export default function WhatsAppChatWidget() {
     window.location.href = `whatsapp://send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`;
   }
 
-  function requestWhatsAppCall() {\n    const message = "Hello Flyamor, I would like to request a WhatsApp voice call. Please let me know when your team is available.";\n    window.location.href = `whatsapp://send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`;\n  }\n\n  function submitMessage(event: FormEvent<HTMLFormElement>) {
+  function requestWhatsAppCall() {
+    const message = "Hello Flyamor, I would like to request a WhatsApp voice call. Please let me know when your team is available.";
+    window.location.href = `whatsapp://send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`;
+  }
+
+  function submitMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const value = draft.trim();
     if (!value) return;
@@ -56,7 +61,10 @@ export default function WhatsAppChatWidget() {
       </form>
       <div className="fly-chat-footer">
         <span><ShieldCheck size={13}/> Don’t share private documents or sensitive details.</span>
-        <div className="fly-chat-actions">\n          <button type="button" className="fly-chat-call-button" onClick={requestWhatsAppCall}><PhoneCall size={15}/> Request WhatsApp call</button>\n          <button type="button" onClick={() => sendToWhatsApp()}>Continue on WhatsApp <Send size={13}/></button>\n        </div>
+        <div className="fly-chat-actions">
+          <button type="button" className="fly-chat-call-button" onClick={requestWhatsAppCall}><PhoneCall size={15}/> Request WhatsApp call</button>
+          <button type="button" onClick={() => sendToWhatsApp()}>Continue on WhatsApp <Send size={13}/></button>
+        </div>
       </div>
     </section>}
     <button type="button" className={`fly-chat-launcher ${open ? "is-open" : ""}`} onClick={() => setOpen(value => !value)} aria-label={open ? "Close Flyamor chat" : "Chat with Flyamor"}>
