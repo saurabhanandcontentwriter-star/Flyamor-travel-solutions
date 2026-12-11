@@ -315,3 +315,63 @@
  .flyamor-brand-logo,.info-header .flyamor-brand-logo,.visa-route-page>header .flyamor-brand-logo{width:170px;height:56px}
  .expanded-info-footer .flyamor-brand-logo{width:170px;height:58px}
 }
+
+
+/* Compact, fitted Flyamor brand system with a subtle 3D logo finish */
+.visa-header.home-modern-header{height:82px;min-height:82px;padding:5px clamp(18px,4vw,58px);gap:22px}
+.visa-header.home-modern-header .visa-logo-link{width:clamp(178px,19vw,238px);height:70px;flex:0 1 238px}
+.visa-header.home-modern-header .visa-logo-link img,
+.flyamor-brand-logo img{
+  transform:perspective(700px) rotateY(-4deg) translateZ(0);
+  transform-origin:left center;
+  filter:drop-shadow(0 3px 1px rgba(0,0,0,.28)) drop-shadow(0 8px 9px rgba(0,25,40,.18));
+  transition:transform .35s ease,filter .35s ease;
+}
+.visa-header.home-modern-header .visa-logo-link:hover img,
+.flyamor-brand-logo:hover img{
+  transform:perspective(700px) rotateY(0deg) translateY(-2px) translateZ(8px);
+  filter:drop-shadow(0 4px 1px rgba(0,0,0,.3)) drop-shadow(0 12px 13px rgba(0,25,40,.24));
+}
+.visa-header.home-modern-header nav{gap:clamp(12px,1.5vw,20px)}
+.visa-header.home-modern-header nav a{font-size:10px}
+.info-header{height:76px;min-height:76px;gap:18px}
+.info-header .flyamor-brand-logo{width:190px;height:62px}
+.expanded-info-page .info-header{height:78px;min-height:78px;padding-inline:clamp(20px,5vw,64px);gap:18px}
+.expanded-info-page .info-header .flyamor-brand-logo{width:190px;height:62px}
+.expanded-info-nav{gap:clamp(10px,1.7vw,22px)}
+.expanded-info-nav a{font-size:10px}
+.visa-route-page>header{height:76px}
+.visa-route-page>header .flyamor-brand-logo{width:190px;height:62px}
+.expanded-info-footer .flyamor-brand-logo{width:180px;height:62px}
+@media(max-width:900px){
+ .visa-header.home-modern-header{gap:14px;padding-inline:20px}
+ .visa-header.home-modern-header .visa-logo-link{width:190px;height:64px;flex-basis:190px}
+ .visa-header.home-modern-header nav{gap:10px}
+ .visa-header.home-modern-header nav a{font-size:9px}
+ .expanded-info-page .info-header{padding-inline:18px;gap:12px}
+ .expanded-info-page .info-header .flyamor-brand-logo{width:160px;height:56px}
+ .expanded-info-nav{gap:9px}
+ .expanded-info-nav a{font-size:9px}
+}
+@media(max-width:760px){
+ .visa-header.home-modern-header{height:72px;min-height:72px;padding:4px 14px;justify-content:space-between}
+ .visa-header.home-modern-header .visa-logo-link{width:min(56vw,190px);height:62px;flex:0 1 190px;justify-content:flex-start}
+ .visa-header.home-modern-header .visa-mobile-menu{display:flex;position:static;transform:none;font-size:9px}
+ .info-header{height:70px;min-height:70px;padding:0 6%;gap:12px}
+ .info-header .flyamor-brand-logo{width:160px;height:54px}
+ .expanded-info-page .info-header{height:auto;min-height:68px;flex-wrap:nowrap;padding:7px 5%;gap:10px}
+ .expanded-info-page .info-header .flyamor-brand-logo{width:min(46vw,165px);height:52px}
+ .expanded-info-nav{order:3;display:flex;flex-wrap:wrap;width:100%;justify-content:space-between}
+ .visa-route-page>header{height:68px}
+ .visa-route-page>header .flyamor-brand-logo{width:160px;height:52px}
+ .flyamor-brand-logo img,.visa-header.home-modern-header .visa-logo-link img{transform:none}
+}
+@media(max-width:480px){
+ .visa-header.home-modern-header .visa-logo-link{width:164px;flex-basis:164px;height:56px}
+ .visa-header.home-modern-header .visa-mobile-menu{padding:8px}
+ .expanded-info-page .info-header{flex-wrap:wrap}
+ .expanded-info-nav{order:3}
+}
+@media(prefers-reduced-motion:reduce){
+ .visa-header.home-modern-header .visa-logo-link img,.flyamor-brand-logo img{transition:none;transform:none}
+}
