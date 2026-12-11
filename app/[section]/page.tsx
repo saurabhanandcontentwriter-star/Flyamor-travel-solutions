@@ -50,6 +50,6 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
     <section className="visa-route-hero"><span>{page.eyebrow}</span><h1>{page.title}</h1><p>{page.intro}</p></section>
     <section className="visa-route-grid">{page.items.map((item,i)=><article key={item.title}><span className="visa-route-number">{String(i+1).padStart(2,"0")}</span><h2>{item.title}</h2><p>{item.text}</p>{item.url&&<a href={item.url} target="_blank" rel="noreferrer">Official information <ArrowUpRight size={14}/></a>}</article>)}</section>
     <aside className="visa-route-note"><ShieldCheck size={20}/><p>Flyamor is an independent visa assistance service. Visa decisions are made only by the relevant government authority. Always verify current rules through official sources.</p></aside>
-    <footer><Link href="/" className="flyamor-footer-text">Flyamor Visa Consultancy</Link><Link href="/services">Visa services</Link><Link href="/faq">FAQs</Link><Link href="/contact">Contact</Link></footer>
+    <footer><Link href="/" className="flyamor-brand-logo flyamor-route-footer-logo" aria-label="Flyamor homepage"><img src="/flyamor-logo.svg" alt="Flyamor Visa Consultancy" /></Link><Link href="/services">Visa services</Link><Link href="/faq">FAQs</Link><Link href="/contact">Contact</Link></footer>
   </main>;
 }
