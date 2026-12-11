@@ -67,7 +67,7 @@ export default function Home() {
       </div>
     </section>
     <footer className="home-modern-footer">
-      <a className="visa-wordmark" href="/">FLYAMOR<span>VISA ASSISTANCE</span></a>
+      <a className="flyamor-brand-logo home-footer-logo" href="/" aria-label="Flyamor homepage"><img src="/flyamor-logo.svg" alt="Flyamor Travel Solutions" /></a>
       <p>Independent visa-process information and application-preparation guidance.</p>
       <div><a href="/services">Services</a><a href="/destinations">Destinations</a><a href="/about">About</a><a href="/faq">FAQs</a><a href="/contact">Contact</a></div>
       <small>Flyamor is not a government agency or law firm. Visa decisions are made only by the relevant authorities. No approval is guaranteed.</small>
