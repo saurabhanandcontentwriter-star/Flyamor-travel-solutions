@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const LAUNCH_NOTES = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 349.23];
+const DJ_BASS = [55, 55, 65.41, 73.42, 55, 55, 82.41, 73.42];
 
 const DURATION = 60;
 
@@ -13,6 +13,8 @@ export default function LaunchCountdown({ children }: { children: React.ReactNod
   const audioRef = useRef<AudioContext | null>(null);
   const musicTimerRef = useRef<number | null>(null);
   const noteIndexRef = useRef(0);
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
 
   useEffect(() => {
     try {
@@ -55,18 +57,51 @@ export default function LaunchCountdown({ children }: { children: React.ReactNod
       const context = new AudioContext();
       await context.resume();
       audioRef.current = context;
-      const master = context.createGain(); master.gain.value = 0.055; master.connect(context.destination);
-      const playNote = (frequency: number) => {
-        if (context.state !== "running") return;
-        const oscillator = context.createOscillator(); const envelope = context.createGain();
-        oscillator.type = "sine"; oscillator.frequency.value = frequency;
-        envelope.gain.setValueAtTime(0.0001, context.currentTime);
-        envelope.gain.exponentialRampToValueAtTime(0.24, context.currentTime + 0.12);
-        envelope.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 1.15);
-        oscillator.connect(envelope); envelope.connect(master); oscillator.start(); oscillator.stop(context.currentTime + 1.2);
+      const master = context.createGain(); master.gain.value = 0.22; master.connect(context.destination);
+      const kick = () => {
+        const osc = context.createOscillator(); const env = context.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(145, context.currentTime); osc.frequency.exponentialRampToValueAtTime(42, context.currentTime + 0.16);
+        env.gain.setValueAtTime(0.75, context.currentTime); env.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.19);
+        osc.connect(env); env.connect(master); osc.start(); osc.stop(context.currentTime + 0.2);
       };
-      playNote(LAUNCH_NOTES[0]);
-      musicTimerRef.current = window.setInterval(() => { playNote(LAUNCH_NOTES[noteIndexRef.current % LAUNCH_NOTES.length]); noteIndexRef.current += 1; }, 650);
+      const bass = (frequency: number) => {
+        const osc = context.createOscillator(); const env = context.createGain();
+        osc.type = "triangle"; osc.frequency.value = frequency;
+        env.gain.setValueAtTime(0.0001, context.currentTime); env.gain.exponentialRampToValueAtTime(0.32, context.currentTime + 0.025); env.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.22);
+        osc.connect(env); env.connect(master); osc.start(); osc.stop(context.currentTime + 0.24);
+      };
+      const hat = () => {
+        const buffer = context.createBuffer(1, Math.floor(context.sampleRate * 0.045), context.sampleRate);
+        const data = buffer.getChannelData(0); for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+        const noise = context.createBufferSource(); const filter = context.createBiquadFilter(); const env = context.createGain();
+        noise.buffer = buffer; filter.type = "highpass"; filter.frequency.value = 8500;
+        env.gain.setValueAtTime(0.11, context.currentTime); env.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.045);
+        noise.connect(filter); filter.connect(env); env.connect(master); noise.start();
+      };
+      const clap = () => {
+        const buffer = context.createBuffer(1, Math.floor(context.sampleRate * 0.12), context.sampleRate);
+        const data = buffer.getChannelData(0); for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+        const noise = context.createBufferSource(); const filter = context.createBiquadFilter(); const env = context.createGain();
+        noise.buffer = buffer; filter.type = "bandpass"; filter.frequency.value = 1800;
+        env.gain.setValueAtTime(0.25, context.currentTime); env.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.12);
+        noise.connect(filter); filter.connect(env); env.connect(master); noise.start();
+      };
+      const lead = (frequency: number) => {
+        const osc = context.createOscillator(); const env = context.createGain();
+        osc.type = "sawtooth"; osc.frequency.value = frequency * 2;
+        env.gain.setValueAtTime(0.0001, context.currentTime); env.gain.exponentialRampToValueAtTime(0.07, context.currentTime + 0.02); env.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.18);
+        osc.connect(env); env.connect(master); osc.start(); osc.stop(context.currentTime + 0.2);
+      };
+      let step = 0;
+      musicTimerRef.current = window.setInterval(() => {
+        if (context.state !== "running") return;
+        if (step % 8 === 0 || step % 8 === 4) kick();
+        if (step % 2 === 0) hat();
+        if (step % 8 === 4) clap();
+        if (step % 4 === 0) bass(DJ_BASS[(step / 4) % DJ_BASS.length]);
+        if (phaseRef.current === "celebrate" && step % 2 === 0) lead([440, 523.25, 659.25, 783.99][(step / 2) % 4]);
+        step++;
+      }, 125);
       setMusicOn(true);
     } catch { setMusicOn(false); }
   }
