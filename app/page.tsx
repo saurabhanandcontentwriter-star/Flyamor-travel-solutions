@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ShieldCheck, Globe2, ClipboardCheck, Compass, Plane } from "lucide-react";
 import LaunchCountdown from "./components/LaunchCountdown";
 
@@ -61,9 +62,9 @@ export default function Home() {
     <section className="home-approach">
       <div><span className="home-section-eyebrow">A SIMPLE PLACE TO START</span><h2>Clarity at every<br/><em>step of the journey.</em></h2><p>Visa requirements can feel complex. We make the general process easier to understand, while keeping official information at the centre of every decision.</p><a href="/process">Discover our process <ArrowUpRight size={15}/></a></div>
       <div className="home-approach-steps">
-        <article><span>01</span><div><h3>Understand your route</h3><p>Explore the visa category and destination information relevant to your travel purpose.</p></div><ArrowUpRight size={17}/></article>
-        <article><span>02</span><div><h3>Organise your information</h3><p>Build a clear picture of the application steps and information you may need.</p></div><ArrowUpRight size={17}/></article>
-        <article><span>03</span><div><h3>Verify before you apply</h3><p>Check current forms, fees and requirements with the relevant official authority.</p></div><ArrowUpRight size={17}/></article>
+        <Link className="home-approach-step" href="/destinations" prefetch><span>01</span><div><h3>Understand your route</h3><p>Explore the visa category and destination information relevant to your travel purpose.</p></div><ArrowUpRight size={17}/></Link>
+        <Link className="home-approach-step" href="/process" prefetch><span>02</span><div><h3>Organise your information</h3><p>Build a clear picture of the application steps and information you may need.</p></div><ArrowUpRight size={17}/></Link>
+        <Link className="home-approach-step" href="/faq" prefetch><span>03</span><div><h3>Verify before you apply</h3><p>Check current forms, fees and requirements with the relevant official authority.</p></div><ArrowUpRight size={17}/></Link>
       </div>
     </section>
     <footer className="home-modern-footer">
