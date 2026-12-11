@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { MessageCircle, X, Send, Plane, GraduationCap, BriefcaseBusiness, HelpCircle, ShieldCheck } from "lucide-react";
 
 const WHATSAPP_NUMBER = "919693445362";
@@ -28,7 +28,7 @@ export default function WhatsAppChatWidget() {
     window.location.href = `whatsapp://send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`;
   }
 
-  function submitMessage(event: React.FormEvent<HTMLFormElement>) {
+  function submitMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const value = draft.trim();
     if (!value) return;
