@@ -456,3 +456,24 @@
 @keyframes launch-confetti-fall{0%{top:-12%;opacity:0}12%{opacity:1}100%{top:115%;opacity:0;transform:translateX(calc((var(--i) - 14)* 10px)) rotate(760deg)}}
 @media(max-width:600px){.flyamor-launch-screen{padding:18px}.launch-logo{height:90px;width:min(74vw,250px)}.launch-content h1{font-size:clamp(36px,10vw,52px)}.launch-content>p{font-size:12px}.launch-ribbon{margin:22px 0 18px}.launch-skip{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.flyamor-launch-screen,.is-celebrating .launch-ribbon span,.is-celebrating .launch-confetti i{animation:none!important}.launch-progress>span{transition:none}}
+
+
+/* FLYAMOR brand palette: midnight navy, warm gold, ivory and graphite */
+:root{--flyamor-navy:#082b3b;--flyamor-navy-deep:#041d29;--flyamor-gold:#e5aa35;--flyamor-gold-light:#f5d27b;--flyamor-ink:#18232b;--flyamor-ivory:#f7f5ef}
+body{color:var(--flyamor-ink);background:var(--flyamor-ivory)}
+.visa-header.home-modern-header,.expanded-info-page .info-header,.info-header,.visa-route-page>header{background:linear-gradient(110deg,var(--flyamor-navy-deep),var(--flyamor-navy) 65%,#103e4d)!important;border-bottom:2px solid rgba(229,170,53,.85);box-shadow:0 7px 24px rgba(4,29,41,.14)}
+.visa-header.home-modern-header nav a,.expanded-info-page .info-header nav a,.info-header .text-link,.visa-route-page>header a{color:#fff!important}
+.visa-header.home-modern-header .visa-header-cta,.expanded-info-page .info-header>.text-link,.visa-route-page>header .visa-route-back{background:var(--flyamor-gold)!important;color:var(--flyamor-navy-deep)!important;border-color:var(--flyamor-gold)!important}
+.home-modern-footer,.expanded-info-footer,.visa-route-page>footer,.info-footer{background:linear-gradient(120deg,var(--flyamor-navy-deep),var(--flyamor-navy))!important;color:#f8f6ef!important;border-top:3px solid var(--flyamor-gold)!important}
+.home-modern-footer a,.expanded-info-footer a,.visa-route-page>footer a,.info-footer a{color:#fff!important}
+.home-modern-footer a:hover,.expanded-info-footer a:hover,.visa-route-page>footer a:hover,.info-footer a:hover{color:var(--flyamor-gold-light)!important}
+.home-footer-logo{width:clamp(190px,24vw,270px);height:82px;margin:0 auto 14px}
+.home-footer-logo img,.expanded-info-footer .flyamor-brand-logo img{filter:drop-shadow(0 3px 8px rgba(0,0,0,.28))!important}
+.visa-header.home-modern-header .visa-header-cta:hover,.button-gold:hover{background:var(--flyamor-gold-light)!important}
+.button-gold,.visa-header-cta,.expanded-info-page .button,.visa-route-page .button{background:var(--flyamor-gold);border-color:var(--flyamor-gold);color:var(--flyamor-navy-deep)}
+.visa-home-hero .visa-kicker,.expanded-info-hero .eyebrow,.info-hero .eyebrow{color:#b67b1e}
+.expanded-info-page .info-header .flyamor-brand-logo,.visa-header.home-modern-header .visa-logo-link,.visa-route-page>header .flyamor-brand-logo{filter:drop-shadow(0 3px 7px rgba(0,0,0,.2))}
+.flyamor-brand-logo img,.visa-header.home-modern-header .visa-logo-link img{object-fit:contain;object-position:left center}
+.flyamor-icon-accent{display:inline-block;width:22px;height:22px;background:url('/flyamor-icon.svg') center/contain no-repeat;vertical-align:middle}
+.home-modern-footer small,.expanded-info-footer small,.visa-route-page>footer small{color:rgba(255,255,255,.72)}
+@media(max-width:700px){.home-footer-logo{width:190px;height:70px;margin-left:0}.home-modern-footer,.expanded-info-footer,.visa-route-page>footer{padding-top:28px}}
