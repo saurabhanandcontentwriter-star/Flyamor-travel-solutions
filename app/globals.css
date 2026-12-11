@@ -256,3 +256,9 @@
 @keyframes hero-light-sweep{from{opacity:.25}to{opacity:.8}}
 @media(max-width:760px){.home-orbit{width:78vw;right:-22%;top:7%;opacity:.7}.home-orbit-two{width:62vw;right:-12%;top:13%}.home-flight-path{right:-18%;top:25%;width:70vw;height:120px}.home-flight-plane{right:9%;top:24%;width:38px;height:38px}.home-flight-plane svg{width:19px;height:19px}.home-motion-star-one{right:56%;top:16%}.home-motion-star-two{right:9%;top:61%}.home-modern-content{z-index:3}.home-floating-card{animation:none}}
 @media(prefers-reduced-motion:reduce){.home-modern-hero:after,.home-modern-glow,.home-orbit,.home-flight-plane,.home-motion-star,.home-modern-content .visa-kicker,.home-modern-content h1,.home-modern-content>p,.home-modern-content .visa-hero-actions,.home-hero-proof,.home-floating-card{animation:none!important;translate:none!important;transform:none!important}}
+
+
+/* Flyamor supplied-brand logo in the main site header */
+.visa-header .visa-logo-link{display:flex;align-items:center;flex:0 0 auto;width:clamp(148px,16vw,218px);height:62px;overflow:visible}
+.visa-header .visa-logo-link img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
+@media(max-width:760px){.visa-header .visa-logo-link{width:clamp(128px,39vw,176px);height:50px}}
