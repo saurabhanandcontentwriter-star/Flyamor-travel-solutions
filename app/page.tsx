@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowRight, ArrowUpRight, ShieldCheck, Globe2, ClipboardCheck, Compass, Plane } from "lucide-react";
+import LaunchCountdown from "./components/LaunchCountdown";
 
 export const metadata: Metadata = {
   title: "Flyamor Visa Assistance | Clear Guidance for Your Visa Journey",
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return <main className="visa-site home-modern">
+  return <LaunchCountdown><main className="visa-site home-modern">
     <header className="visa-header home-modern-header">
       <a className="visa-logo-link" href="/" aria-label="Flyamor Visa Consultancy home"><img src="/flyamor-logo.svg" alt="Flyamor Visa Consultancy" /></a>
       <nav aria-label="Main navigation"><a href="/services">Visa services</a><a href="/destinations">Destinations</a><a href="/process">Our process</a><a href="/about">About us</a><a href="/faq">FAQs</a></nav>
@@ -71,5 +72,5 @@ export default function Home() {
       <div><a href="/services">Services</a><a href="/destinations">Destinations</a><a href="/about">About</a><a href="/faq">FAQs</a><a href="/contact">Contact</a></div>
       <small>Flyamor is not a government agency or law firm. Visa decisions are made only by the relevant authorities. No approval is guaranteed.</small>
     </footer>
-  </main>;
+  </main></LaunchCountdown>;
 }
