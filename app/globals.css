@@ -688,3 +688,70 @@ a:focus-visible,button:focus-visible{outline:2px solid #e5aa35;outline-offset:4p
 .launch-music:hover{background:rgba(229,170,53,.2);transform:translateY(-2px)}
 .launch-music[aria-pressed="true"]{background:rgba(229,170,53,.24);border-color:#f5d27b}
 @media(max-width:600px){.launch-actions{width:100%;flex-direction:column;align-items:center}.launch-actions button{width:min(100%,300px)}}
+
+
+/* Consistent animated hero treatment across EVERY route */
+.expanded-info-hero,.info-hero,.visa-route-hero{
+ position:relative;isolation:isolate;overflow:hidden;
+}
+.expanded-info-hero>img{
+ transform:scale(1.035);animation:flyamor-hero-image-drift 24s ease-in-out infinite alternate;
+ will-change:transform;
+}
+.expanded-info-hero-overlay{
+ background:linear-gradient(105deg,rgba(3,24,34,.78) 0%,rgba(3,24,34,.48) 48%,rgba(3,24,34,.12) 100%)!important;
+}
+.expanded-info-hero:after,.info-hero:after,.visa-route-hero:after{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(112deg,transparent 20%,rgba(245,210,123,.11) 48%,transparent 70%);
+ transform:translateX(-120%);animation:flyamor-hero-light-sweep 9s ease-in-out infinite;
+}
+.expanded-info-hero-copy,.info-hero>* ,.visa-route-hero>*{
+ position:relative;z-index:2;
+}
+.expanded-info-hero-copy .eyebrow,.info-hero .eyebrow,.visa-route-hero>span{
+ animation:flyamor-hero-copy-in .75s .05s both;
+}
+.expanded-info-hero-copy h1,.info-hero h1,.visa-route-hero h1{
+ animation:flyamor-hero-copy-in .9s .16s both;
+ text-shadow:0 4px 26px rgba(0,0,0,.18);
+}
+.expanded-info-hero-copy p,.info-hero p,.visa-route-hero p{
+ animation:flyamor-hero-copy-in .85s .3s both;
+}
+.info-hero .button,.expanded-info-hero-copy a,.visa-route-hero a{
+ animation:flyamor-hero-copy-in .8s .44s both;
+}
+.info-hero{
+ overflow:hidden;
+ background-size:cover;
+ animation:flyamor-hero-bg 26s ease-in-out infinite alternate;
+}
+.info-hero:before,.visa-route-hero:before{
+ content:"";position:absolute;z-index:0;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 78% 25%,rgba(229,170,53,.2),transparent 38%),linear-gradient(120deg,rgba(8,43,59,.1),rgba(8,43,59,.34));
+ animation:flyamor-hero-glow 8s ease-in-out infinite alternate;
+}
+.visa-route-hero{
+ background:linear-gradient(120deg,#062635 0%,#0d3d4b 58%,#14515a 100%)!important;
+}
+.visa-route-hero:before{
+ background:radial-gradient(circle at 82% 22%,rgba(229,170,53,.24),transparent 24%),radial-gradient(circle at 15% 90%,rgba(95,160,145,.22),transparent 32%);
+}
+.visa-route-hero h1,.visa-route-hero p,.visa-route-hero>span{color:#fff}
+.visa-route-hero>span{color:#f0c66a!important;letter-spacing:.16em;font-weight:800}
+.expanded-info-hero-copy h1 em,.info-hero h1 em{color:#efc36b}
+.expanded-info-hero-copy h1,.info-hero h1,.visa-route-hero h1{will-change:transform,opacity}
+@keyframes flyamor-hero-image-drift{0%{transform:scale(1.035) translate3d(0,0,0)}100%{transform:scale(1.13) translate3d(-1.1%,-.7%,0)}}
+@keyframes flyamor-hero-light-sweep{0%,35%{transform:translateX(-120%)}70%,100%{transform:translateX(120%)}}
+@keyframes flyamor-hero-copy-in{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes flyamor-hero-bg{from{background-position:48% 48%;background-size:100% auto}to{background-position:55% 52%;background-size:108% auto}}
+@keyframes flyamor-hero-glow{from{opacity:.55;transform:scale(.98)}to{opacity:1;transform:scale(1.04)}}
+@media(max-width:700px){
+ .expanded-info-hero>img{animation-duration:30s}
+ .expanded-info-hero:after,.info-hero:after,.visa-route-hero:after{animation-duration:12s}
+ .info-hero{animation-duration:34s}
+}
+@media(prefers-reduced-motion:reduce){
+ .expanded-info-hero>img,.expanded-info-hero:after,.info-hero:after,.visa-route-hero:after,.expanded-info-hero-copy .eyebrow,.info-hero .eyebrow,.visa-route-hero>span,.expanded-info-hero-copy h1,.info-hero h1,.visa-route-hero h1,.expanded-info-hero-copy p,.info-hero p,.visa-route-hero p,.info-hero .button,.expanded-info-hero-copy a,.visa-route-hero a,.info-hero,.info-hero:before,.visa-route-hero:before{animation:none!important;transform:none!important}
+}
