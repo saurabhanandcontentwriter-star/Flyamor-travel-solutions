@@ -13,6 +13,7 @@ const quickTopics = [
 
 export default function WhatsAppChatWidget() {
   const [open, setOpen] = useState(false);
+  const [welcomeVisible, setWelcomeVisible] = useState(true);
   const [messages, setMessages] = useState<{ from: "bot" | "user"; text: string }[]>([
     { from: "bot", text: "Hello! Welcome to Flyamor. I can help you find the right visa guidance. What would you like to know?" },
   ]);
@@ -42,6 +43,7 @@ export default function WhatsAppChatWidget() {
   }
 
   return <>
+    {!open && welcomeVisible && <div className="fly-chat-welcome" role="status"><button type="button" className="fly-chat-welcome-close" onClick={() => setWelcomeVisible(false)} aria-label="Dismiss welcome message"><X size={14}/></button><span className="fly-chat-welcome-kicker">WELCOME TO FLYAMOR</span><strong>Planning your next journey?</strong><p>Ask us about visitor, student or work visa guidance. We’re happy to help you get started.</p><button type="button" className="fly-chat-welcome-cta" onClick={() => { setOpen(true); setWelcomeVisible(false); }}>Start a chat <MessageCircle size={14}/></button></div>}
     {open && <section className="fly-chat-panel" aria-label="Flyamor chat assistant">
       <header className="fly-chat-header">
         <span className="fly-chat-avatar"><MessageCircle size={19}/></span>
