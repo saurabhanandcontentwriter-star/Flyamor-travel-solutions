@@ -40,7 +40,9 @@ export default function HelpCentrePage() {
       if (!response.ok) throw new Error(data.error || "The assistant is temporarily unavailable.");
       setMessages(current => [...current, { role: "assistant", content: data.answer, citations: data.citations || [] }]);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Please try again.");
+      setMessages(current => current.slice(0, -1));
+      setDraft(value);
+      setError(err instanceof Error ? err.message : "The assistant is temporarily unavailable. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -71,7 +73,7 @@ export default function HelpCentrePage() {
           </article>)}
           {loading && <div className="help-chat-loading"><LoaderCircle size={16}/> Checking information and preparing your answer…</div>}
           {messages.length === 1 && <div className="help-chat-starters">{starters.map(item => <button type="button" key={item} onClick={() => void sendMessage(undefined, item)}>{item}<ArrowUpRight size={13}/></button>)}</div>}
-          {error && <div className="help-chat-error" role="alert">{error}</div>}
+          {error && <div className="help-chat-error" role="alert">{error} <span>Your message is back in the box so you can retry.</span></div>}
         </div>
         <form className="help-chat-compose" onSubmit={sendMessage}>
           <textarea value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void sendMessage(); } }} placeholder="Ask about a destination, visa route or document checklist…" maxLength={1500} rows={2} aria-label="Your question"/>
