@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { MessageCircle, X, Send, PhoneCall, Plane, GraduationCap, BriefcaseBusiness, HelpCircle, ShieldCheck } from "lucide-react";
 
 const WHATSAPP_NUMBER = "919693445362";
@@ -15,27 +15,46 @@ export default function WhatsAppChatWidget() {
   const [open, setOpen] = useState(false);
   const [welcomeVisible, setWelcomeVisible] = useState(false);
   const [soundNeedsTap, setSoundNeedsTap] = useState(false);
+  const soundPlayedRef = useRef(false);
 
   function playNotificationSound() {
+    if (soundPlayedRef.current) return;
     try {
       const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AudioContextClass) { setSoundNeedsTap(true); return; }
       const context = new AudioContextClass();
       const play = () => {
-        const oscillator = context.createOscillator();
-        const gain = context.createGain();
-        oscillator.type = "sine";
-        oscillator.frequency.setValueAtTime(880, context.currentTime);
-        oscillator.frequency.setValueAtTime(1174.66, context.currentTime + 0.12);
-        gain.gain.setValueAtTime(0.0001, context.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.12, context.currentTime + 0.025);
-        gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.32);
-        oscillator.connect(gain); gain.connect(context.destination);
-        oscillator.start(); oscillator.stop(context.currentTime + 0.34);
-        window.setTimeout(() => void context.close(), 500);
+        if (soundPlayedRef.current) { void context.close(); return; }
+        soundPlayedRef.current = true;
+        const master = context.createGain();
+        master.gain.setValueAtTime(0.0001, context.currentTime);
+        master.gain.exponentialRampToValueAtTime(0.24, context.currentTime + 0.025);
+        master.gain.setValueAtTime(0.24, context.currentTime + 0.42);
+        master.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.75);
+        master.connect(context.destination);
+        // Original two-note notification chime, synthesized locally (no audio download).
+        [880, 1174.66, 1396.91].forEach((frequency, index) => {
+          const oscillator = context.createOscillator();
+          const envelope = context.createGain();
+          const startAt = context.currentTime + index * 0.13;
+          oscillator.type = "sine";
+          oscillator.frequency.setValueAtTime(frequency, startAt);
+          envelope.gain.setValueAtTime(0.0001, startAt);
+          envelope.gain.exponentialRampToValueAtTime(index === 2 ? 0.5 : 0.34, startAt + 0.025);
+          envelope.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.48);
+          oscillator.connect(envelope);
+          envelope.connect(master);
+          oscillator.start(startAt);
+          oscillator.stop(startAt + 0.5);
+        });
+        window.setTimeout(() => void context.close(), 1100);
+        setSoundNeedsTap(false);
       };
       if (context.state === "suspended") {
-        void context.resume().then(() => { if (context.state === "running") play(); else setSoundNeedsTap(true); }).catch(() => setSoundNeedsTap(true));
+        void context.resume().then(() => {
+          if (context.state === "running") play();
+          else { setSoundNeedsTap(true); void context.close(); }
+        }).catch(() => { setSoundNeedsTap(true); void context.close(); });
       } else play();
     } catch { setSoundNeedsTap(true); }
   }
