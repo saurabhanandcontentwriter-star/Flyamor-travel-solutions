@@ -841,3 +841,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #e5aa35;outline-offset:4p
 @media(prefers-reduced-data:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+
+.fly-chat-sound-enable{display:inline-flex;align-items:center;gap:7px;margin:0 8px 12px 0;padding:8px 11px;border:1px solid #d8bd7c;border-radius:8px;background:#fff;color:#173b46;font-size:10px;font-weight:700;cursor:pointer}
+.fly-chat-sound-enable:hover{background:#f5f0e3}
