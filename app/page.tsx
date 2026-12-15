@@ -12,7 +12,7 @@ export default function Home() {
   return <main className="visa-site home-modern">
     <header className="visa-header home-modern-header">
       <a className="visa-logo-link" href="/" aria-label="Flyamor Visa Consultancy home"><img src="/flyamor-logo.svg" alt="Flyamor Visa Consultancy" /></a>
-      <nav aria-label="Main navigation"><a href="/services">Visa services</a><a href="/destinations">Destinations</a><a href="/process">Our process</a><a href="/about">About us</a><a href="/faq">FAQs</a><a href="/contact">Contact</a></nav>
+      <nav aria-label="Main navigation"><a href="/services">Visa services</a><a href="/destinations">Destinations</a><a href="/process">Our process</a><a href="/about">About us</a><a href="/faq">FAQs</a><a href="/help-centre">AI Help Centre</a><a href="/contact">Contact</a></nav>
       <a className="visa-header-cta" href="/contact">Visa enquiry <ArrowUpRight size={15}/></a>
       <a className="visa-mobile-menu" href="/services" aria-label="Explore visa services"><span>EXPLORE</span><ArrowUpRight size={16}/></a>
     </header>
@@ -69,7 +69,7 @@ export default function Home() {
     <footer className="home-modern-footer">
       <a className="flyamor-brand-logo home-footer-logo" href="/" aria-label="Flyamor homepage"><img src="/flyamor-logo.svg" alt="Flyamor Travel Solutions" /></a>
       <p>Independent visa-process information and application-preparation guidance.</p>
-      <div><a href="/services">Services</a><a href="/destinations">Destinations</a><a href="/about">About</a><a href="/faq">FAQs</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy</a><a href="/terms-and-conditions">Terms</a></div>
+      <div><a href="/services">Services</a><a href="/destinations">Destinations</a><a href="/about">About</a><a href="/faq">FAQs</a><a href="/help-centre">AI Help Centre</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy</a><a href="/terms-and-conditions">Terms</a></div>
       <small>Flyamor is not a government agency or law firm. Visa decisions are made only by the relevant authorities. No approval is guaranteed.</small>
     </footer>
   </main>;
