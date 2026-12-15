@@ -12,7 +12,7 @@ export default function Home() {
   return <main className="visa-site home-modern">
     <header className="visa-header home-modern-header">
       <a className="visa-logo-link" href="/" aria-label="Flyamor Visa Consultancy home"><img src="/flyamor-logo.svg" alt="Flyamor Visa Consultancy" /></a>
-      <nav aria-label="Main navigation"><a href="/services">Visa services</a><a href="/destinations">Destinations</a><a href="/process">Our process</a><a href="/about">About us</a><a href="/faq">FAQs</a><a href="/help-centre">AI Help Centre</a><a href="/contact">Contact</a></nav>
+      <nav aria-label="Main navigation"><a href="/services">Visa services</a><a href="/destinations">Destinations</a><a href="/process">Our process</a><a href="/about">About us</a><a href="/faq">FAQs</a><a href="/contact">Contact</a></nav>
       <a className="visa-header-cta" href="/contact">Visa enquiry <ArrowUpRight size={15}/></a>
       <a className="visa-mobile-menu" href="/services" aria-label="Explore visa services"><span>EXPLORE</span><ArrowUpRight size={16}/></a>
     </header>
