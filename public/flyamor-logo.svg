@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 420" role="img" aria-labelledby="title desc">
+<title id="title">Flyamor Travel Solutions</title><desc id="desc">Flyamor wing and star emblem with black wordmark and gold accent.</desc>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8d77a"/><stop offset=".55" stop-color="#d99a27"/><stop offset="1" stop-color="#a96d13"/></linearGradient></defs>
+<g transform="translate(20 42)">
+<path d="M30 18 C100 70 174 116 252 160 L315 189 L225 181 L100 130 C72 116 46 83 30 18Z" fill="#ffffff"/>
+<path d="M75 150 L245 204 L335 210 L220 226 L115 194Z" fill="#ffffff"/>
+<path d="M116 224 L258 240 L322 251 L215 265 L145 254Z" fill="#ffffff"/>
+<path d="M152 281 Q260 225 390 220 L440 230 Q327 246 215 310Z" fill="#ffffff"/>
+<path d="M350 76 L375 142 L442 151 L382 179 L365 247 L337 184 L274 173 L329 139Z" fill="url(#gold)"/>
+<path d="M305 72 Q400 25 475 48" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
+</g>
+<text x="500" y="220" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="180" font-weight="900" letter-spacing="-5">FLYAMOR</text>
+<path d="M508 265 H1380" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+<text x="510" y="345" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="68" font-weight="700" letter-spacing="9">TRAVEL SOLUTIONS</text>
+</svg>
