@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { MessageCircle, X, Send, PhoneCall, Plane, GraduationCap, BriefcaseBusiness, HelpCircle, ShieldCheck } from "lucide-react";
 
 const WHATSAPP_NUMBER = "919693445362";
@@ -13,7 +13,46 @@ const quickTopics = [
 
 export default function WhatsAppChatWidget() {
   const [open, setOpen] = useState(false);
-  const [welcomeVisible, setWelcomeVisible] = useState(true);
+  const [welcomeVisible, setWelcomeVisible] = useState(false);
+  const [soundNeedsTap, setSoundNeedsTap] = useState(false);
+
+  function playNotificationSound() {
+    try {
+      const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AudioContextClass) { setSoundNeedsTap(true); return; }
+      const context = new AudioContextClass();
+      const play = () => {
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(880, context.currentTime);
+        oscillator.frequency.setValueAtTime(1174.66, context.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.0001, context.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.12, context.currentTime + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.32);
+        oscillator.connect(gain); gain.connect(context.destination);
+        oscillator.start(); oscillator.stop(context.currentTime + 0.34);
+        window.setTimeout(() => void context.close(), 500);
+      };
+      if (context.state === "suspended") {
+        void context.resume().then(() => { if (context.state === "running") play(); else setSoundNeedsTap(true); }).catch(() => setSoundNeedsTap(true));
+      } else play();
+    } catch { setSoundNeedsTap(true); }
+  }
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem("flyamor-welcome-notification-shown") === "yes") return;
+      window.localStorage.setItem("flyamor-welcome-notification-shown", "yes");
+      setWelcomeVisible(true);
+      const timer = window.setTimeout(playNotificationSound, 450);
+      return () => window.clearTimeout(timer);
+    } catch {
+      setWelcomeVisible(true);
+      const timer = window.setTimeout(playNotificationSound, 450);
+      return () => window.clearTimeout(timer);
+    }
+  }, []);
   const [messages, setMessages] = useState<{ from: "bot" | "user"; text: string }[]>([
     { from: "bot", text: "Hello! Welcome to Flyamor. I can help you find the right visa guidance. What would you like to know?" },
   ]);
@@ -43,7 +82,7 @@ export default function WhatsAppChatWidget() {
   }
 
   return <>
-    {!open && welcomeVisible && <div className="fly-chat-welcome" role="status"><button type="button" className="fly-chat-welcome-close" onClick={() => setWelcomeVisible(false)} aria-label="Dismiss welcome message"><X size={14}/></button><span className="fly-chat-welcome-kicker">WELCOME TO FLYAMOR</span><strong>Planning your next journey?</strong><p>Ask us about visitor, student or work visa guidance. We’re happy to help you get started.</p><button type="button" className="fly-chat-welcome-cta" onClick={() => { setOpen(true); setWelcomeVisible(false); }}>Start a chat <MessageCircle size={14}/></button></div>}
+    {!open && welcomeVisible && <div className="fly-chat-welcome" role="status"><button type="button" className="fly-chat-welcome-close" onClick={() => setWelcomeVisible(false)} aria-label="Dismiss welcome message"><X size={14}/></button><span className="fly-chat-welcome-kicker">WELCOME TO FLYAMOR</span><strong>Planning your next journey?</strong><p>Ask us about visitor, student or work visa guidance. We’re happy to help you get started.</p>{soundNeedsTap && <button type="button" className="fly-chat-sound-enable" onClick={playNotificationSound}>Enable notification sound</button>}<button type="button" className="fly-chat-welcome-cta" onClick={() => { setOpen(true); setWelcomeVisible(false); }}>Start a chat <MessageCircle size={14}/></button></div>}
     {open && <section className="fly-chat-panel" aria-label="Flyamor chat assistant">
       <header className="fly-chat-header">
         <span className="fly-chat-avatar"><MessageCircle size={19}/></span>
