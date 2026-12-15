@@ -28,7 +28,7 @@ SAFETY AND ACCURACY:
 export async function POST(request: NextRequest) {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
-    return NextResponse.json({ error: "The AI assistant is not configured yet. Please try again later." }, { status: 503 });
+    return NextResponse.json({ error: "Flyamor AI is temporarily unavailable while its service setup is being completed. Your question has not been lost—please try again shortly." }, { status: 503 });
   }
 
   try {
