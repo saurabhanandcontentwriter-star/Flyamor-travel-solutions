@@ -72,6 +72,21 @@ export default function WhatsAppChatWidget() {
       return () => window.clearTimeout(timer);
     }
   }, []);
+  useEffect(() => {
+    if (!soundNeedsTap || soundPlayedRef.current) return;
+    const unlock = () => {
+      playNotificationSound();
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+    window.addEventListener("pointerdown", unlock, { once: true });
+    window.addEventListener("keydown", unlock, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+  }, [soundNeedsTap]);
+
   const [messages, setMessages] = useState<{ from: "bot" | "user"; text: string }[]>([
     { from: "bot", text: "Hello! Welcome to Flyamor. I can help you find the right visa guidance. What would you like to know?" },
   ]);
