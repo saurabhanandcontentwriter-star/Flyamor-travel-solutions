@@ -60,17 +60,10 @@ export default function WhatsAppChatWidget() {
   }
 
   useEffect(() => {
-    try {
-      if (window.localStorage.getItem("flyamor-welcome-notification-shown") === "yes") return;
-      window.localStorage.setItem("flyamor-welcome-notification-shown", "yes");
-      setWelcomeVisible(true);
-      const timer = window.setTimeout(playNotificationSound, 450);
-      return () => window.clearTimeout(timer);
-    } catch {
-      setWelcomeVisible(true);
-      const timer = window.setTimeout(playNotificationSound, 450);
-      return () => window.clearTimeout(timer);
-    }
+    // Show the welcome card once each time the website is opened.
+    setWelcomeVisible(true);
+    const timer = window.setTimeout(playNotificationSound, 180);
+    return () => window.clearTimeout(timer);
   }, []);
   useEffect(() => {
     if (!soundNeedsTap || soundPlayedRef.current) return;
