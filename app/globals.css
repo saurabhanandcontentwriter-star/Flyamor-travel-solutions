@@ -765,3 +765,18 @@ html{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Navigation FAQ anchor and upgraded homepage FAQ */
+.desktop-nav a[href="#faqs"]{color:#f0d98f}
+.desktop-nav a[href="#faqs"]:hover{color:#171108}
+.travel-faq{scroll-margin-top:100px}
+.travel-faq>div:first-child .text-link{display:inline-flex;align-items:center;gap:9px;margin-top:15px;color:#b8892e;font-size:11px}
+.travel-faq-list details{padding:22px 0;border-bottom:1px solid #d9cba9}
+.travel-faq-list details:first-child{border-top:1px solid #d9cba9}
+.travel-faq-list summary{font-size:17px;line-height:1.5;padding:0 42px 0 0;color:#211a0d;transition:color .2s ease}
+.travel-faq-list summary:hover{color:#a77a20}
+.travel-faq-list summary:after{content:"+";width:25px;height:25px;right:0;top:0;border:1px solid #b8892e;border-radius:50%;display:grid;place-items:center;font-size:17px;line-height:1;color:#b8892e;transition:transform .25s ease,background .25s ease,color .25s ease}
+.travel-faq-list details[open] summary:after{content:"−";background:#b8892e;color:#090909;transform:rotate(180deg)}
+.travel-faq-list details p{font-size:12px;line-height:1.9;color:#6e6658;max-width:680px;margin:14px 38px 0 0}
+@media(max-width:760px){.travel-faq-list summary{font-size:16px}.travel-faq-list details{padding:19px 0}.travel-faq-list details p{font-size:11px;margin-right:20px}.travel-faq>div:first-child .text-link{margin-top:8px}}
