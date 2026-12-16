@@ -22,7 +22,6 @@ export default function FlyamorEnquiryPopup() {
   const [notice, setNotice] = useState(true);
   return <>
     {notice && <div className="flyamor-notice" role="status"><div><strong>Planning a journey?</strong><span>Explore travel services, destinations and holiday ideas.</span></div><button onClick={() => setNotice(false)} aria-label="Dismiss notification">×</button></div>}
-    <button className="flyamor-enquiry-launch" onClick={() => { playPopupTone(); setOpen(true); }}>Quick enquiry <span>↗</span></button>
     {open && <div className="flyamor-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setOpen(false); }}>
       <section className="flyamor-enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="flyamor-enquiry-title">
         <button className="flyamor-modal-close" onClick={() => setOpen(false)} aria-label="Close enquiry popup">×</button>
