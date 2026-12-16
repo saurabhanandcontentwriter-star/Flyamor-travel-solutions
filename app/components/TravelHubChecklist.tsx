@@ -1,17 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDownToLine, CheckCircle2, ChevronRight, FileCheck2, ShieldCheck } from "lucide-react";
+import { ArrowDownToLine, CheckCircle2, ChevronRight, FileCheck2, ShieldCheck, RotateCcw, ClipboardCheck } from "lucide-react";
 
-const tasks = [
-  "Check the correct visitor visa category for your nationality",
-  "Review passport validity requirements",
-  "Confirm the official application form and fee",
-  "Prepare travel purpose and itinerary information",
-  "Review accommodation and funding evidence requirements",
-  "Check appointment, biometrics and processing instructions",
-  "Verify all details on the destination authority website",
+const taskGroups = [
+  { title: "01 · Before you begin", intro: "Confirm the route and basic travel requirements.", tasks: ["Check whether you need a UK visa or an electronic travel authorisation (ETA)", "Choose the visitor route that matches your actual purpose of travel", "Review passport validity and identity details"] },
+  { title: "02 · Plan your visit", intro: "Organise the information that explains your trip.", tasks: ["Write down your intended travel dates and length of stay", "Prepare a clear outline of your tourism or visit plans", "Review where you may stay and how the trip will be funded"] },
+  { title: "03 · Prepare your application", intro: "Use current official instructions for forms and appointments.", tasks: ["Read the current application form guidance and fee information", "Check whether an appointment or biometrics are required"] },
+  { title: "04 · Final review", intro: "Check accuracy before submitting anything.", tasks: ["Check that all details are accurate and consistent", "Verify the latest requirements on the official GOV.UK website"] },
 ];
+const tasks = taskGroups.flatMap((group) => group.tasks);
 
 function pdfEscape(value: string) {
   return value.normalize("NFKD").replace(/[^\x20-\x7E]/g, "").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
@@ -31,15 +29,15 @@ function makeChecklistPdf(checked: boolean[]) {
   addText(62, 642, 11, "Before you apply", "F2");
   addText(62, 622, 9, "Use this checklist to organise your preparation. Requirements depend on your", "F1", "0.35 0.40 0.41");
   addText(62, 607, 9, "nationality, circumstances and travel purpose. Check the latest official guidance.", "F1", "0.35 0.40 0.41");
-  let y = 560;
+  let y = 566;
   tasks.forEach((task, i) => {
     lines.push("0.88 0.88 0.84 RG 62 " + (y - 16) + " 14 14 re S");
     if (checked[i]) {
       lines.push("0.22 0.50 0.46 RG 64 " + (y - 10) + " m 68 " + (y - 14) + " l 75 " + (y - 4) + " l S");
     }
-    addText(88, y - 5, 10, task, "F1", "0.15 0.22 0.24");
+    addText(88, y - 5, 9, task, "F1", "0.15 0.22 0.24");
     lines.push("0.89 0.88 0.84 RG 62 " + (y - 29) + " m 533 " + (y - 29) + " l S");
-    y -= 55;
+    y -= 38;
   });
   addText(62, 145, 11, "Important reminders", "F2");
   addText(62, 124, 9, "• Use the official UK government website for current visa routes, fees and forms.", "F1", "0.35 0.40 0.41");
@@ -101,26 +99,35 @@ export default function TravelHubChecklist() {
       </section>
       <section className="travel-hub-content" aria-labelledby="checklist-title">
         <div className="travel-hub-card">
+          <div className="travel-hub-intro-strip"><ClipboardCheck size={19}/><span>Work through each stage at your own pace. Tick items as you complete them.</span></div>
           <div className="travel-hub-card-head">
             <div>
               <span className="travel-hub-eyebrow">DESTINATION CHECKLIST</span>
               <h2 id="checklist-title">United Kingdom · Tourism / Visit</h2>
-              <p>{completed} of {tasks.length} tasks completed</p>
+              <p>{completed} of {tasks.length} tasks completed · {progress}% complete</p>
             </div>
             <div className="travel-hub-progress" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}><span style={{ width: progress + "%" }}/></div>
           </div>
-          <div className="travel-hub-task-grid">
-            {tasks.map((task, index) => (
-              <label className={checked[index] ? "travel-hub-task is-checked" : "travel-hub-task"} key={task}>
-                <input type="checkbox" checked={checked[index]} onChange={(event) => setChecked((old) => old.map((value, i) => i === index ? event.target.checked : value))}/>
-                <span className="travel-hub-checkbox"><CheckCircle2 size={17}/></span>
-                <span>{task}</span>
-              </label>
+          <div className="travel-hub-sections">
+            {taskGroups.map((group) => (
+              <section className="travel-hub-task-section" key={group.title}>
+                <div className="travel-hub-section-heading"><div><h3>{group.title}</h3><p>{group.intro}</p></div><span>{group.tasks.filter((task) => checked[tasks.indexOf(task)]).length}/{group.tasks.length}</span></div>
+                <div className="travel-hub-task-grid">
+                  {group.tasks.map((task) => {
+                    const index = tasks.indexOf(task);
+                    return <label className={checked[index] ? "travel-hub-task is-checked" : "travel-hub-task"} key={task}>
+                      <input type="checkbox" checked={checked[index]} onChange={(event) => setChecked((old) => old.map((value, i) => i === index ? event.target.checked : value))}/>
+                      <span className="travel-hub-checkbox"><CheckCircle2 size={17}/></span><span>{task}</span>
+                    </label>;
+                  })}
+                </div>
+              </section>
             ))}
           </div>
           <div className="travel-hub-download-row">
-            <button type="button" className="travel-hub-download" onClick={downloadPdf}><ArrowDownToLine size={17}/> Download checklist PDF</button>
-            <span><FileCheck2 size={15}/> Includes your checked items</span>
+            <button type="button" className="travel-hub-download" onClick={downloadPdf}><ArrowDownToLine size={17}/> Download progress PDF</button>
+            <button type="button" className="travel-hub-reset" onClick={() => setChecked(tasks.map(() => false))}><RotateCcw size={15}/> Reset checklist</button>
+            <span><FileCheck2 size={15}/> Your checked items are included</span>
           </div>
           <p className="travel-hub-disclaimer"><ShieldCheck size={16}/> This is a general preparation checklist, not an official or exhaustive document list. Always confirm current requirements with the relevant authority.</p>
         </div>
