@@ -199,3 +199,63 @@
 @media(max-width:900px){.hero-modern-panel{right:6%;width:34vw}.hero-content{left:7%;max-width:58%}.hero-content h1{font-size:clamp(54px,7vw,78px)}}
 @media(max-width:700px){.hero{height:auto;min-height:790px;padding:1px 0}.hero-video{object-position:57% center}.hero-content{left:7%;right:7%;top:42%;max-width:none;transform:translateY(-42%)}.hero-content h1{font-size:clamp(49px,13vw,70px);margin:23px 0 17px}.hero-content>p{font-size:13px;max-width:390px}.hero-actions{gap:18px;flex-wrap:wrap;margin-top:27px}.hero-modern-panel{left:7%;right:7%;bottom:78px;width:auto;padding:15px 18px}.hero-panel-links a{font-size:14px;padding:10px 0}.hero-bottom-note{left:7%;bottom:28px;font-size:7px;letter-spacing:.13em}}
 @media(prefers-reduced-motion:reduce){.hero-modern-panel{animation:none}}
+
+
+/* Mia: premium dimensional virtual travel assistant */
+.flyamor-chat-panel{width:min(370px,calc(100vw - 28px));max-height:min(690px,calc(100svh - 110px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #d9d4c8;border-radius:20px;background:#fbfaf7;box-shadow:0 24px 80px #061b2580}
+.flyamor-chat-header{display:flex;align-items:center;gap:12px;padding:15px 16px;background:linear-gradient(120deg,#102c3a,#1c4652);color:white}
+.flyamor-chat-header>div{display:grid;gap:5px;min-width:0;flex:1}
+.flyamor-chat-header>div strong{font-size:12px;letter-spacing:.01em}
+.flyamor-chat-header>div span{font-size:9px;color:#d5e1de;display:flex;align-items:center;gap:6px}
+.flyamor-online-dot{width:6px;height:6px;border-radius:50%;background:#79d2a1;box-shadow:0 0 0 4px #79d2a122}
+.flyamor-chat-header>button{border:0;background:#ffffff18;color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;cursor:pointer}
+.flyamor-girl-avatar{position:relative;display:inline-block;width:44px;height:44px;flex:0 0 44px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 22%,#fff2d8,#d5b58c 56%,#765e55);box-shadow:inset 0 2px 7px #fff9,0 3px 12px #06192340;border:1px solid #e9d4ac}
+.flyamor-avatar-hair{position:absolute;z-index:2;left:10px;top:5px;width:25px;height:31px;border-radius:48% 48% 42% 42%;background:linear-gradient(100deg,#241c1a,#49302a 55%,#171719);box-shadow:2px 3px 3px #1a111166}
+.flyamor-avatar-face{position:absolute;z-index:3;left:14px;top:11px;width:17px;height:20px;border-radius:44% 44% 48% 48%;background:linear-gradient(120deg,#f8d7b8,#d99e7c);box-shadow:inset -2px -1px 3px #a56b5a55}
+.flyamor-avatar-face i{position:absolute;top:8px;width:2px;height:2px;border-radius:50%;background:#342522}
+.flyamor-avatar-face i:first-child{left:4px}.flyamor-avatar-face i:nth-child(2){right:4px}
+.flyamor-avatar-face b{position:absolute;left:7px;top:13px;width:4px;height:2px;border-bottom:1px solid #a95752;border-radius:50%}
+.flyamor-avatar-neck{position:absolute;z-index:2;left:20px;top:28px;width:7px;height:7px;background:#d99e7c}
+.flyamor-avatar-body{position:absolute;z-index:3;left:9px;bottom:-8px;width:27px;height:21px;border-radius:50% 50% 0 0;background:linear-gradient(120deg,#f3e8d5,#fff 55%,#c8d5d1);border-top:2px solid #d9b77a}
+.flyamor-avatar-sparkle{position:absolute;z-index:4;right:2px;top:2px;color:#fff2c8;font-size:10px;text-shadow:0 0 5px #fff}
+.flyamor-chat-welcome{margin:13px 13px 8px;padding:14px;background:linear-gradient(135deg,#f2eee4,#fff);border:1px solid #e8e1d3;border-radius:13px;display:grid;gap:8px}
+.flyamor-welcome-chip{display:inline-flex;align-items:center;gap:5px;color:#a17b42;font-size:8px;letter-spacing:.14em;font-weight:700}
+.flyamor-chat-welcome>strong{font:500 18px 'Playfair Display',serif;color:#102c3a}
+.flyamor-chat-welcome>span:not(.flyamor-welcome-chip){font-size:10px;line-height:1.6;color:#687579}
+.flyamor-chat-welcome>a{display:flex;align-items:center;justify-content:center;gap:7px;background:#168b57;color:#fff;border-radius:9px;padding:10px 12px;font-size:10px;font-weight:700;margin-top:2px;transition:background .2s}
+.flyamor-chat-welcome>a:hover{background:#0d7145}
+.flyamor-chat-messages{padding:8px 13px;overflow-y:auto;display:grid;gap:9px;min-height:30px;max-height:210px}
+.flyamor-chat-bot-row{display:flex;align-items:flex-end;gap:7px}
+.flyamor-chat-bot-row .flyamor-girl-avatar{width:27px;height:27px;flex-basis:27px}
+.flyamor-chat-bot-row .flyamor-avatar-hair{left:6px;top:3px;width:16px;height:20px}
+.flyamor-chat-bot-row .flyamor-avatar-face{left:9px;top:7px;width:10px;height:13px}
+.flyamor-chat-bot-row .flyamor-avatar-face i{top:5px;width:1px;height:1px}
+.flyamor-chat-bot-row .flyamor-avatar-face i:first-child{left:2px}.flyamor-chat-bot-row .flyamor-avatar-face i:nth-child(2){right:2px}
+.flyamor-chat-bot-row .flyamor-avatar-face b{left:4px;top:9px;width:3px}
+.flyamor-chat-bot-row .flyamor-avatar-neck{left:12px;top:18px;width:4px;height:4px}
+.flyamor-chat-bot-row .flyamor-avatar-body{left:5px;width:17px;height:13px}
+.flyamor-chat-bot-row .flyamor-avatar-sparkle{font-size:7px}
+.flyamor-chat-bot{margin:0;max-width:85%;padding:10px 12px;background:#f0eee8;border-radius:12px 12px 12px 3px;color:#46565b;font-size:10px;line-height:1.65}
+.flyamor-chat-user{display:flex;justify-content:flex-end;margin:0}
+.flyamor-chat-user-bubble{margin:0;max-width:85%;padding:10px 12px;background:#153b48;border-radius:12px 12px 3px 12px;color:#fff;font-size:10px;line-height:1.6}
+.flyamor-typing{color:#8a928e;font-style:italic}
+.flyamor-chat-suggestions{display:flex;gap:6px;flex-wrap:wrap;padding:7px 13px}
+.flyamor-chat-suggestions button{border:1px solid #d8d1c2;background:#fff;border-radius:30px;padding:7px 9px;color:#496067;font-size:9px;cursor:pointer}
+.flyamor-chat-suggestions button:hover{border-color:#438b84;background:#f2f7f4}
+.flyamor-chat-compose{display:flex;gap:7px;padding:9px 12px;border-top:1px solid #e9e5dc;background:#fff}
+.flyamor-chat-compose input{flex:1;min-width:0;border:1px solid #e4e0d7;border-radius:22px;padding:10px 13px;outline:none;font-size:10px;color:#20323a}
+.flyamor-chat-compose input:focus{border-color:#438b84}
+.flyamor-chat-compose button{width:38px;height:38px;border:0;border-radius:50%;background:#153b48;color:#fff;display:grid;place-items:center;cursor:pointer}
+.flyamor-chat-compose button:disabled{opacity:.4;cursor:not-allowed}
+.flyamor-chat-disclaimer{padding:0 14px 12px;background:#fff;color:#89918e;font-size:8px;line-height:1.5}
+.flyamor-chat-launcher{display:flex;align-items:center;gap:9px}
+.flyamor-launcher-avatar .flyamor-girl-avatar{width:25px;height:25px;flex-basis:25px}
+.flyamor-launcher-avatar .flyamor-avatar-hair{left:6px;top:3px;width:14px;height:18px}
+.flyamor-launcher-avatar .flyamor-avatar-face{left:8px;top:6px;width:10px;height:12px}
+.flyamor-launcher-avatar .flyamor-avatar-face i{top:5px;width:1px;height:1px}
+.flyamor-launcher-avatar .flyamor-avatar-face i:first-child{left:2px}.flyamor-launcher-avatar .flyamor-avatar-face i:nth-child(2){right:2px}
+.flyamor-launcher-avatar .flyamor-avatar-face b{left:4px;top:8px;width:3px}
+.flyamor-launcher-avatar .flyamor-avatar-neck{left:11px;top:17px;width:4px;height:4px}
+.flyamor-launcher-avatar .flyamor-avatar-body{left:5px;width:15px;height:11px}
+.flyamor-launcher-avatar .flyamor-avatar-sparkle{font-size:6px}
+@media(max-width:640px){.flyamor-chat-panel{max-height:calc(100svh - 95px)}.flyamor-chat-messages{max-height:180px}}
