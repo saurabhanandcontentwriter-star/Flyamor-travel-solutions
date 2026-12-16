@@ -34,7 +34,7 @@ export default function Home() {
       <header className="site-header">
         <Wordmark />
         <nav className="desktop-nav" aria-label="Main navigation">
-          <a href="/services">Our services</a><a href="/destinations">Destinations</a><a href="/travel-hub">Travel Hub</a><a href="/about">About us</a>
+          <a href="/services">Our services</a><a href="/destinations">Destinations</a><a href="/travel-hub">Travel Hub</a><a href="/about">About us</a><a href="#faqs">FAQs</a>
         </nav>
         <a className="header-cta" href="/contact">Plan your trip <ArrowUpRight size={15} /></a>
         <a className="mobile-menu" href="/services" aria-label="Jump to services"><Menu /></a>
@@ -93,13 +93,16 @@ export default function Home() {
         <div className="section-heading"><div><span className="eyebrow">NOTES FROM THE WORLD</span><h2>Little moments.<br/><em>Big memories.</em></h2></div><p>A visual collection to spark your next travel idea.</p></div>
         <div className="story-gallery"><Photo id="photo-1494783367193-149034c05e8f"/><Photo id="photo-1500534623283-312aade485b7"/><Photo id="photo-1518837695005-2083093ee35b"/><Photo id="photo-1469474968028-56623f02e42e"/></div>
       </section>
-      <section className="travel-faq section-wrap">
-        <div><span className="eyebrow">A FEW USEFUL ANSWERS</span><h2>Good to know<br/><em>before you go.</em></h2><p>Some quick answers to help you get started.</p></div>
+      <section className="travel-faq section-wrap" id="faqs">
+        <div><span className="eyebrow">FLYAMOR · FREQUENTLY ASKED QUESTIONS</span><h2>Clear answers.<br/><em>Confident journeys.</em></h2><p>Explore common questions about visa preparation, travel planning, documents and getting support from our team.</p><a className="text-link" href="/contact">Still have a question? Talk to us <ArrowRight size={16}/></a></div>
         <div className="travel-faq-list">
-          <details><summary>Can you help me plan a trip if I only have an idea?</summary><p>Yes. Share the kind of experience, destination ideas and approximate dates you have in mind. Our team can help you explore next steps.</p></details>
-          <details><summary>Can I ask about flights and accommodation?</summary><p>Yes. Send your route, dates and preferences through our enquiry page. Availability and pricing are confirmed individually.</p></details>
-          <details><summary>Where can I find travel preparation tips?</summary><p>Visit the Travel Hub for useful planning information and checklist resources.</p></details>
-          <details><summary>How do I speak with the Flyamor team?</summary><p>Use the Contact page or the WhatsApp link to send an enquiry to our team.</p></details>
+          <details><summary>Can Flyamor help me understand the visa application process?</summary><p>Yes. We can provide general guidance on the application process, help you understand common document requirements and point you towards relevant official resources. The exact requirements depend on your destination, nationality and purpose of travel.</p></details>
+          <details><summary>Which documents may I need for a visa application?</summary><p>Requirements vary by country and visa category. Common examples include a valid passport, application form, photographs, travel itinerary, accommodation details, financial evidence and supporting documents relevant to your visit. Always check the latest checklist published by the destination country's official immigration authority or embassy.</p></details>
+          <details><summary>Does Flyamor guarantee visa approval?</summary><p>No. Visa decisions are made solely by the relevant embassy, consulate or immigration authority. Flyamor can offer preparation guidance, but cannot guarantee approval, processing time or entry into a country.</p></details>
+          <details><summary>How early should I start preparing for international travel?</summary><p>Start as early as practical. Check passport validity, visa or electronic travel authorisation requirements, appointment availability and document preparation timelines well before booking non-refundable travel. Official processing times can change.</p></details>
+          <details><summary>Can Flyamor help with flights, hotels and itinerary planning too?</summary><p>Yes. You can enquire about flight options, accommodation and trip planning alongside your destination research. Availability, final prices and booking conditions are confirmed separately before any reservation is made.</p></details>
+          <details><summary>How can I get a quote or discuss my travel plans?</summary><p>Visit our Contact page and share your destination, approximate dates, number of travellers and the support you need. Our team can review your enquiry and explain the next steps. An enquiry is not a confirmed booking.</p></details>
+          <details><summary>Where can I find reliable travel and visa information?</summary><p>Visit the Flyamor Travel Hub for preparation resources, and verify visa, entry and transit rules with the official government or immigration website for your destination before travelling.</p></details>
         </div>
       </section>
       <section className="promise-section">
