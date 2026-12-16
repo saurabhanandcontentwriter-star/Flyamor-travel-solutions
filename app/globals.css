@@ -137,3 +137,40 @@
 @keyframes flyamorHeroDrift{0%{transform:scale(1.035) translate3d(0,0,0)}100%{transform:scale(1.12) translate3d(-.6%,.4%,0)}}
 @media(max-width:640px){.hero{min-height:590px}.hero-video{object-position:58% center}}
 @media(prefers-reduced-motion:reduce){.hero-video{animation:none;transform:none}}
+
+
+/* Luxury cinematic hero treatment */
+.hero{min-height:640px;height:min(760px,82vh);background:#071d27;isolation:isolate;perspective:1100px}
+.hero-video{z-index:0;display:block;opacity:1;filter:saturate(1.18) contrast(1.08) brightness(.82);transform-origin:center;animation:flyamorCinematicDrift 24s cubic-bezier(.45,0,.55,1) infinite alternate}
+.hero-shade{z-index:1;background:linear-gradient(90deg,rgba(5,22,31,.82) 0%,rgba(5,22,31,.52) 42%,rgba(5,22,31,.08) 100%),linear-gradient(0deg,rgba(5,22,31,.52),transparent 38%,rgba(5,22,31,.12))}
+.hero-content{z-index:3;animation:heroContentReveal 1.15s cubic-bezier(.2,.75,.25,1) both}
+.hero-content .eyebrow{animation:heroFadeUp .8s .12s both}
+.hero-content h1{animation:heroFadeUp 1s .24s both;text-shadow:0 8px 35px #07192355}
+.hero-content>p{animation:heroFadeUp .9s .42s both}
+.hero-actions{animation:heroFadeUp .9s .58s both}
+.hero-actions .button-gold{box-shadow:0 8px 28px #c8a66a44;transition:transform .35s,box-shadow .35s,background .35s}
+.hero-actions .button-gold:hover{transform:translateY(-4px) scale(1.035);box-shadow:0 14px 38px #c8a66a70}
+.hero-floating-tag{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid #f3e7c45c;background:#102e3b70;color:#f5f0e4;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;font-size:8px;letter-spacing:.16em;box-shadow:0 12px 35px #06172030;animation:heroFloat 6s ease-in-out infinite}
+.hero-floating-tag b{color:#e0c28a;font-size:12px;font-weight:400}
+.hero-tag-one{right:17%;top:26%;animation-delay:-1s}
+.hero-tag-two{right:9%;bottom:27%;animation-delay:-3.2s}
+.hero-tag-dot{width:7px;height:7px;border-radius:50%;background:#d9b77a;box-shadow:0 0 0 5px #d9b77a25,0 0 14px #e9c77e}
+.hero-tag-line{width:19px;height:1px;background:#d9b77a}
+.hero-route-mark{position:absolute;z-index:2;right:22%;top:37%;width:210px;height:150px;border-top:1px solid #f1dfb65c;border-radius:50%;transform:rotate(-25deg);opacity:.75;animation:routeDrift 12s ease-in-out infinite alternate}
+.hero-route-mark span{position:absolute;width:6px;height:6px;background:#e8c98c;border-radius:50%;box-shadow:0 0 15px #f5d99e}
+.hero-route-mark span:first-child{left:8%;top:-4px}.hero-route-mark span:last-child{right:9%;top:-4px}
+.hero-route-mark i{position:absolute;right:8%;top:-8px;width:14px;height:14px;border:1px solid #e8c98c;border-radius:50%;box-shadow:0 0 0 5px #e8c98c20}
+.hero-caption{z-index:3}.hero-caption span:first-child{display:flex;align-items:center;gap:9px}.hero-caption span:first-child i{display:inline-block;width:42px;height:1px;background:#d9b77a}
+.hero-stamp{z-index:3;backdrop-filter:blur(5px);background:#102c3a38;animation:heroStampFloat 7s ease-in-out infinite}
+.hero-scroll-cue{position:absolute;z-index:3;left:50%;bottom:25px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;color:#f1eadb;font-size:7px;letter-spacing:.2em;opacity:.8}
+.hero-scroll-cue i{width:30px;height:1px;background:#d9b77a;position:relative;overflow:hidden}
+.hero-scroll-cue i:after{content:"";position:absolute;inset:0;background:#fff;transform:translateX(-100%);animation:scrollCue 1.8s ease-in-out infinite}
+@keyframes flyamorCinematicDrift{0%{transform:scale(1.04) translate3d(0,0,0)}100%{transform:scale(1.15) translate3d(-.8%,.5%,0)}}
+@keyframes heroContentReveal{from{opacity:0;transform:translate3d(-24px,calc(-48% + 18px),0)}to{opacity:1;transform:translate3d(0,-48%,0)}}
+@keyframes heroFadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-12px,8px)}}
+@keyframes heroStampFloat{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(4deg) translateY(-8px)}}
+@keyframes routeDrift{from{transform:rotate(-25deg) translateY(0)}to{transform:rotate(-18deg) translateY(12px)}}
+@keyframes scrollCue{0%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
+@media(max-width:760px){.hero{height: min(760px,88svh);min-height:620px}.hero-content{left:7%;right:7%;max-width:none}.hero-floating-tag{font-size:7px;padding:9px 11px}.hero-tag-one{right:7%;top:15%}.hero-tag-two{right:6%;bottom:18%}.hero-route-mark{right:4%;top:34%;width:145px;height:100px;opacity:.5}.hero-stamp{right:7%;bottom:95px;width:88px;height:88px}.hero-caption{bottom:24px}.hero-caption span:last-child{max-width:45%;text-align:right;line-height:1.6}.hero-scroll-cue{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-video,.hero-content,.hero-content .eyebrow,.hero-content h1,.hero-content>p,.hero-actions,.hero-floating-tag,.hero-route-mark,.hero-stamp,.hero-scroll-cue i:after{animation:none!important;transition:none!important}.hero-content{transform:translateY(-48%)}}
