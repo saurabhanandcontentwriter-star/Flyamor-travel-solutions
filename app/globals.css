@@ -409,3 +409,48 @@
 @media(prefers-reduced-motion:reduce){
   .desktop-nav a,.header-cta{transition:none}
 }
+
+
+/* Restore original flat Flyamor wordmark; keep 3D navigation buttons */
+.wordmark{
+  position:static;
+  isolation:auto;
+  font-size:27px;
+  font-weight:700;
+  letter-spacing:.13em;
+  line-height:1;
+  gap:6px;
+  transform:none;
+  transform-origin:initial;
+  background:none;
+  -webkit-background-clip:border-box;
+  background-clip:border-box;
+  color:var(--navy);
+  -webkit-text-fill-color:currentColor;
+  text-shadow:none;
+  filter:none;
+}
+.wordmark:hover{transform:none;filter:none}
+.wordmark span{
+  font-size:8px;
+  letter-spacing:.31em;
+  font-weight:500;
+  color:#8b9698;
+  -webkit-text-fill-color:currentColor;
+  text-shadow:none;
+}
+.wordmark-light{
+  color:white;
+  -webkit-text-fill-color:currentColor;
+  background:none;
+  text-shadow:none;
+}
+.wordmark-light span{
+  color:#c2cccb;
+  -webkit-text-fill-color:currentColor;
+  text-shadow:none;
+}
+@media(max-width:760px){
+  .wordmark{font-size:27px;letter-spacing:.13em}
+  .wordmark span{font-size:8px;letter-spacing:.31em}
+}
