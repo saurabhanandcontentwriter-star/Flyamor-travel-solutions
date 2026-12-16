@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Travel Terms & Conditions | Flyamor Travel Solutions",
+  description: "Read Flyamor Travel Solutions' terms and conditions for travel planning enquiries, bookings, payments, cancellations, supplier services, visa guidance and website use.",
+  alternates: { canonical: "https://flyamor-travel-solutions.vercel.app/terms-and-conditions" },
+  openGraph: { title: "Travel Terms & Conditions | Flyamor", description: "Understand the terms that apply when using Flyamor Travel Solutions and its travel-planning services.", type: "article" },
+};
+
+const sections = [
+  ["1. About these terms", "These terms explain the conditions for using the Flyamor Travel Solutions website and requesting travel-planning assistance. By using this website or contacting us about a service, you agree to these terms to the extent permitted by applicable law. If you do not agree, please do not use the website."],
+  ["2. Our services and role", "Flyamor may provide travel information, itinerary-planning assistance and support with exploring flights, accommodation and other travel arrangements. The exact service offered will be confirmed during your enquiry. Where a booking or service is provided by an airline, hotel, tour operator, insurer, transport company or another supplier, that supplier may have its own terms which also apply. We will clarify our role before you proceed with a booking."],
+  ["3. Enquiries, quotes and availability", "Submitting an enquiry does not create a confirmed booking. Prices, schedules, availability, routes, inclusions and promotional offers can change until a supplier confirms the relevant reservation. Any quote should be checked for its validity period, currency, taxes, fees, inclusions and exclusions before payment."],
+  ["4. Payments and booking confirmation", "Payment methods, payment deadlines, deposits, balance dates and any service fees will be communicated before you confirm a paid service. A booking is confirmed only when the applicable payment and supplier-confirmation requirements have been met and confirmation has been issued. Do not treat an enquiry message or indicative quote as a ticket or booking confirmation."],
+  ["5. Changes, cancellations and refunds", "Change, cancellation, refund and no-show rules depend on the service purchased and the relevant supplier's fare rules or booking conditions. Some fares, rooms, tickets or services may be non-refundable or may carry amendment fees. Before paying, review the written cancellation and refund conditions supplied for your booking. Any refund that is due will be handled in accordance with the applicable supplier rules and law."],
+  ["6. Travel documents, visas and entry requirements", "Travellers are responsible for ensuring that passports, visas, permits, transit permissions, health documents and other required travel documents are valid and available. Entry rules are set by governments and can change without notice. Any visa or immigration information we share is general assistance, not legal advice and not a guarantee of approval or entry. The relevant embassy, consulate, immigration authority or official government source makes the final decision."],
+  ["7. Traveller responsibilities", "You must provide accurate names, dates of birth, contact details, travel dates and document information, and review all confirmations carefully. Tell us promptly if you notice an error. You are responsible for arriving on time, following supplier instructions, complying with local laws and checking current travel advisories and entry rules."],
+  ["8. Third-party suppliers and external links", "Third-party suppliers operate independently and may apply their own conditions, privacy notices and service standards. We are not responsible for content on external websites that we do not control. A link or reference is provided for convenience and does not by itself mean that we endorse every statement or service on that website."],
+  ["9. Website content and acceptable use", "We aim to keep website information useful and current, but destination details, prices, schedules and travel requirements may change. Website content is provided for general information and should be independently checked before making travel decisions. You must not misuse the website, attempt unauthorised access, disrupt its operation or submit unlawful, misleading or harmful material."],
+  ["10. Liability and force majeure", "Nothing in these terms excludes a right or liability that cannot lawfully be excluded. To the extent permitted by law, we are not responsible for losses caused by inaccurate information supplied by a traveller, decisions or failures of independent suppliers, government actions, border decisions, weather, natural events, strikes, public-health events or other circumstances beyond our reasonable control. Where we are responsible for a service we directly provide, our liability will be assessed under applicable law and the agreed service terms."],
+  ["11. Privacy", "We handle personal information in accordance with our Privacy Policy. Please read it to understand what information may be collected, why it is used and when it may be shared with travel suppliers or service providers."],
+  ["12. Changes to these terms", "We may update these terms when our services, processes or legal requirements change. The revised version will be published on this page with an updated effective date. The version applicable to a particular booking may also be affected by the written terms provided when that booking was made."],
+  ["13. Governing law and contact", "These terms are subject to the laws and jurisdiction that apply to the Flyamor Travel Solutions business and the relevant transaction. Before publishing, the business should insert its registered legal entity name, business address and governing jurisdiction here. For questions about these terms, contact Flyamor through the Contact page."],
+];
+
+export default function TermsPage() {
+  return <main className="legal-page">
+    <div className="legal-topline"><Link href="/">FLYAMOR</Link><span>TRAVEL SOLUTIONS</span><Link href="/privacy-policy">Privacy policy ↗</Link></div>
+    <section className="legal-hero">
+      <div className="legal-hero-orbit orbit-one"/><div className="legal-hero-orbit orbit-two"/>
+      <div className="legal-hero-copy"><span className="legal-eyebrow">CLEAR GUIDANCE · CONFIDENT JOURNEYS</span><h1>Travel with<br/><em>clarity.</em></h1><p>Terms &amp; Conditions</p><small>Last updated: 16 December 2026</small></div>
+      <div className="legal-3d-art" aria-hidden="true"><div className="legal-globe"><span/><i/><b/></div><div className="legal-ring ring-a"/><div className="legal-ring ring-b"/><div className="legal-art-spark">✦</div></div>
+      <div className="legal-hero-foot">FLYAMOR TRAVEL SOLUTIONS <span>TRAVEL TERMS · SERVICE INFORMATION</span></div>
+    </section>
+    <section className="legal-body">
+      <aside className="legal-aside"><span>IMPORTANT INFORMATION</span><h2>Know what<br/>to expect.</h2><p>Please read these terms before requesting or confirming a travel service. Booking-specific supplier rules may also apply.</p><Link href="/contact">Ask us a question ↗</Link><div className="legal-aside-card"><b>01</b><span>Transparent planning</span><b>02</b><span>Supplier conditions</span><b>03</b><span>Traveller responsibility</span></div></aside>
+      <article className="legal-copy"><p className="legal-intro">Welcome to Flyamor Travel Solutions. These Terms &amp; Conditions describe the basic rules for using our website and engaging with our travel-planning support.</p>{sections.map(([heading, body])=><section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}<div className="legal-note"><strong>Before publication:</strong> Add and verify the business's registered legal name, physical address, official contact email, applicable jurisdiction, payment process and any service-specific fees. This template is general information and should be reviewed by a qualified legal professional for the business's actual operations.</div><p className="legal-updated">Last updated: 16 December 2026</p></article>
+    </section>
+    <footer className="legal-footer"><Link href="/">FLYAMOR</Link><span>Thoughtful journeys. Expert travel assistance.</span><div><Link href="/privacy-policy">Privacy Policy</Link><Link href="/contact">Contact</Link></div></footer>
+  </main>;
+}
