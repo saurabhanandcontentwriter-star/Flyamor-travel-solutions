@@ -7,6 +7,27 @@ type Message = { from: "bot" | "user"; text: string };
 
 const whatsapp = "https://wa.me/919693445362?text=Hello%20Flyamor%2C%20I%20need%20travel%20assistance.";
 
+function playUiTone(kind: "typing" | "message" | "notification") {
+  try {
+    const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioContextClass) return;
+    const context = new AudioContextClass();
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    const now = context.currentTime;
+    const isTyping = kind === "typing";
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(kind === "notification" ? 660 : isTyping ? 520 : 880, now);
+    if (kind === "notification") oscillator.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(isTyping ? 0.018 : 0.045, now + 0.018);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + (isTyping ? 0.075 : 0.19));
+    oscillator.connect(gain); gain.connect(context.destination);
+    oscillator.start(now); oscillator.stop(now + (isTyping ? 0.08 : 0.2));
+    oscillator.onended = () => { void context.close(); };
+  } catch { /* Sound is optional; chat remains usable if audio is blocked. */ }
+}
+
 function getReply(raw: string): string {
   const q = raw.toLowerCase();
   if (/^(hi|hello|hey|namaste|नमस्ते)/.test(q)) return "Hello! Welcome to Flyamor Travel Solutions. I can help with destinations, holiday planning, travel services, visa-process information and contacting our team. What would you like to explore?";
@@ -41,11 +62,13 @@ export default function FlyamorChatWidget() {
     if (!text || typing) return;
     setMessages((items) => [...items, { from: "user", text }]);
     setInput("");
+    playUiTone("typing");
     setTyping(true);
     window.setTimeout(() => {
       setMessages((items) => [...items, { from: "bot", text: getReply(text) }]);
       setTyping(false);
-    }, 550);
+      playUiTone("message");
+    }, 650);
   }
 
   return (
@@ -53,13 +76,13 @@ export default function FlyamorChatWidget() {
       {open && <section className="flyamor-chat-panel" aria-label="Chat conversation">
         <header className="flyamor-chat-header">
           <Avatar/>
-          <div><strong>Mia · Flyamor Assistant</strong><span><i className="flyamor-online-dot"/> Online · Travel information assistant</span></div>
+          <div><strong>Aira · Flyamor Assistant</strong><span><i className="flyamor-online-dot"/> Online · Travel information assistant</span></div>
           <button onClick={() => setOpen(false)} aria-label="Close chat"><X size={18}/></button>
         </header>
         <div className="flyamor-chat-welcome">
           <span className="flyamor-welcome-chip"><Sparkles size={12}/> YOUR TRAVEL COMPANION</span>
           <strong>Hi! Welcome to Flyamor.</strong>
-          <span>I'm Mia. Ask me about holidays, destinations, flights, hotels, Travel Hub or general visa information.</span>
+          <span>I'm Aira. Ask me about holidays, destinations, flights, hotels, Travel Hub or general visa information.</span>
           <a href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={15}/> Chat with our team on WhatsApp</a>
         </div>
         <div className="flyamor-chat-messages" aria-live="polite">
@@ -67,19 +90,19 @@ export default function FlyamorChatWidget() {
             {message.from === "bot" && <Avatar/>}
             <p className={message.from === "user" ? "flyamor-chat-user-bubble" : "flyamor-chat-bot"}>{message.text}</p>
           </div>)}
-          {typing && <div className="flyamor-chat-bot-row"><Avatar/><p className="flyamor-chat-bot flyamor-typing">Mia is typing…</p></div>}
+          {typing && <div className="flyamor-chat-bot-row"><Avatar/><p className="flyamor-chat-bot flyamor-typing">Aira is typing…</p></div>}
         </div>
         <div className="flyamor-chat-suggestions">
-          {["Visa guidance", "Holiday packages", "Travel checklist"].map((label) => <button type="button" key={label} onClick={() => {setMessages((items) => [...items, {from:"user",text:label},{from:"bot",text:getReply(label)}]);}}>{label}</button>)}
+          {["Visa guidance", "Holiday packages", "Travel checklist"].map((label) => <button type="button" key={label} onClick={() => {setMessages((items) => [...items, {from:"user",text:label},{from:"bot",text:getReply(label)}]); playUiTone("message");}}>{label}</button>)}
         </div>
         <form className="flyamor-chat-compose" onSubmit={sendMessage}>
           <input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Type your travel question…" aria-label="Type your message"/>
           <button type="submit" aria-label="Send message" disabled={!input.trim() || typing}><Send size={17}/></button>
         </form>
-        <small className="flyamor-chat-disclaimer">Mia provides general information, not live booking, legal or immigration advice. For detailed support, contact our team on WhatsApp. Never send passport or payment details here.</small>
+        <small className="flyamor-chat-disclaimer">Aira provides general information, not live booking, legal or immigration advice. For detailed support, contact our team on WhatsApp. Never send passport or payment details here.</small>
       </section>}
-      <button className="flyamor-chat-launcher" onClick={() => setOpen((value) => !value)} aria-expanded={open}>
-        <span className="flyamor-launcher-avatar"><Avatar/></span>{open ? "Close chat" : "Chat with Mia"}
+      <button className="flyamor-chat-launcher" onClick={() => { if (!open) playUiTone("notification"); setOpen((value) => !value); }} aria-expanded={open}>
+        <span className="flyamor-launcher-avatar"><Avatar/></span>{open ? "Close chat" : "Chat with Aira"}
       </button>
     </aside>
   );
