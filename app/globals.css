@@ -104,3 +104,14 @@
 @media(max-width:640px){.travel-visa-band{padding:70px 7%;grid-template-columns:1fr;gap:30px}.travel-flip-card{min-height:235px}.travel-flip-inner,.travel-flip-front,.travel-flip-back{min-height:235px}.flyamor-notice{left:12px;bottom:12px;max-width:245px}.flyamor-enquiry-launch{right:14px;bottom:76px}.flyamor-enquiry-modal{padding:38px 25px}}
 @media(hover:none){.travel-flip-card:active .travel-flip-inner,.travel-package-flip:active .travel-package-inner{transform:rotateY(180deg)}}
 @media(prefers-reduced-motion:reduce){.travel-flip-inner,.travel-package-inner{transition:none}}
+
+
+/* Final motion polish: 3D navigation, cinematic hero video and sound-enabled popups */
+.desktop-nav a{position:relative;transform-style:preserve-3d;transition:transform .35s ease,color .25s,text-shadow .25s;padding:9px 0}
+.desktop-nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.desktop-nav a:hover,.desktop-nav a:focus-visible{color:var(--teal);transform:translateY(-3px) rotateX(10deg);text-shadow:0 5px 14px #102c3a22}
+.desktop-nav a:hover::after,.desktop-nav a:focus-visible::after{transform:scaleX(1)}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 53%;animation:slowzoom 22s ease-in-out infinite alternate}
+.hero-video~.hero-shade{z-index:1}.hero-content,.hero-caption,.hero-stamp{z-index:2}
+.flyamor-chat-contact+.flyamor-chat-contact{margin-top:0;background:#e9eee9;color:#183c49}
+@media(prefers-reduced-motion:reduce){.desktop-nav a,.desktop-nav a::after,.hero-video{transition:none;animation:none}}
