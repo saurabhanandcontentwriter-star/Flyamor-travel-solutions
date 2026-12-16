@@ -828,3 +828,63 @@ html{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){
   .hero-image,.hero-content,.hero-modern-panel{animation:none!important;transform:none!important;will-change:auto}
 }
+
+
+/* Add a visible, lightweight 3D travel motif to the cinematic visa hero */
+.hero::after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  width:clamp(210px,25vw,370px);
+  aspect-ratio:1;
+  right:clamp(250px,27vw,430px);
+  top:8%;
+  border-radius:50%;
+  border:1px solid rgba(245,204,103,.8);
+  background:
+    radial-gradient(circle at 32% 27%,rgba(255,244,198,.95),rgba(227,177,67,.8) 12%,rgba(119,76,18,.9) 34%,rgba(12,16,19,.96) 68%,#050607 100%);
+  box-shadow:inset -24px -22px 42px rgba(0,0,0,.55),0 0 35px rgba(239,190,75,.28),0 24px 70px rgba(0,0,0,.35);
+  transform:perspective(900px) rotateY(-18deg) rotateX(8deg);
+  animation:flyamorGlobeFloat 8s ease-in-out infinite;
+  pointer-events:none;
+}
+.hero::before{
+  content:"✈";
+  position:absolute;
+  z-index:2;
+  right:clamp(245px,26vw,420px);
+  top:13%;
+  color:#f5d47f;
+  font-size:clamp(32px,4vw,58px);
+  line-height:1;
+  text-shadow:0 0 20px rgba(255,210,106,.7),0 8px 20px #0008;
+  transform:rotate(-12deg);
+  animation:flyamorPlanePass 12s ease-in-out infinite;
+  pointer-events:none;
+}
+.hero-image{
+  background-image:
+    linear-gradient(105deg,rgba(4,7,10,.34),rgba(4,7,10,.04) 62%),
+    url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=78");
+  background-size:cover,cover;
+  background-position:center,center 53%;
+  transform:scale(1.015);
+  animation:flyamorHeroDrift 24s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes flyamorGlobeFloat{
+  0%,100%{transform:perspective(900px) rotateY(-18deg) rotateX(8deg) translateY(0)}
+  50%{transform:perspective(900px) rotateY(12deg) rotateX(-4deg) translateY(-13px)}
+}
+@keyframes flyamorPlanePass{
+  0%,100%{transform:translate3d(0,0,0) rotate(-12deg)}
+  50%{transform:translate3d(-24px,12px,0) rotate(-5deg)}
+}
+@media(max-width:760px){
+  .hero::after{width:190px;right:8%;top:43%;opacity:.5}
+  .hero::before{right:13%;top:47%;font-size:34px}
+  .hero-modern-panel{backdrop-filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero::before,.hero::after{animation:none!important}
+}
