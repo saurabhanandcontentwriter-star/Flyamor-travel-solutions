@@ -4,9 +4,9 @@ import FlyamorChatWidget from "./components/FlyamorChatWidget";
 import FlyamorEnquiryPopup from "./components/FlyamorEnquiryPopup";
 
 export const metadata: Metadata = {
-  title: "Flyamor Visa Assistance | International Visa Guidance & USA B1/B2, F1",
+  title: "Flyamor Travel Solutions | Travel, Holiday Packages & Visa Guidance",
   description:
-    "Flyamor provides independent visa-process information and application-preparation guidance for USA B1/B2 and F1, UK, Schengen, Canada, Australia, UAE and other destinations. No visa approval is guaranteed.",
+    "Explore Flyamor Travel Solutions for holiday packages, destination inspiration, travel planning and independent visa-process guidance for international journeys.",
   metadataBase: new URL("https://flyamor-travel-solutions.vercel.app"),
   openGraph: {
     title: "Flyamor Visa Assistance",
