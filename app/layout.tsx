@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import FlyamorChatWidget from "./components/FlyamorChatWidget";
-import FlyamorEnquiryPopup from "./components/FlyamorEnquiryPopup";
+import dynamic from "next/dynamic";
+
+const FlyamorChatWidget = dynamic(() => import("./components/FlyamorChatWidget"), { ssr: false, loading: () => null });
+const FlyamorEnquiryPopup = dynamic(() => import("./components/FlyamorEnquiryPopup"), { ssr: false, loading: () => null });
 
 export const metadata: Metadata = {
   title: "Flyamor Travel Solutions | Travel, Holiday Packages & Visa Guidance",
