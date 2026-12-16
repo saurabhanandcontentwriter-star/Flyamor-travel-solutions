@@ -480,3 +480,67 @@
   .wordmark{width:145px;height:62px}
   .wordmark-light{width:145px;height:62px}
 }
+
+
+/* Flyamor black-and-gold brand palette */
+:root{
+  --navy:#080808;
+  --navy2:#17130b;
+  --teal:#b8892e;
+  --gold:#e0b94f;
+  --ivory:#f7f4ec;
+  --ink:#211d15;
+  --muted:#777064;
+  --line:#e4dccb;
+}
+.announcement,.visa-announcement{background:#050505;color:#f1dfad}
+.announcement a{color:#e6bd55}
+.site-header,.visa-header,.info-header{background:#080808;color:#f8f1df}
+.desktop-nav a,.visa-header nav a{color:#f0e6cc}
+.desktop-nav a:hover,.desktop-nav a:focus-visible{color:#e6bd55}
+.desktop-nav a{
+  border:1px solid #8d6b26;
+  border-radius:7px;
+  background:linear-gradient(180deg,#242018 0%,#090909 100%);
+  color:#f5e7c3;
+  box-shadow:0 3px 0 #5b4318,0 6px 14px #0008,inset 0 1px 0 #ffffff24;
+}
+.desktop-nav a:hover{
+  color:#090909;
+  border-color:#f0ca62;
+  background:linear-gradient(180deg,#f4d77e 0%,#bd8b28 100%);
+  box-shadow:0 2px 0 #795616,0 9px 18px #0005,inset 0 1px 0 #fff8;
+}
+.desktop-nav a:active{box-shadow:0 1px 0 #795616,0 2px 5px #0008}
+.header-cta,.visa-header-cta{
+  color:#090909;
+  border:1px solid #e8c45e;
+  background:linear-gradient(180deg,#f7df91 0%,#c99a35 100%);
+  box-shadow:0 4px 0 #80601e,0 7px 14px #0003,inset 0 1px 0 #fff9;
+}
+.header-cta:hover,.visa-header-cta:hover{
+  color:#080808;
+  background:linear-gradient(180deg,#ffedb6 0%,#dfb44d 100%);
+  border-color:#f6d77e;
+}
+.hero-shade{background:linear-gradient(90deg,rgba(0,0,0,.84) 0%,rgba(0,0,0,.52) 47%,rgba(0,0,0,.08) 100%),linear-gradient(0deg,rgba(0,0,0,.38),transparent 42%)}
+.button-gold{background:linear-gradient(180deg,#f6df98,#c99a35);color:#090909}
+.button-dark{background:#080808;color:#f4dfaa;border:1px solid #9c7628}
+.text-link{color:#17120a}
+.eyebrow{color:#a77a20}
+.intro h2 em,.section-heading h2 em,.promise-copy h2 em,.contact-copy h2 em,.b2b-copy h2 em{color:#b8892e}
+.service-top,.circle-arrow,.contact-points span{color:#b8892e}
+.service-card:hover{background:#f0e9da}
+.destinations-section,.journey-planner,.travel-visa-band,.package-card-back,.travel-flip-back,.travel-package-back{background:#080808}
+.footer,.info-footer,.expanded-info-footer{background:#050505}
+.footer-column>span,.socials{color:#e0b94f}
+.flyamor-chat-launcher,.flyamor-chat-panel>header{background:#080808}
+.flyamor-chat-dot{background:#e0b94f;box-shadow:0 0 0 4px #e0b94f30}
+.flyamor-chat-contact{background:#e0b94f;color:#080808}
+.flyamor-enquiry-launch{border-color:#c99a35;background:#080808;color:#f4dfaa}
+.flyamor-enquiry-launch span{color:#e0b94f}
+.flyamor-enquiry-modal h2 em{color:#b8892e}
+@media(max-width:640px){
+  .site-header,.visa-header{background:#080808}
+  .mobile-menu,.visa-mobile-menu{color:#f0d98f}
+}
