@@ -35,7 +35,7 @@ export default function Home() {
       <header className="site-header">
         <Wordmark />
         <nav className="desktop-nav" aria-label="Main navigation">
-          <a href="#services">Our services</a><a href="#destinations">Destinations</a><a href="#packages">Holiday packages</a><a href="/travel-hub">Travel Hub</a><a href="#about">About us</a>
+          <a href="#services">Our services</a><a href="#destinations">Destinations</a><CleanScrollLink target="packages">Holiday packages</CleanScrollLink><a href="/travel-hub">Travel Hub</a><a href="#about">About us</a>
         </nav>
         <a className="header-cta" href="#contact">Plan your trip <ArrowUpRight size={15} /></a>
         <a className="mobile-menu" href="#services" aria-label="Jump to services"><Menu /></a>
