@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Globe2, Plane, ShieldCheck, Compass, MapPin, Clock3, Check, Instagram, Facebook, Mail, Phone, Menu } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Globe2, Plane, ShieldCheck, Compass, MapPin, Clock3, Check, Instagram, Facebook, Mail, Phone, Menu, Heart, Mountain, Users } from "lucide-react";
 
 const destinations = [
   { name: "The Maldives", country: "Indian Ocean", tag: "Island escapes", image: "photo-1514282401047-d79a71a590e8" },
@@ -8,10 +8,10 @@ const destinations = [
 ];
 
 const services = [
-  { number: "01", title: "Visa assistance", description: "Understand destination requirements and get guided support for your travel documentation.", icon: ShieldCheck },
-  { number: "02", title: "Holiday packages", description: "Thoughtfully planned escapes, from quick getaways to once-in-a-lifetime journeys.", icon: Compass },
-  { number: "03", title: "Flights", description: "Share your route and travel dates. Our team can help you explore suitable flight options.", icon: Plane },
-  { number: "04", title: "Hotels & stays", description: "Find a stay that fits your itinerary, preferences and travel style.", icon: Globe2 },
+  { number: "01", title: "Travel planning", description: "Thoughtful support to shape your route, timing and travel details.", icon: Compass },
+  
+  { number: "02", title: "Flights", description: "Share your route and travel dates. Our team can help you explore suitable flight options.", icon: Plane },
+  { number: "03", title: "Hotels & stays", description: "Find a stay that fits your itinerary, preferences and travel style.", icon: Globe2 },
 ];
 
 const packages = [
@@ -35,7 +35,7 @@ export default function Home() {
       <header className="site-header">
         <Wordmark />
         <nav className="desktop-nav" aria-label="Main navigation">
-          <a href="/services">Our services</a><a href="/destinations">Destinations</a><a href="/holiday-packages">Holiday packages</a><a href="/travel-hub">Travel Hub</a><a href="/about">About us</a>
+          <a href="/services">Our services</a><a href="/destinations">Destinations</a><a href="/travel-hub">Travel Hub</a><a href="/about">About us</a>
         </nav>
         <a className="header-cta" href="/contact">Plan your trip <ArrowUpRight size={15} /></a>
         <a className="mobile-menu" href="/services" aria-label="Jump to services"><Menu /></a>
@@ -47,15 +47,15 @@ export default function Home() {
         <div className="hero-content">
           <div className="eyebrow eyebrow-light"><span /> YOUR NEXT CHAPTER STARTS HERE</div>
           <h1>The world is<br /><em>closer than</em> you think.</h1>
-          <p>From the first visa question to the final sunset, we make planning your next journey feel effortless.</p>
+          <p>From the first spark of inspiration to the moments you bring home, we make planning your next journey feel effortless.</p>
           <div className="hero-actions"><a className="button button-gold" href="/contact">Start planning <ArrowUpRight size={17} /></a><a className="text-link text-link-light" href="/destinations">Explore destinations <ArrowRight size={16} /></a></div>
         </div>
         <div className="hero-modern-panel">
           <span className="hero-panel-kicker">YOUR JOURNEY STARTS HERE</span>
           <div className="hero-panel-links">
             <a href="/destinations">Discover destinations <ArrowUpRight size={15}/></a>
-            <a href="/holiday-packages">Curated holidays <ArrowUpRight size={15}/></a>
-            <a href="/visa">Visa guidance <ArrowUpRight size={15}/></a>
+            <a href="/services">Explore travel services <ArrowUpRight size={15}/></a>
+            <a href="/travel-hub">Travel inspiration & tips <ArrowUpRight size={15}/></a>
           </div>
         </div>
         <div className="hero-bottom-note"><span className="hero-live-dot"/> PERSONAL TRAVEL PLANNING, MADE CLEARER</div>
@@ -63,12 +63,12 @@ export default function Home() {
 
       <section className="intro section-wrap" id="about">
         <div className="intro-label"><span className="eyebrow">A MORE CONSIDERED WAY TO TRAVEL</span><span className="line" /></div>
-        <div className="intro-copy"><h2>Big journeys begin<br />with <em>small details.</em></h2><p>Travel should open up the world, not overwhelm you with the planning. Flyamor brings visa assistance and travel services together, with thoughtful guidance at every step.</p><a className="text-link" href="/services">Get to know our services <ArrowRight size={16} /></a></div>
+        <div className="intro-copy"><h2>Big journeys begin<br />with <em>small details.</em></h2><p>Travel should open up the world, not overwhelm you with the planning. Flyamor brings thoughtful travel planning and helpful support together, with care at every step.</p><a className="text-link" href="/services">Get to know our services <ArrowRight size={16} /></a></div>
         <div className="intro-note"><Globe2 size={27} /><span>Made for curious minds<br />and meaningful journeys.</span></div>
       </section>
 
       <section className="services-section section-wrap" id="services">
-        <div className="section-heading"><div><span className="eyebrow">HOW WE HELP YOU GO FURTHER</span><h2>Everything you need.<br /><em>One thoughtful team.</em></h2></div><p>Whether you know exactly where you’re headed or are still dreaming, we’ll help you take the next step.</p></div>
+        <div className="section-heading"><div><span className="eyebrow">HOW WE HELP YOU GO FURTHER</span><h2>Everything you need.<br /><em>One thoughtful team.</em></h2></div><p>From finding inspiration to shaping the details, we help make every journey feel considered.</p></div>
         <div className="service-grid">{services.map((service) => { const Icon = service.icon; return <a className="service-card" href="/contact" key={service.number}><div className="service-top"><span>{service.number}</span><Icon size={25} strokeWidth={1.35} /></div><h3>{service.title}</h3><p>{service.description}</p><span className="circle-arrow"><ArrowUpRight size={17} /></span></a>; })}</div>
       </section>
 
@@ -78,27 +78,44 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="packages-section section-wrap" id="packages">
-        <div className="section-heading"><div><span className="eyebrow">TRAVEL, THOUGHTFULLY PLANNED</span><h2>Find your kind<br />of <em>getaway.</em></h2></div><p>Explore a few journey ideas. Every itinerary can be discussed and tailored to your preferences.</p></div>
-        <div className="package-grid">{packages.map((item) => <article className="package-card travel-package-flip" key={item.title}><div className="travel-package-inner"><div className="travel-package-face travel-package-front"><div className="package-image"><Photo id={item.image} /><span>{item.label}</span></div><div className="package-details"><div className="package-meta"><span><Clock3 size={13} /> {item.duration}</span><span>{item.price}</span></div><h3>{item.title}</h3><span className="flip-hint">Hover to discover ↗</span></div></div><div className="travel-package-face travel-package-back"><span>{item.label.toUpperCase()}</span><h3>{item.title}</h3><p>{item.duration}. A sample itinerary concept that can be discussed and tailored to your travel preferences.</p><strong>Enquire about this trip ↗</strong><small>Availability and pricing confirmed after enquiry.</small></div></div></article>)}</div>
-        <p className="disclaimer">Package ideas are illustrative. Final availability, inclusions and pricing are confirmed after enquiry.</p>
+      <section className="signature-section section-wrap">
+        <div className="section-heading"><div><span className="eyebrow">TRAVEL YOUR WAY</span><h2>Experiences for<br/><em>every kind of explorer.</em></h2></div><p>From slow escapes to big adventures, discover the kind of journey that feels right for you.</p></div>
+        <div className="signature-grid">
+          <a href="/destinations" className="signature-card"><Photo id="photo-1500530855697-b586d89ba3ee"/><span><Heart/> Romantic escapes</span></a>
+          <a href="/destinations" className="signature-card"><Photo id="photo-1464822759023-fed622ff2c3b"/><span><Mountain/> Adventure & nature</span></a>
+          <a href="/destinations" className="signature-card"><Photo id="photo-1511895426328-dc8714191300"/><span><Users/> Family journeys</span></a>
+        </div>
       </section>
-
-      <section className="travel-visa-band" id="visa"><div><span className="eyebrow eyebrow-light">VISA ASSISTANCE</span><h2>Travel plans start<br/>with <em>the right preparation.</em></h2><p>Explore general visa-process guidance for the USA, UK, Schengen countries, Canada, Australia, UAE and other destinations. Requirements depend on nationality and travel purpose; always verify current rules with official authorities.</p><a className="button button-gold" href="/visa">Explore visa guidance <ArrowUpRight size={16}/></a></div><div className="travel-visa-links"><a href="/services">Visa services <ArrowUpRight size={15}/></a><a href="/destinations">Destination information <ArrowUpRight size={15}/></a><a href="/travel-hub">Travel Hub checklist <ArrowUpRight size={15}/></a></div></section>
-
+      <section className="journey-planner">
+        <div className="journey-planner-copy"><span className="eyebrow eyebrow-light">YOUR NEXT CHAPTER</span><h2>Where will your<br/><em>story take you?</em></h2><p>Have a destination in mind—or just a feeling you want your next trip to bring? Start with a conversation and shape the details from there.</p><a className="button button-gold" href="/contact">Start your journey <ArrowUpRight size={16}/></a></div>
+        <div className="journey-planner-art"><Photo id="photo-1476514525535-07fb3b4ae5f1"/><span>COLLECT MOMENTS<br/>NOT JUST MILES</span></div>
+      </section>
+      <section className="travel-stories section-wrap">
+        <div className="section-heading"><div><span className="eyebrow">NOTES FROM THE WORLD</span><h2>Little moments.<br/><em>Big memories.</em></h2></div><p>A visual collection to spark your next travel idea.</p></div>
+        <div className="story-gallery"><Photo id="photo-1516483638261-f4dbaf036963"/><Photo id="photo-1501785888041-af3ef285b470"/><Photo id="photo-1530789253388-582c481c54b0"/><Photo id="photo-1470770841072-f978cf4d019e"/></div>
+      </section>
+      <section className="travel-faq section-wrap">
+        <div><span className="eyebrow">A FEW USEFUL ANSWERS</span><h2>Good to know<br/><em>before you go.</em></h2><p>Some quick answers to help you get started.</p></div>
+        <div className="travel-faq-list">
+          <details><summary>Can you help me plan a trip if I only have an idea?</summary><p>Yes. Share the kind of experience, destination ideas and approximate dates you have in mind. Our team can help you explore next steps.</p></details>
+          <details><summary>Can I ask about flights and accommodation?</summary><p>Yes. Send your route, dates and preferences through our enquiry page. Availability and pricing are confirmed individually.</p></details>
+          <details><summary>Where can I find travel preparation tips?</summary><p>Visit the Travel Hub for useful planning information and checklist resources.</p></details>
+          <details><summary>How do I speak with the Flyamor team?</summary><p>Use the Contact page or the WhatsApp link to send an enquiry to our team.</p></details>
+        </div>
+      </section>
       <section className="promise-section">
         <div className="promise-image"><Photo id="photo-1476514525535-07fb3b4ae5f1" /></div>
-        <div className="promise-copy"><span className="eyebrow">THE FLYAMOR DIFFERENCE</span><h2>More wonder.<br /><em>Less worry.</em></h2><p>Good travel planning is personal. We start by listening, then help you understand your options so you can make decisions with confidence.</p><ul><li><Check size={16} /> Guidance shaped around your journey</li><li><Check size={16} /> Clear communication at every step</li><li><Check size={16} /> Travel and visa assistance in one place</li></ul><a className="button button-dark" href="/contact">Talk to our team <ArrowUpRight size={16} /></a></div>
+        <div className="promise-copy"><span className="eyebrow">THE FLYAMOR DIFFERENCE</span><h2>More wonder.<br /><em>Less worry.</em></h2><p>Good travel planning is personal. We start by listening, then help you understand your options so you can make decisions with confidence.</p><ul><li><Check size={16} /> Guidance shaped around your journey</li><li><Check size={16} /> Clear communication at every step</li><li><Check size={16} /> Thoughtful support throughout your journey</li></ul><a className="button button-dark" href="/contact">Talk to our team <ArrowUpRight size={16} /></a></div>
       </section>
 
       <section className="contact-section section-wrap" id="contact">
         <div className="contact-copy"><span className="eyebrow">LET'S MAKE IT HAPPEN</span><h2>Have a place<br />in <em>mind?</em></h2><p>Tell us a little about the journey you’re dreaming of. Our team can follow up to understand what you need.</p><div className="contact-points"><span><Mail size={17} /> Share your travel enquiry</span><span><Phone size={17} /> Request a call back</span></div></div>
-        <div className="contact-panel"><div className="panel-heading"><span>YOUR JOURNEY STARTS HERE</span><span>01 — 04</span></div><form action="https://formsubmit.co/" method="POST"><label>Your name<input name="name" placeholder="How should we address you?" required /></label><label>Email address<input name="email" type="email" placeholder="you@example.com" required /></label><label>What can we help you with?<select name="service" defaultValue="" required><option value="" disabled>Select a service</option><option>Visa assistance</option><option>Holiday package</option><option>Flight enquiry</option><option>Hotel enquiry</option><option>Something else</option></select></label><label>Where would you like to go?<input name="destination" placeholder="Your dream destination" /></label><label>A little more about your plans<textarea name="message" rows={3} placeholder="Travel dates, number of travellers or questions..." /></label><p className="form-note">This enquiry form needs a verified business email and form endpoint configured before it can receive submissions.</p><button className="button button-dark form-button" type="button" disabled>Enquiry form coming soon <ArrowUpRight size={16} /></button></form></div>
+        <div className="contact-panel"><div className="panel-heading"><span>YOUR JOURNEY STARTS HERE</span><span>01 — 04</span></div><form action="https://formsubmit.co/" method="POST"><label>Your name<input name="name" placeholder="How should we address you?" required /></label><label>Email address<input name="email" type="email" placeholder="you@example.com" required /></label><label>What can we help you with?<select name="service" defaultValue="" required><option value="" disabled>Select a service</option><option>Travel planning</option><option>Destination advice</option><option>Flight enquiry</option><option>Hotel enquiry</option><option>Something else</option></select></label><label>Where would you like to go?<input name="destination" placeholder="Your dream destination" /></label><label>A little more about your plans<textarea name="message" rows={3} placeholder="Travel dates, number of travellers or questions..." /></label><p className="form-note">This enquiry form needs a verified business email and form endpoint configured before it can receive submissions.</p><button className="button button-dark form-button" type="button" disabled>Enquiry form coming soon <ArrowUpRight size={16} /></button></form></div>
       </section>
 
       <section className="closing-quote"><Photo id="photo-1464822759023-fed622ff2c3b" /><div className="closing-overlay" /><div className="closing-content"><span className="eyebrow eyebrow-light">THE WORLD IS A BIG PLACE</span><h2>Make room for<br /><em>the extraordinary.</em></h2><a className="button button-gold" href="/contact">Let’s plan your journey <ArrowUpRight size={16} /></a></div></section>
 
-      <footer className="footer"><div className="footer-main"><div className="footer-brand"><Wordmark light /><p>Thoughtful travel and visa assistance for journeys worth remembering.</p></div><div className="footer-column"><span>EXPLORE</span><a href="/services">Our services</a><a href="/destinations">Destinations</a><a href="/holiday-packages">Holiday packages</a><a href="/travel-hub">Travel Hub</a></div><div className="footer-column"><span>FLYAMOR</span><a href="/about">About us</a><a href="/contact">Contact</a><a href="/contact">Make an enquiry</a></div><div className="footer-column"><span>GET IN TOUCH</span><p>Business contact details<br />will be added before launch.</p><div className="socials"><a href="/contact" aria-label="Instagram"><Instagram size={17} /></a><a href="/contact" aria-label="Facebook"><Facebook size={17} /></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Flyamor Travel Solutions. All rights reserved.</span><span>DISCOVER. DREAM. DEPART.</span></div></footer>
+      <footer className="footer"><div className="footer-main"><div className="footer-brand"><Wordmark light /><p>Thoughtful travel planning for journeys worth remembering.</p></div><div className="footer-column"><span>EXPLORE</span><a href="/services">Our services</a><a href="/destinations">Destinations</a><a href="/holiday-packages">Holiday packages</a><a href="/travel-hub">Travel Hub</a></div><div className="footer-column"><span>FLYAMOR</span><a href="/about">About us</a><a href="/contact">Contact</a><a href="/contact">Make an enquiry</a></div><div className="footer-column"><span>GET IN TOUCH</span><p>Business contact details<br />will be added before launch.</p><div className="socials"><a href="/contact" aria-label="Instagram"><Instagram size={17} /></a><a href="/contact" aria-label="Facebook"><Facebook size={17} /></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Flyamor Travel Solutions. All rights reserved.</span><span>DISCOVER. DREAM. DEPART.</span></div></footer>
     </main>
   );
 }
