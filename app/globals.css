@@ -780,3 +780,51 @@ html{scroll-behavior:auto}
 .travel-faq-list details[open] summary:after{content:"−";background:#b8892e;color:#090909;transform:rotate(180deg)}
 .travel-faq-list details p{font-size:12px;line-height:1.9;color:#6e6658;max-width:680px;margin:14px 38px 0 0}
 @media(max-width:760px){.travel-faq-list summary{font-size:16px}.travel-faq-list details{padding:19px 0}.travel-faq-list details p{font-size:11px;margin-right:20px}.travel-faq>div:first-child .text-link{margin-top:8px}}
+
+
+/* Restore cinematic hero photography and lightweight motion */
+.hero-image{
+  background-image:
+    linear-gradient(105deg,rgba(4,7,10,.34),rgba(4,7,10,.04) 62%),
+    url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=82");
+  background-size:cover,cover;
+  background-position:center,center 53%;
+  transform:scale(1.015);
+  animation:flyamorHeroDrift 24s ease-in-out infinite alternate;
+  will-change:transform;
+}
+.hero-shade{z-index:1}
+.hero-content,.hero-modern-panel,.hero-bottom-note{z-index:2}
+.hero-content{animation:flyamorHeroEnter .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-modern-panel{
+  animation:flyamorPanelEnter 1.1s .18s cubic-bezier(.2,.7,.2,1) both;
+  box-shadow:0 18px 48px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.hero-panel-links a{transition:color .25s ease,transform .25s ease,padding-left .25s ease}
+.hero-panel-links a:hover{color:#f0d27b;padding-left:9px}
+.hero-content .button-gold{box-shadow:0 5px 0 #79571d,0 12px 28px rgba(0,0,0,.25);transition:transform .25s ease,box-shadow .25s ease}
+.hero-content .button-gold:hover{transform:translateY(-3px);box-shadow:0 8px 0 #79571d,0 18px 32px rgba(0,0,0,.32)}
+@keyframes flyamorHeroDrift{
+  0%{transform:scale(1.015) translate3d(0,0,0)}
+  100%{transform:scale(1.09) translate3d(-1.1%,.5%,0)}
+}
+@keyframes flyamorHeroEnter{
+  from{opacity:0;transform:translate3d(0,22px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes flyamorPanelEnter{
+  from{opacity:0;transform:translate3d(24px,0,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@media(max-width:760px){
+  .hero-image{background-position:center,58% center;animation:flyamorMobileHeroDrift 28s ease-in-out infinite alternate}
+  .hero-content{animation:flyamorHeroEnter .75s ease-out both}
+  .hero-modern-panel{animation:flyamorHeroEnter .85s .12s ease-out both}
+}
+@keyframes flyamorMobileHeroDrift{
+  from{transform:scale(1.02) translateX(0)}
+  to{transform:scale(1.12) translateX(-1.5%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-image,.hero-content,.hero-modern-panel{animation:none!important;transform:none!important;will-change:auto}
+}
