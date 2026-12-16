@@ -44,20 +44,20 @@ export default function Home() {
         <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85" aria-label="Scenic travel video"><source src="https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_25fps.mp4" type="video/mp4" /></video>
         <div className="hero-shade" />
         <div className="hero-content">
-          <div className="eyebrow eyebrow-light"><span /> YOUR NEXT CHAPTER STARTS HERE</div>
-          <h1>The world is<br /><em>closer than</em> you think.</h1>
-          <p>From the first spark of inspiration to the moments you bring home, we make planning your next journey feel effortless.</p>
-          <div className="hero-actions"><a className="button button-gold" href="/contact">Start planning <ArrowUpRight size={17} /></a><a className="text-link text-link-light" href="/destinations">Explore destinations <ArrowRight size={16} /></a></div>
+          <div className="eyebrow eyebrow-light"><span /> YOUR JOURNEY, WITH THE RIGHT GUIDANCE</div>
+          <h1>Your visa journey<br />starts with <em>clarity.</em></h1>
+          <p>Understand the process, prepare your documents and take the next step towards your international travel plans with thoughtful visa guidance from Flyamor.</p>
+          <div className="hero-actions"><a className="button button-gold" href="/visa">Explore visa support <ArrowUpRight size={17} /></a><a className="text-link text-link-light" href="/contact">Talk to our team <ArrowRight size={16} /></a></div>
         </div>
         <div className="hero-modern-panel">
-          <span className="hero-panel-kicker">YOUR JOURNEY STARTS HERE</span>
+          <span className="hero-panel-kicker">VISA SUPPORT, STEP BY STEP</span>
           <div className="hero-panel-links">
-            <a href="/destinations">Discover destinations <ArrowUpRight size={15}/></a>
-            <a href="/services">Explore travel services <ArrowUpRight size={15}/></a>
-            <a href="/travel-hub">Travel inspiration & tips <ArrowUpRight size={15}/></a>
+            <a href="/visa">Explore visa guidance <ArrowUpRight size={15}/></a>
+            <a href="/travel-hub">Prepare your travel checklist <ArrowUpRight size={15}/></a>
+            <a href="/contact">Discuss your travel plans <ArrowUpRight size={15}/></a>
           </div>
         </div>
-        <div className="hero-bottom-note"><span className="hero-live-dot"/> PERSONAL TRAVEL PLANNING, MADE CLEARER</div>
+        <div className="hero-bottom-note"><span className="hero-live-dot"/> INFORMED PREPARATION · THOUGHTFUL SUPPORT</div>
       </section>
 
       <section className="intro section-wrap" id="about">
