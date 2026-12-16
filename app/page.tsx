@@ -35,14 +35,14 @@ export default function Home() {
       <header className="site-header">
         <Wordmark />
         <nav className="desktop-nav" aria-label="Main navigation">
-          <a href="#services">Our services</a><a href="#destinations">Destinations</a><a href="#packages">Holiday packages</a><a href="#about">About us</a>
+          <a href="#services">Our services</a><a href="#destinations">Destinations</a><a href="#packages">Holiday packages</a><a href="/travel-hub">Travel Hub</a><a href="#about">About us</a>
         </nav>
         <a className="header-cta" href="#contact">Plan your trip <ArrowUpRight size={15} /></a>
         <a className="mobile-menu" href="#services" aria-label="Jump to services"><Menu /></a>
       </header>
 
       <section className="hero">
-        <Photo id="photo-1500530855697-b586d89ba3ee" className="hero-photo" />
+        <video className="hero-video" autoPlay muted loop playsInline poster="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85" aria-label="Scenic travel video"><source src="https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_25fps.mp4" type="video/mp4" /></video>
         <div className="hero-shade" />
         <div className="hero-content">
           <div className="eyebrow eyebrow-light"><span /> YOUR NEXT CHAPTER STARTS HERE</div>
@@ -91,7 +91,7 @@ export default function Home() {
 
       <section className="closing-quote"><Photo id="photo-1464822759023-fed622ff2c3b" /><div className="closing-overlay" /><div className="closing-content"><span className="eyebrow eyebrow-light">THE WORLD IS A BIG PLACE</span><h2>Make room for<br /><em>the extraordinary.</em></h2><a className="button button-gold" href="#contact">Let’s plan your journey <ArrowUpRight size={16} /></a></div></section>
 
-      <footer className="footer"><div className="footer-main"><div className="footer-brand"><Wordmark light /><p>Thoughtful travel and visa assistance for journeys worth remembering.</p></div><div className="footer-column"><span>EXPLORE</span><a href="#services">Our services</a><a href="#destinations">Destinations</a><a href="#packages">Holiday packages</a></div><div className="footer-column"><span>FLYAMOR</span><a href="#about">About us</a><a href="#contact">Contact</a><a href="#contact">Make an enquiry</a></div><div className="footer-column"><span>GET IN TOUCH</span><p>Business contact details<br />will be added before launch.</p><div className="socials"><a href="#contact" aria-label="Instagram"><Instagram size={17} /></a><a href="#contact" aria-label="Facebook"><Facebook size={17} /></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Flyamor Travel Solutions. All rights reserved.</span><span>DISCOVER. DREAM. DEPART.</span></div></footer>
+      <footer className="footer"><div className="footer-main"><div className="footer-brand"><Wordmark light /><p>Thoughtful travel and visa assistance for journeys worth remembering.</p></div><div className="footer-column"><span>EXPLORE</span><a href="#services">Our services</a><a href="#destinations">Destinations</a><a href="#packages">Holiday packages</a><a href="/travel-hub">Travel Hub</a></div><div className="footer-column"><span>FLYAMOR</span><a href="#about">About us</a><a href="#contact">Contact</a><a href="#contact">Make an enquiry</a></div><div className="footer-column"><span>GET IN TOUCH</span><p>Business contact details<br />will be added before launch.</p><div className="socials"><a href="#contact" aria-label="Instagram"><Instagram size={17} /></a><a href="#contact" aria-label="Facebook"><Facebook size={17} /></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Flyamor Travel Solutions. All rights reserved.</span><span>DISCOVER. DREAM. DEPART.</span></div></footer>
     </main>
   );
 }
