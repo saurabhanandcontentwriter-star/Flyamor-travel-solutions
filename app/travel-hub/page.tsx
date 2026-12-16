@@ -1,3 +1,4 @@
+import "./travel-hub.css";
 import type { Metadata } from "next";
 import TravelHubChecklist from "../components/TravelHubChecklist";
 
