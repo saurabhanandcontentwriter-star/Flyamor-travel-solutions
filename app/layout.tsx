@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import FlyamorChatWidget from "./components/FlyamorChatWidget";
+import FlyamorEnquiryPopup from "./components/FlyamorEnquiryPopup";
 
 export const metadata: Metadata = {
   title: "Flyamor Visa Assistance | International Visa Guidance & USA B1/B2, F1",
@@ -19,7 +20,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}<FlyamorChatWidget /></body>
+      <body>{children}<FlyamorChatWidget /><FlyamorEnquiryPopup /></body>
     </html>
   );
 }
