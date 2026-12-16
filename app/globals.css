@@ -127,3 +127,13 @@
 .flyamor-chat-welcome strong{font-size:11px;color:#102c3a}
 .flyamor-chat-welcome>span{font-size:10px;line-height:1.55;color:#657478}
 .flyamor-chat-welcome>a{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#1f9d62;color:#fff;padding:9px 11px;border-radius:8px;font-size:10px;font-weight:700;width:100%;margin-top:3px}
+
+
+/* Cinematic hero video: keep motion visible behind readable hero content */
+.hero{isolation:isolate}
+.hero-video{z-index:0;display:block;opacity:1;filter:saturate(1.12) contrast(1.04);transform:scale(1.035);animation:flyamorHeroDrift 26s ease-in-out infinite alternate}
+.hero-shade{z-index:1}
+.hero-content,.hero-caption,.hero-stamp{z-index:2}
+@keyframes flyamorHeroDrift{0%{transform:scale(1.035) translate3d(0,0,0)}100%{transform:scale(1.12) translate3d(-.6%,.4%,0)}}
+@media(max-width:640px){.hero{min-height:590px}.hero-video{object-position:58% center}}
+@media(prefers-reduced-motion:reduce){.hero-video{animation:none;transform:none}}
