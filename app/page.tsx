@@ -31,7 +31,6 @@ function Wordmark({ light = false }: { light?: boolean }) {
 export default function Home() {
   return (
     <main id="top">
-      <div className="announcement">Thoughtful journeys. Expert travel assistance. <a href="/contact">Plan with us <ArrowUpRight size={13} /></a></div>
       <header className="site-header">
         <Wordmark />
         <nav className="desktop-nav" aria-label="Main navigation">
