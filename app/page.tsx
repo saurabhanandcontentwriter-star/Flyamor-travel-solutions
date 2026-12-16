@@ -21,7 +21,7 @@ const packages = [
 ];
 
 function Photo({ id, className = "" }: { id: string; className?: string }) {
-  return <div className={`photo ${className}`} style={{ backgroundImage: `url(https://images.unsplash.com/${id}?auto=format&fit=crop&w=1400&q=85)` }} />;
+  return <div className={`photo ${className}`} style={{ backgroundImage: `url(https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=68)` }} />;
 }
 
 function Wordmark({ light = false }: { light?: boolean }) {
@@ -41,7 +41,7 @@ export default function Home() {
       </header>
 
       <section className="hero">
-        <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85" aria-label="Scenic travel video"><source src="https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_25fps.mp4" type="video/mp4" /></video>
+        <div className="hero-image" aria-hidden="true" />
         <div className="hero-shade" />
         <div className="hero-content">
           <div className="eyebrow eyebrow-light"><span /> YOUR JOURNEY, WITH THE RIGHT GUIDANCE</div>
