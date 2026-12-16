@@ -295,3 +295,54 @@
 .travel-faq-list details[open] summary:after{content:"−"}
 .travel-faq-list details p{font-size:11px;line-height:1.85;color:#748084;max-width:620px;margin:13px 30px 0 0}
 @media(max-width:760px){.signature-section{padding-top:70px;padding-bottom:75px}.signature-grid{grid-template-columns:1fr;gap:13px}.signature-card{height:250px}.journey-planner{grid-template-columns:1fr}.journey-planner-copy{padding:65px 8% 45px}.journey-planner-art{min-height:300px}.travel-stories{padding-top:75px;padding-bottom:75px}.story-gallery{height:auto;grid-template-columns:1fr 1fr;grid-auto-rows:180px}.travel-faq{padding-top:65px;padding-bottom:75px;grid-template-columns:1fr;gap:25px}}
+
+
+/* Flyamor wordmark: refined metallic depth and subtle 3D lift */
+.wordmark{
+  position:relative;
+  isolation:isolate;
+  font-size:30px;
+  font-weight:800;
+  letter-spacing:.16em;
+  line-height:1;
+  gap:7px;
+  transform:perspective(700px) rotateX(5deg);
+  transform-origin:left center;
+  background:linear-gradient(180deg,#315666 0%,#102c3a 42%,#071c27 72%,#31505b 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 1px 0 #ffffffaa,0 2px 0 #b7c3c0,0 3px 0 #879895,0 5px 7px #102c3a35;
+  transition:transform .35s ease,filter .35s ease;
+}
+.wordmark:hover{
+  transform:perspective(700px) rotateX(0deg) translateY(-2px);
+  filter:drop-shadow(0 7px 7px #102c3a25);
+}
+.wordmark span{
+  font-size:8px;
+  letter-spacing:.38em;
+  font-weight:700;
+  color:#64817e;
+  -webkit-text-fill-color:#64817e;
+  text-shadow:0 1px 0 #fff,0 2px 3px #102c3a18;
+}
+.wordmark-light{
+  background:linear-gradient(180deg,#fff 0%,#e8e2d4 48%,#b9c6c2 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 1px 0 #ffffff88,0 2px 0 #82918e,0 4px 8px #0007;
+}
+.wordmark-light span{
+  color:#d9c79e;
+  -webkit-text-fill-color:#d9c79e;
+  text-shadow:0 1px 0 #fff3,0 2px 4px #0005;
+}
+@media(max-width:760px){
+  .wordmark{font-size:26px;letter-spacing:.13em}
+  .wordmark span{font-size:7px;letter-spacing:.32em}
+}
+@media(prefers-reduced-motion:reduce){.wordmark{transition:none}}
