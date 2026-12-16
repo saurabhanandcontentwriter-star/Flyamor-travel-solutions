@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Bot, MessageCircle } from "lucide-react";
 
 function playChatTone() {
   try {
@@ -33,14 +34,15 @@ export default function FlyamorChatWidget() {
     <aside className="flyamor-chat" aria-label="Flyamor help chat">
       {open && (
         <section className="flyamor-chat-panel" aria-label="Chat conversation">
-          <header><div><strong>Flyamor Assistant</strong><span>General travel & visa information</span></div><button onClick={() => setOpen(false)} aria-label="Close chat">×</button></header>
+          <header className="flyamor-chat-header"><span className="flyamor-bot-avatar" aria-label="Flyamor assistant avatar"><Bot size={22} /></span><div><strong>Flyamor Assistant</strong><span>Welcome! How can we help you travel?</span></div><button onClick={() => setOpen(false)} aria-label="Close chat">×</button></header>
+          <div className="flyamor-chat-welcome"><strong>Welcome to Flyamor Travel Solutions!</strong><span>Ask about travel services, visa guidance or your next holiday.</span><a href="https://wa.me/919693445362?text=Hello%20Flyamor%2C%20I%20need%20travel%20assistance." target="_blank" rel="noopener noreferrer"><MessageCircle size={15}/> Chat on WhatsApp</a></div>
           <div className="flyamor-chat-messages" aria-live="polite">
             {messages.map((message, index) => <p className={message.from === "user" ? "flyamor-chat-user" : "flyamor-chat-bot"} key={index}>{message.text}</p>)}
           </div>
           <div className="flyamor-chat-options">
             {Object.keys(replies).map((label) => <button key={label} onClick={() => choose(label)}>{label}</button>)}
           </div>
-          <a className="flyamor-chat-contact" href="https://wa.me/919693445362?text=Hello%20Flyamor%2C%20I%20need%20travel%20assistance." target="_blank" rel="noopener noreferrer">Continue on WhatsApp ↗</a><a className="flyamor-chat-contact" href="/contact">Open enquiry page ↗</a>
+          <a className="flyamor-chat-contact" href="/contact">Open enquiry page ↗</a>
           <small>This is an automated information assistant, not a live agent or immigration authority. It cannot assess eligibility or guarantee visa outcomes.</small>
         </section>
       )}
