@@ -58,3 +58,49 @@
 .flyamor-chat-contact{margin:0 14px 10px;text-align:center;background:#d9b77a;color:#102c3a;padding:10px;border-radius:8px;font-size:11px;font-weight:700}
 .flyamor-chat-panel small{padding:0 14px 13px;color:#818b8d;font-size:9px;line-height:1.5}
 @media(max-width:640px){.flyamor-chat{right:14px;bottom:14px}.flyamor-chat-launcher{padding:13px 17px}.flyamor-chat-panel{height:min(450px,calc(100vh - 90px))}}
+
+
+/* Restored Travel Solutions homepage: interactive 3D cards */
+.travel-flip-card{perspective:1200px;min-height:260px;padding:0!important;border:0!important;background:transparent!important}
+.travel-flip-inner{position:relative;min-height:260px;height:100%;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.75,.2,1)}
+.travel-flip-card:hover .travel-flip-inner,.travel-flip-card:focus .travel-flip-inner,.travel-flip-card:focus-within .travel-flip-inner{transform:rotateY(180deg)}
+.travel-flip-front,.travel-flip-back{position:absolute;inset:0;min-height:260px;padding:25px 22px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.travel-flip-front{background:var(--ivory);border:1px solid var(--line)}
+.travel-flip-back{transform:rotateY(180deg);background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}
+.travel-flip-back>span,.travel-package-back>span{font-size:8px;letter-spacing:.16em;color:var(--gold)}
+.travel-flip-back h3{font:400 25px 'Playfair Display',serif;margin:0;color:#fff}
+.travel-flip-back p{font-size:11px;line-height:1.8;color:#d1dcda}
+.travel-flip-back strong,.travel-package-back strong{font-size:10px;color:var(--gold)}
+.travel-flip-hint{display:inline-block;margin-top:8px;font-size:8px;letter-spacing:.08em;color:var(--teal)}
+.travel-package-flip{perspective:1200px;min-height:390px}
+.travel-package-inner{position:relative;min-height:390px;height:100%;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.75,.2,1)}
+.travel-package-flip:hover .travel-package-inner,.travel-package-flip:focus-within .travel-package-inner{transform:rotateY(180deg)}
+.travel-package-face{position:absolute;inset:0;min-height:390px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 32px rgba(18,43,52,.08)}
+.travel-package-front{background:#fff}
+.travel-package-back{transform:rotateY(180deg);background:var(--navy);color:white;padding:34px 28px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:17px}
+.travel-package-back h3{font:400 30px/1.15 'Playfair Display',serif;margin:0;color:white}
+.travel-package-back p{font-size:12px;line-height:1.9;color:#d1dcda}
+.travel-package-back small{font-size:9px;color:#aebdbb;line-height:1.6}
+.travel-visa-band{background:var(--navy);color:#fff;padding:95px 10%;display:grid;grid-template-columns:1.5fr .7fr;gap:12%;align-items:center}
+.travel-visa-band h2{font:400 clamp(38px,4.2vw,58px)/1.14 'Playfair Display',serif;margin:18px 0;color:#fff}
+.travel-visa-band h2 em{color:var(--gold)}
+.travel-visa-band p{font-size:12px;line-height:1.9;color:#c0cbca;max-width:580px;margin-bottom:25px}
+.travel-visa-links{display:grid;border-top:1px solid #ffffff35}
+.travel-visa-links a{padding:18px 0;border-bottom:1px solid #ffffff35;display:flex;justify-content:space-between;color:#f4f1e9;font-size:12px}
+.flyamor-notice{position:fixed;left:22px;bottom:22px;z-index:990;background:#fff;border:1px solid var(--line);box-shadow:0 10px 35px #102c3a20;padding:14px 16px;display:flex;gap:18px;align-items:flex-start;max-width:310px;border-radius:10px}
+.flyamor-notice div{display:grid;gap:5px}.flyamor-notice strong{font-size:12px;color:var(--navy)}.flyamor-notice span{font-size:10px;line-height:1.5;color:#758187}
+.flyamor-notice button,.flyamor-modal-close{border:0;background:transparent;font-size:21px;cursor:pointer;color:#758187;line-height:1}
+.flyamor-enquiry-launch{position:fixed;right:24px;bottom:83px;z-index:989;border:1px solid #d9b77a;background:#f7f5f0;color:#102c3a;padding:11px 16px;border-radius:999px;font-size:11px;font-weight:700;box-shadow:0 5px 20px #102c3a20;cursor:pointer}
+.flyamor-enquiry-launch span{color:#9b7944;margin-left:8px}
+.flyamor-modal-backdrop{position:fixed;inset:0;z-index:1200;background:#071b24a8;display:grid;place-items:center;padding:18px}
+.flyamor-enquiry-modal{position:relative;background:#f7f5f0;color:#20323a;width:min(460px,100%);padding:42px 38px;box-shadow:0 20px 80px #0005}
+.flyamor-modal-close{position:absolute;right:17px;top:15px;font-size:27px}
+.flyamor-enquiry-modal h2{font:400 38px 'Playfair Display',serif;color:#102c3a;margin:16px 0}
+.flyamor-enquiry-modal h2 em{color:#438b84}
+.flyamor-enquiry-modal p{font-size:12px;line-height:1.8;color:#758187}
+.flyamor-enquiry-modal .button{margin:12px 0 16px;display:inline-flex}
+.flyamor-modal-secondary{display:block;font-size:11px;color:#438b84;text-decoration:underline;margin-bottom:20px}
+.flyamor-enquiry-modal small{display:block;font-size:9px;line-height:1.6;color:#879194}
+@media(max-width:640px){.travel-visa-band{padding:70px 7%;grid-template-columns:1fr;gap:30px}.travel-flip-card{min-height:235px}.travel-flip-inner,.travel-flip-front,.travel-flip-back{min-height:235px}.flyamor-notice{left:12px;bottom:12px;max-width:245px}.flyamor-enquiry-launch{right:14px;bottom:76px}.flyamor-enquiry-modal{padding:38px 25px}}
+@media(hover:none){.travel-flip-card:active .travel-flip-inner,.travel-package-flip:active .travel-package-inner{transform:rotateY(180deg)}}
+@media(prefers-reduced-motion:reduce){.travel-flip-inner,.travel-package-inner{transition:none}}
