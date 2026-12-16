@@ -38,3 +38,23 @@
 
 /* Explicitly remove the old Understand / Organise / Verify strip from the homepage. */
 .visa-home-only .visa-intro-strip{display:none!important}
+
+
+/* Flyamor floating help chat */
+.flyamor-chat{position:fixed;right:24px;bottom:22px;z-index:1000;font-family:'DM Sans',sans-serif}
+.flyamor-chat-launcher{border:0;border-radius:999px;background:#102c3a;color:#fff;padding:15px 21px;box-shadow:0 8px 28px #102c3a40;font-weight:700;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:10px}
+.flyamor-chat-dot{width:8px;height:8px;border-radius:50%;background:#d9b77a;box-shadow:0 0 0 4px #d9b77a30}
+.flyamor-chat-panel{width:min(350px,calc(100vw - 32px));height: min(480px,calc(100vh - 110px));margin-bottom:13px;background:#fff;border:1px solid #e6e3dc;border-radius:16px;box-shadow:0 18px 60px #102c3a30;display:flex;flex-direction:column;overflow:hidden}
+.flyamor-chat-panel>header{background:#102c3a;color:#fff;padding:17px 18px;display:flex;align-items:center;justify-content:space-between}
+.flyamor-chat-panel>header div{display:grid;gap:4px}.flyamor-chat-panel>header strong{font-size:14px}.flyamor-chat-panel>header span{font-size:10px;color:#d1dcda}
+.flyamor-chat-panel>header button{border:0;background:transparent;color:#fff;font-size:25px;cursor:pointer}
+.flyamor-chat-messages{padding:16px;overflow:auto;flex:1;background:#faf9f6}
+.flyamor-chat-messages p{font-size:12px;line-height:1.65;padding:11px 13px;border-radius:12px;max-width:90%;margin:0 0 10px}
+.flyamor-chat-bot{background:#fff;color:#30434a;border:1px solid #e8e5de}
+.flyamor-chat-user{background:#e8eee9;color:#203b3c;margin-left:auto!important}
+.flyamor-chat-options{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 14px 12px}
+.flyamor-chat-options button{background:#fff;border:1px solid #d9dfda;border-radius:8px;padding:9px 7px;color:#183c49;font-size:10px;cursor:pointer}
+.flyamor-chat-options button:hover{background:#f4f1e9}
+.flyamor-chat-contact{margin:0 14px 10px;text-align:center;background:#d9b77a;color:#102c3a;padding:10px;border-radius:8px;font-size:11px;font-weight:700}
+.flyamor-chat-panel small{padding:0 14px 13px;color:#818b8d;font-size:9px;line-height:1.5}
+@media(max-width:640px){.flyamor-chat{right:14px;bottom:14px}.flyamor-chat-launcher{padding:13px 17px}.flyamor-chat-panel{height:min(450px,calc(100vh - 90px))}}
