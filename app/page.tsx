@@ -50,12 +50,15 @@ export default function Home() {
           <p>From the first visa question to the final sunset, we make planning your next journey feel effortless.</p>
           <div className="hero-actions"><a className="button button-gold" href="/contact">Start planning <ArrowUpRight size={17} /></a><a className="text-link text-link-light" href="/destinations">Explore destinations <ArrowRight size={16} /></a></div>
         </div>
-        <div className="hero-floating-tag hero-tag-one"><span className="hero-tag-dot" /> CURATED ESCAPES <b>✦</b></div>
-        <div className="hero-floating-tag hero-tag-two"><span className="hero-tag-line" /> FIND YOUR WAY <b>↗</b></div>
-        <div className="hero-route-mark" aria-hidden="true"><span /><i /><span /></div>
-        <div className="hero-caption"><span>01 <i /> 04</span><span>GO WHERE YOUR CURIOSITY LEADS</span></div>
-        <div className="hero-stamp"><Compass size={25} strokeWidth={1.2} /><span>MADE FOR<br />THE JOURNEY</span></div>
-        <a className="hero-scroll-cue" href="/destinations"><span>SCROLL TO EXPLORE</span><i /></a>
+        <div className="hero-modern-panel">
+          <span className="hero-panel-kicker">YOUR JOURNEY STARTS HERE</span>
+          <div className="hero-panel-links">
+            <a href="/destinations">Discover destinations <ArrowUpRight size={15}/></a>
+            <a href="/holiday-packages">Curated holidays <ArrowUpRight size={15}/></a>
+            <a href="/visa">Visa guidance <ArrowUpRight size={15}/></a>
+          </div>
+        </div>
+        <div className="hero-bottom-note"><span className="hero-live-dot"/> PERSONAL TRAVEL PLANNING, MADE CLEARER</div>
       </section>
 
       <section className="intro section-wrap" id="about">
