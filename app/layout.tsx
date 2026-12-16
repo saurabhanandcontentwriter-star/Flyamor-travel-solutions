@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import dynamic from "next/dynamic";
-
-const FlyamorChatWidget = dynamic(() => import("./components/FlyamorChatWidget"), { ssr: false, loading: () => null });
-const FlyamorEnquiryPopup = dynamic(() => import("./components/FlyamorEnquiryPopup"), { ssr: false, loading: () => null });
+import DeferredWidgets from "./components/DeferredWidgets";
 
 export const metadata: Metadata = {
   title: "Flyamor Travel Solutions | Travel, Holiday Packages & Visa Guidance",
@@ -22,7 +19,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}<FlyamorChatWidget /><FlyamorEnquiryPopup /></body>
+      <body>{children}<DeferredWidgets /></body>
     </html>
   );
 }
