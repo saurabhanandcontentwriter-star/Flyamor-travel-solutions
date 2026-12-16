@@ -1,10 +1,10 @@
 import { ArrowRight, ArrowUpRight, Globe2, Plane, ShieldCheck, Compass, MapPin, Clock3, Check, Instagram, Facebook, Mail, Phone, Menu, Heart, Mountain, Users } from "lucide-react";
 
 const destinations = [
-  { name: "The Maldives", country: "Indian Ocean", tag: "Island escapes", image: "photo-1514282401047-d79a71a590e8" },
-  { name: "Dubai", country: "United Arab Emirates", tag: "City & culture", image: "photo-1512453979798-5ea266f8880c" },
-  { name: "Switzerland", country: "Europe", tag: "Alpine journeys", image: "photo-1531366936337-7c912a4589a7" },
-  { name: "Bali", country: "Indonesia", tag: "Slow travel", image: "photo-1537996194471-e657df975ab4" },
+  { name: "The Maldives", country: "Indian Ocean", tag: "Island escapes", image: "photo-1507525428034-b723cf961d3e" },
+  { name: "Dubai", country: "United Arab Emirates", tag: "City & culture", image: "photo-1519501025264-65ba15a82390" },
+  { name: "Switzerland", country: "Europe", tag: "Alpine journeys", image: "photo-1464822759023-fed622ff2c3b" },
+  { name: "Bali", country: "Indonesia", tag: "Slow travel", image: "photo-1519046904884-53103b34b206" },
 ];
 
 const services = [
@@ -15,9 +15,9 @@ const services = [
 ];
 
 const packages = [
-  { title: "The Dubai Edit", duration: "4 nights · 5 days", price: "Enquire for pricing", image: "photo-1512453979798-5ea266f8880c", label: "City break" },
-  { title: "Bali, Unhurried", duration: "5 nights · 6 days", price: "Enquire for pricing", image: "photo-1537996194471-e657df975ab4", label: "Island escape" },
-  { title: "Swiss Alpine Escape", duration: "6 nights · 7 days", price: "Enquire for pricing", image: "photo-1531366936337-7c912a4589a7", label: "Scenic journey" },
+  { title: "The Dubai Edit", duration: "4 nights · 5 days", price: "Enquire for pricing", image: "photo-1519501025264-65ba15a82390", label: "City break" },
+  { title: "Bali, Unhurried", duration: "5 nights · 6 days", price: "Enquire for pricing", image: "photo-1519046904884-53103b34b206", label: "Island escape" },
+  { title: "Swiss Alpine Escape", duration: "6 nights · 7 days", price: "Enquire for pricing", image: "photo-1464822759023-fed622ff2c3b", label: "Scenic journey" },
 ];
 
 function Photo({ id, className = "" }: { id: string; className?: string }) {
@@ -42,7 +42,7 @@ export default function Home() {
       </header>
 
       <section className="hero">
-        <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85" aria-label="Scenic travel video"><source src="https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_25fps.mp4" type="video/mp4" /></video>
+        <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85" aria-label="Scenic travel video"><source src="https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_25fps.mp4" type="video/mp4" /></video>
         <div className="hero-shade" />
         <div className="hero-content">
           <div className="eyebrow eyebrow-light"><span /> YOUR NEXT CHAPTER STARTS HERE</div>
@@ -81,18 +81,18 @@ export default function Home() {
       <section className="signature-section section-wrap">
         <div className="section-heading"><div><span className="eyebrow">TRAVEL YOUR WAY</span><h2>Experiences for<br/><em>every kind of explorer.</em></h2></div><p>From slow escapes to big adventures, discover the kind of journey that feels right for you.</p></div>
         <div className="signature-grid">
-          <a href="/destinations" className="signature-card"><Photo id="photo-1500530855697-b586d89ba3ee"/><span><Heart/> Romantic escapes</span></a>
+          <a href="/destinations" className="signature-card"><Photo id="photo-1470252649378-9c29740c9fa8"/><span><Heart/> Romantic escapes</span></a>
           <a href="/destinations" className="signature-card"><Photo id="photo-1464822759023-fed622ff2c3b"/><span><Mountain/> Adventure & nature</span></a>
           <a href="/destinations" className="signature-card"><Photo id="photo-1511895426328-dc8714191300"/><span><Users/> Family journeys</span></a>
         </div>
       </section>
       <section className="journey-planner">
         <div className="journey-planner-copy"><span className="eyebrow eyebrow-light">YOUR NEXT CHAPTER</span><h2>Where will your<br/><em>story take you?</em></h2><p>Have a destination in mind—or just a feeling you want your next trip to bring? Start with a conversation and shape the details from there.</p><a className="button button-gold" href="/contact">Start your journey <ArrowUpRight size={16}/></a></div>
-        <div className="journey-planner-art"><Photo id="photo-1476514525535-07fb3b4ae5f1"/><span>COLLECT MOMENTS<br/>NOT JUST MILES</span></div>
+        <div className="journey-planner-art"><Photo id="photo-1500534623283-312aade485b7"/><span>COLLECT MOMENTS<br/>NOT JUST MILES</span></div>
       </section>
       <section className="travel-stories section-wrap">
         <div className="section-heading"><div><span className="eyebrow">NOTES FROM THE WORLD</span><h2>Little moments.<br/><em>Big memories.</em></h2></div><p>A visual collection to spark your next travel idea.</p></div>
-        <div className="story-gallery"><Photo id="photo-1516483638261-f4dbaf036963"/><Photo id="photo-1501785888041-af3ef285b470"/><Photo id="photo-1530789253388-582c481c54b0"/><Photo id="photo-1470770841072-f978cf4d019e"/></div>
+        <div className="story-gallery"><Photo id="photo-1494783367193-149034c05e8f"/><Photo id="photo-1500534623283-312aade485b7"/><Photo id="photo-1518837695005-2083093ee35b"/><Photo id="photo-1469474968028-56623f02e42e"/></div>
       </section>
       <section className="travel-faq section-wrap">
         <div><span className="eyebrow">A FEW USEFUL ANSWERS</span><h2>Good to know<br/><em>before you go.</em></h2><p>Some quick answers to help you get started.</p></div>
@@ -104,7 +104,7 @@ export default function Home() {
         </div>
       </section>
       <section className="promise-section">
-        <div className="promise-image"><Photo id="photo-1476514525535-07fb3b4ae5f1" /></div>
+        <div className="promise-image"><Photo id="photo-1500534623283-312aade485b7" /></div>
         <div className="promise-copy"><span className="eyebrow">THE FLYAMOR DIFFERENCE</span><h2>More wonder.<br /><em>Less worry.</em></h2><p>Good travel planning is personal. We start by listening, then help you understand your options so you can make decisions with confidence.</p><ul><li><Check size={16} /> Guidance shaped around your journey</li><li><Check size={16} /> Clear communication at every step</li><li><Check size={16} /> Thoughtful support throughout your journey</li></ul><a className="button button-dark" href="/contact">Talk to our team <ArrowUpRight size={16} /></a></div>
       </section>
 
