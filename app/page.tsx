@@ -62,7 +62,7 @@ export default function Home() {
 
       <section className="services-section section-wrap" id="services">
         <div className="section-heading"><div><span className="eyebrow">HOW WE HELP YOU GO FURTHER</span><h2>Everything you need.<br /><em>One thoughtful team.</em></h2></div><p>Whether you know exactly where you’re headed or are still dreaming, we’ll help you take the next step.</p></div>
-        <div className="service-grid">{services.map((service) => { const Icon = service.icon; return <a className="service-card travel-flip-card" href="#contact" key={service.number}><div className="travel-flip-inner"><div className="travel-flip-front"><div className="service-top"><span>{service.number}</span><Icon size={25} strokeWidth={1.35} /></div><h3>{service.title}</h3><p>{service.description}</p><span className="circle-arrow"><ArrowUpRight size={17} /></span><span className="travel-flip-hint">Hover to explore ↗</span></div><div className="travel-flip-back"><span>{service.number} / FLYAMOR SERVICES</span><Icon size={30} strokeWidth={1.3}/><h3>{service.title}</h3><p>Tell us about your plans and our team can help you understand the next steps and available options.</p><strong>Start an enquiry ↗</strong></div></div></a>; })}</div>
+        <div className="service-grid">{services.map((service) => { const Icon = service.icon; return <a className="service-card" href="#contact" key={service.number}><div className="service-top"><span>{service.number}</span><Icon size={25} strokeWidth={1.35} /></div><h3>{service.title}</h3><p>{service.description}</p><span className="circle-arrow"><ArrowUpRight size={17} /></span></a>; })}</div>
       </section>
 
       <section className="destinations-section" id="destinations">
