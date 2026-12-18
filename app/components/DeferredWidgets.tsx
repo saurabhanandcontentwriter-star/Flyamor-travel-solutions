@@ -16,18 +16,23 @@ const FlyamorEnquiryPopup = dynamic(() => import("./FlyamorEnquiryPopup"), {
 export default function DeferredWidgets() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
+    const browserWindow = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
     let idleId: number | undefined;
+    let timerId: number | undefined;
     const start = () => setReady(true);
-    if ("requestIdleCallback" in window) {
-      idleId = window.requestIdleCallback(start, { timeout: 3500 });
+    if (typeof browserWindow.requestIdleCallback === "function") {
+      idleId = browserWindow.requestIdleCallback(start, { timeout: 2500 });
     } else {
-      const timer = window.setTimeout(start, 1800);
-      return () => window.clearTimeout(timer);
+      timerId = window.setTimeout(start, 1200);
     }
     return () => {
-      if (idleId !== undefined && "cancelIdleCallback" in window) window.cancelIdleCallback(idleId);
+      if (idleId !== undefined) browserWindow.cancelIdleCallback?.(idleId);
+      if (timerId !== undefined) window.clearTimeout(timerId);
     };
-  }, []);
+  }, []);;
   if (!ready) return null;
   return <><FlyamorChatWidget /><FlyamorEnquiryPopup /></>;
 }
