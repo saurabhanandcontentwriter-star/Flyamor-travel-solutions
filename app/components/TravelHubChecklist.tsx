@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowDownToLine, CheckCircle2, ChevronRight, FileCheck2, ShieldCheck, RotateCcw, ClipboardCheck, Globe2, PlaneTakeoff, FileText, ListChecks } from "lucide-react";
 
 const taskGroups = [
@@ -72,6 +72,24 @@ function makeChecklistPdf(checked: boolean[]) {
 
 export default function TravelHubChecklist() {
   const [checked, setChecked] = useState<boolean[]>(tasks.map(() => false));
+  const [progressLoaded, setProgressLoaded] = useState(false);
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("flyamor-uk-visitor-checklist-v1");
+      if (saved) {
+        const parsed: unknown = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length === tasks.length && parsed.every((item) => typeof item === "boolean")) {
+          setChecked(parsed);
+        }
+      }
+    } catch { /* Continue with a fresh checklist if saved data is unavailable. */ }
+    setProgressLoaded(true);
+  }, []);
+  useEffect(() => {
+    if (!progressLoaded) return;
+    try { window.localStorage.setItem("flyamor-uk-visitor-checklist-v1", JSON.stringify(checked)); }
+    catch { /* Checklist remains usable when browser storage is unavailable. */ }
+  }, [checked, progressLoaded]);
   const [visaCountry, setVisaCountry] = useState("United Kingdom");
   const [visaPurpose, setVisaPurpose] = useState("Tourism / visiting family or friends");
   const [showReadiness, setShowReadiness] = useState(false);
@@ -137,7 +155,7 @@ export default function TravelHubChecklist() {
               <h2 id="checklist-title">United Kingdom · Tourism / Visit</h2>
               <p>{completed} of {tasks.length} tasks completed · {progress}% complete</p>
             </div>
-            <div className="travel-hub-progress" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}><span style={{ width: progress + "%" }}/></div>
+            <div className="travel-hub-progress-wrap"><div className="travel-hub-progress-ring" role="progressbar" aria-label="Checklist completion" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} style={{ "--progress": progress + "%" } as React.CSSProperties}><span>{progress}%</span></div><span className="travel-hub-progress-caption">{completed === tasks.length ? "All set" : "Your progress"}</span></div>
           </div>
           <div className="travel-hub-sections">
             {taskGroups.map((group) => (
@@ -158,7 +176,7 @@ export default function TravelHubChecklist() {
           <div className="travel-hub-download-row">
             <button type="button" className="travel-hub-download" onClick={downloadPdf}><ArrowDownToLine size={17}/> Download progress PDF</button>
             <button type="button" className="travel-hub-reset" onClick={() => setChecked(tasks.map(() => false))}><RotateCcw size={15}/> Reset checklist</button>
-            <span><FileCheck2 size={15}/> Your checked items are included</span>
+            <span><FileCheck2 size={15}/> Progress saves automatically on this device</span>
           </div>
           <p className="travel-hub-disclaimer"><ShieldCheck size={16}/> This is a general preparation checklist, not an official or exhaustive document list. Always confirm current requirements with the relevant authority.</p>
         </div>
