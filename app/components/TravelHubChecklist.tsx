@@ -105,7 +105,6 @@ export default function TravelHubChecklist() {
   const [stay, setStay] = useState(4500);
   const [daily, setDaily] = useState(2500);
   const [extras, setExtras] = useState(8000);
-  const [showBudgetTips, setShowBudgetTips] = useState(false);
   const [budgetAdvice, setBudgetAdvice] = useState("");
   const [budgetAiLoading, setBudgetAiLoading] = useState(false);
   const [budgetAiError, setBudgetAiError] = useState("");
