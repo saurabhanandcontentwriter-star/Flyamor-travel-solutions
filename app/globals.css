@@ -2075,3 +2075,32 @@ body{color:var(--flyamor-ink);background:var(--flyamor-ivory)}
 @media(prefers-reduced-motion:reduce){
  .hero-image,.hero-image::after{animation:none!important;transform:none!important;will-change:auto}
 }
+
+
+/* Live enquiry form and WhatsApp contact */
+.flyamor-contact-live{max-width:1100px;margin:0 auto 70px;padding:48px 7%;display:grid;grid-template-columns:1.35fr .8fr;gap:34px;align-items:start}
+.flyamor-contact-form-wrap,.flyamor-contact-aside article,.flyamor-contact-channel{background:#fff;border:1px solid #e7e1d7;border-radius:14px;padding:26px;box-shadow:0 12px 32px rgba(16,35,52,.06)}
+.flyamor-contact-form-wrap h2{font:400 clamp(29px,3vw,40px)/1.2 'Playfair Display',serif;color:#102c3a;margin:12px 0}
+.flyamor-contact-form-wrap h2 em{color:#8065a8}
+.flyamor-contact-form-wrap>p,.flyamor-contact-aside p{font-size:12px;line-height:1.85;color:#68747b}
+.flyamor-contact-form{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:23px}
+.flyamor-contact-form label{display:grid;gap:7px;font-size:11px;font-weight:700;color:#263c4a}
+.flyamor-contact-form label:nth-child(3),.flyamor-contact-form label:nth-child(6){grid-column:1/-1}
+.flyamor-contact-form input,.flyamor-contact-form select,.flyamor-contact-form textarea{width:100%;min-width:0;border:1px solid #d9dfe0;border-radius:7px;background:#fcfcfb;padding:12px;color:#20323a;font-size:12px;outline-offset:2px}
+.flyamor-contact-form input,.flyamor-contact-form select{height:44px}
+.flyamor-contact-form textarea{resize:vertical;line-height:1.6}
+.flyamor-contact-submit{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:49px;border:0;border-radius:7px;background:linear-gradient(120deg,#1e755d,#14533f);color:#fff;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 5px 0 #0e3c30;transition:transform .2s,box-shadow .2s}
+.flyamor-contact-submit:hover{transform:translateY(-2px);box-shadow:0 7px 0 #0e3c30}
+.flyamor-contact-error{grid-column:1/-1;color:#a52c36;font-size:11px}
+.flyamor-contact-privacy{display:flex;gap:8px;align-items:flex-start;margin-top:16px;color:#68747b;font-size:10px;line-height:1.7}
+.flyamor-contact-privacy svg{flex:none;color:#4b8877}
+.flyamor-contact-aside{display:grid;gap:15px}
+.flyamor-contact-aside article h3{font:400 20px 'Playfair Display',serif;color:#102c3a;margin:12px 0 8px}
+.flyamor-contact-aside article>svg,.flyamor-contact-channel>svg{color:#438b84}
+.flyamor-contact-aside article>a,.flyamor-contact-channel>a{display:inline-flex;align-items:center;gap:7px;color:#376d66;font-size:11px;font-weight:700}
+.flyamor-contact-channel{display:grid;gap:10px;background:linear-gradient(145deg,#132d3a,#253d52);color:#fff}
+.flyamor-contact-channel .eyebrow{color:#e3cc9b}
+.flyamor-contact-channel strong{font-size:22px;color:#fff}
+.flyamor-contact-channel>a{color:#f0d69b}
+@media(max-width:760px){.flyamor-contact-live{grid-template-columns:1fr;padding:28px 5%;gap:18px}.flyamor-contact-form-wrap,.flyamor-contact-aside article,.flyamor-contact-channel{padding:20px}}
+@media(max-width:480px){.flyamor-contact-form{grid-template-columns:1fr}.flyamor-contact-form label:nth-child(3),.flyamor-contact-form label:nth-child(6){grid-column:auto}.flyamor-contact-submit{grid-column:auto}}
