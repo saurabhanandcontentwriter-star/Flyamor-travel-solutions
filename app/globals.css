@@ -1788,3 +1788,20 @@ input::placeholder,textarea::placeholder{color:#777d8c!important;opacity:1}
  .route-service-card:active .route-service-card-inner{transform:rotateY(180deg)}
 }
 @media(prefers-reduced-motion:reduce){.route-service-card-inner{transition:none!important}}
+
+
+/* Consistent 3D Home navigation control on every inner page */
+.site-home-button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+ min-height:42px!important;padding:0 17px!important;white-space:nowrap!important;
+ border:1px solid rgba(218,190,126,.82)!important;border-radius:10px!important;
+ color:#fff!important;background:linear-gradient(145deg,#55518d 0%,#282b61 58%,#171d43 100%)!important;
+ font-size:11px!important;font-weight:700!important;letter-spacing:.025em!important;
+ box-shadow:0 4px 0 #101633,0 8px 16px rgba(13,20,52,.2),inset 0 1px 0 rgba(255,255,255,.28)!important;
+ transition:transform .2s ease,box-shadow .2s ease,filter .2s ease!important;
+}
+.site-home-button svg{width:15px;height:15px;flex:none}
+.site-home-button:hover{transform:translateY(-3px)!important;filter:brightness(1.12);box-shadow:0 7px 0 #101633,0 13px 20px rgba(13,20,52,.25),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.site-home-button:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #101633,0 3px 8px rgba(13,20,52,.18)!important}
+.site-home-button:focus-visible{outline:3px solid #d9b77a!important;outline-offset:3px}
+@media(max-width:640px){.site-home-button{min-height:40px;padding:0 13px!important;font-size:10px!important}}
