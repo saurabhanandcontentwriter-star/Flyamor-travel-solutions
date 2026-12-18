@@ -1226,3 +1226,35 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
   width:58px!important;height:58px!important
  }
 }
+
+
+/* Visa-focused cinematic hero image with a subtle editorial motion treatment */
+.hero-image{
+ background-image:
+  linear-gradient(105deg,rgba(7,13,39,.42),rgba(7,13,39,.08) 62%),
+  url("https://tzfd1tldlr62deti.public.blob.vercel-storage.com/1773171539445_base-AXRc7SlbzSs3xTQyOnYlmBqW2EJQMv.jpg")!important;
+ background-size:cover,cover!important;
+ background-position:center,center 54%!important;
+ transform:scale(1.035);
+ animation:flyamorVisaHeroMotion 26s ease-in-out infinite alternate!important;
+ will-change:transform;
+}
+.hero-shade{
+ background:linear-gradient(90deg,rgba(8,13,37,.88) 0%,rgba(16,27,61,.66) 43%,rgba(54,37,91,.24) 100%),linear-gradient(0deg,rgba(16,27,61,.42),transparent 48%)!important;
+}
+.hero-modern-panel{
+ background:linear-gradient(145deg,rgba(12,20,48,.96),rgba(52,36,95,.93))!important;
+ border:1px solid rgba(213,182,111,.65)!important;
+ box-shadow:0 18px 50px rgba(5,8,25,.35),inset 0 1px 0 rgba(255,255,255,.12)!important;
+ backdrop-filter:blur(10px);
+}
+@keyframes flyamorVisaHeroMotion{
+ 0%{transform:scale(1.035) translate3d(0,0,0)}
+ 50%{transform:scale(1.085) translate3d(-.8%, -.35%,0)}
+ 100%{transform:scale(1.12) translate3d(-1.4%,.2%,0)}
+}
+@media(max-width:700px){
+ .hero-image{background-position:center,61% center!important;animation-duration:30s!important}
+ .hero-shade{background:linear-gradient(180deg,rgba(8,13,37,.55),rgba(16,27,61,.86) 68%,rgba(16,27,61,.94))!important}
+}
+@media(prefers-reduced-motion:reduce){.hero-image{animation:none!important;transform:none!important}}
