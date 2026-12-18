@@ -1302,3 +1302,28 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
   width:58px!important;height:58px!important
  }
 }
+
+
+/* Homepage visa-first visual refresh: remove decorative sphere and airplane */
+.hero::before,.hero::after{content:none!important;display:none!important;animation:none!important}
+.hero{isolation:isolate;overflow:hidden}
+.hero-image{
+ background-image:
+  linear-gradient(105deg,rgba(7,13,39,.62),rgba(7,13,39,.25) 64%),
+  url("https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1900&q=85")!important;
+ background-size:cover,cover!important;
+ background-position:center,center 52%!important;
+ transform:scale(1.025);
+ animation:flyamorVisaHeroMotion 28s ease-in-out infinite alternate!important;
+}
+.visa-steps-section .destination-info p{max-width:250px;color:rgba(255,255,255,.84);font-size:12px;line-height:1.6}
+.visa-story-gallery .photo{filter:saturate(.78)}
+.visa-planner .journey-planner-art span{color:#E6D18E}
+@keyframes flyamorVisaHeroMotion{
+ 0%{transform:scale(1.025) translate3d(0,0,0)}
+ 100%{transform:scale(1.09) translate3d(-.8%,-.25%,0)}
+}
+@media(max-width:700px){
+ .hero-image{background-position:center,62% center!important}
+}
+@media(prefers-reduced-motion:reduce){.hero-image{animation:none!important;transform:none!important}}
