@@ -1118,3 +1118,21 @@ h2 em,.intro h2 em,.section-heading h2 em,.promise-copy h2 em,.contact-copy h2 e
 input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline-color:#527F70}
 ::selection{background:#AFC6B9;color:#123B3A}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+
+/* Footer brand mark — show the same uploaded Flyamor emblem clearly at the bottom */
+.footer .footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.footer .footer-brand .wordmark{width:126px!important;height:126px!important;min-height:126px!important;align-items:center!important;justify-content:center!important;perspective:700px}
+.footer .footer-brand .wordmark img{
+ width:122px!important;height:122px!important;max-width:100%;object-fit:contain!important;object-position:center!important;
+ padding:0!important;border-radius:50%!important;background:#050505!important;
+ border:1px solid rgba(199,166,106,.8)!important;
+ box-shadow:0 5px 0 #061313,0 8px 18px rgba(0,0,0,.35),0 0 0 4px rgba(199,166,106,.12),inset 0 1px 0 rgba(255,235,180,.3)!important;
+ filter:drop-shadow(0 5px 7px rgba(0,0,0,.3));
+}
+.footer .footer-brand .wordmark:hover img{transform:perspective(700px) rotateY(-8deg) rotateX(5deg) translateY(-3px)!important}
+.footer .footer-brand p{margin-top:0!important;max-width:250px}
+@media(max-width:640px){
+ .footer .footer-brand .wordmark{width:104px!important;height:104px!important;min-height:104px!important}
+ .footer .footer-brand .wordmark img{width:100px!important;height:100px!important}
+}
