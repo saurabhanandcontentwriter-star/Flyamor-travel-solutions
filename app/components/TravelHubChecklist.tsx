@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDownToLine, CheckCircle2, ChevronRight, FileCheck2, ShieldCheck, RotateCcw, ClipboardCheck } from "lucide-react";
+import { ArrowDownToLine, CheckCircle2, ChevronRight, FileCheck2, ShieldCheck, RotateCcw, ClipboardCheck, Globe2, PlaneTakeoff, FileText, ListChecks } from "lucide-react";
 
 const taskGroups = [
   { title: "01 · Before you begin", intro: "Confirm the route and basic travel requirements.", tasks: ["Check whether you need a UK visa or an electronic travel authorisation (ETA)", "Choose the visitor route that matches your actual purpose of travel", "Review passport validity and identity details"] },
@@ -72,6 +72,9 @@ function makeChecklistPdf(checked: boolean[]) {
 
 export default function TravelHubChecklist() {
   const [checked, setChecked] = useState<boolean[]>(tasks.map(() => false));
+  const [visaCountry, setVisaCountry] = useState("United Kingdom");
+  const [visaPurpose, setVisaPurpose] = useState("Tourism / visiting family or friends");
+  const [showReadiness, setShowReadiness] = useState(false);
   const completed = useMemo(() => checked.filter(Boolean).length, [checked]);
   const progress = Math.round((completed / tasks.length) * 100);
 
@@ -93,9 +96,37 @@ export default function TravelHubChecklist() {
         <a href="/services" className="travel-hub-back"><ChevronRight size={15}/> Visa guidance</a>
       </header>
       <section className="travel-hub-hero">
-        <div className="travel-hub-kicker"><span/> YOUR JOURNEY, ORGANISED</div>
-        <h1>Travel preparation,<br/><em>made clearer.</em></h1>
-        <p>A practical checklist to help you organise your UK tourism or visitor visa preparation. Track your progress and keep a copy for your records.</p>
+        <div className="travel-hub-kicker"><span/> FLYAMOR VISA RESOURCE CENTRE</div>
+        <h1>Prepare with clarity.<br/><em>Travel with confidence.</em></h1>
+        <p>Explore visa preparation resources, organise common documents and create a personal preparation checklist. Always confirm the rules for your destination with its official immigration authority.</p>
+        <div className="travel-hub-hero-pills"><span><Globe2 size={14}/> Destination guidance</span><span><ListChecks size={14}/> Document preparation</span><span><PlaneTakeoff size={14}/> Travel readiness</span></div>
+      </section>
+      <section className="visa-readiness-section" aria-labelledby="visa-readiness-title">
+        <div className="visa-readiness-heading"><span className="travel-hub-eyebrow">START WITH YOUR TRIP</span><h2 id="visa-readiness-title">Build your visa preparation plan.</h2><p>Select a destination and travel purpose to see a general preparation guide. This tool does not assess eligibility or predict visa decisions.</p></div>
+        <div className="visa-readiness-form">
+          <label>Destination
+            <select value={visaCountry} onChange={(event) => { setVisaCountry(event.target.value); setShowReadiness(false); }}>
+              <option>United Kingdom</option><option>United States</option><option>Canada</option><option>Australia</option><option>Schengen Area</option><option>United Arab Emirates</option>
+            </select>
+          </label>
+          <label>Purpose of travel
+            <select value={visaPurpose} onChange={(event) => { setVisaPurpose(event.target.value); setShowReadiness(false); }}>
+              <option>Tourism / visiting family or friends</option><option>Business visit</option><option>Study</option><option>Work</option><option>Transit</option>
+            </select>
+          </label>
+          <button type="button" onClick={() => setShowReadiness(true)}>Create preparation guide <ChevronRight size={16}/></button>
+        </div>
+        {showReadiness && <div className="visa-readiness-result" aria-live="polite">
+          <div><span className="travel-hub-eyebrow">YOUR GENERAL PREPARATION GUIDE</span><h3>{visaCountry} · {visaPurpose}</h3><p>Use these steps as a starting point. The exact route, forms, fees and evidence depend on your nationality and individual circumstances.</p></div>
+          <ol><li>Check whether you need a visa, electronic authorisation or another entry permission.</li><li>Open the destination authority's official immigration website and select the correct travel purpose.</li><li>Review passport validity, application steps, current fees and appointment requirements.</li><li>Organise supporting information about your visit, funding, accommodation and travel plans where required.</li><li>Check every detail before submission and keep copies of official confirmations.</li></ol>
+          <p className="visa-result-note">This is a preparation guide, not an eligibility decision, legal advice or a guarantee of approval.</p>
+          <a href={visaCountry === "United Kingdom" ? "https://www.gov.uk/check-uk-visa" : visaCountry === "United States" ? "https://travel.state.gov/content/travel/en/us-visas.html" : visaCountry === "Canada" ? "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html" : visaCountry === "Australia" ? "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-finder" : visaCountry === "Schengen Area" ? "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en" : "https://u.ae/en/information-and-services/visa-and-emirates-id"} target="_blank" rel="noreferrer">Open official {visaCountry} visa information <ChevronRight size={15}/></a>
+        </div>}
+      </section>
+      <section className="visa-resource-grid" aria-label="Visa preparation resources">
+        <article><span><FileText size={19}/></span><h3>Document preparation</h3><p>Common items to review may include a valid passport, application details, photographs and evidence relevant to your travel purpose. The official checklist for your visa category takes priority.</p></article>
+        <article><span><ClipboardCheck size={19}/></span><h3>Application process</h3><p>Understand the official application route, form, fee, appointment or biometrics steps and how the authority communicates its decision.</p></article>
+        <article><span><PlaneTakeoff size={19}/></span><h3>Before you travel</h3><p>Check entry conditions, transit rules, travel dates and document validity again before departure. A visa does not always guarantee entry.</p></article>
       </section>
       <section className="travel-hub-content" aria-labelledby="checklist-title">
         <div className="travel-hub-card">
