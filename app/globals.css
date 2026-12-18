@@ -2104,3 +2104,8 @@ body{color:var(--flyamor-ink);background:var(--flyamor-ivory)}
 .flyamor-contact-channel>a{color:#f0d69b}
 @media(max-width:760px){.flyamor-contact-live{grid-template-columns:1fr;padding:28px 5%;gap:18px}.flyamor-contact-form-wrap,.flyamor-contact-aside article,.flyamor-contact-channel{padding:20px}}
 @media(max-width:480px){.flyamor-contact-form{grid-template-columns:1fr}.flyamor-contact-form label:nth-child(3),.flyamor-contact-form label:nth-child(6){grid-column:auto}.flyamor-contact-submit{grid-column:auto}}
+
+
+.flyamor-whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:80;display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border-radius:999px;background:#16734f;color:#fff;box-shadow:0 8px 24px rgba(10,45,32,.28);font-size:12px;font-weight:700;transition:transform .2s,box-shadow .2s}
+.flyamor-whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(10,45,32,.34)}
+@media(max-width:600px){.flyamor-whatsapp-float{right:14px;bottom:14px;padding:13px;border-radius:50%;width:50px;height:50px;justify-content:center}.flyamor-whatsapp-float span{display:none}}
