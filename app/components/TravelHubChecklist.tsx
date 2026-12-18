@@ -147,6 +147,38 @@ export default function TravelHubChecklist() {
         <article><span><ClipboardCheck size={19}/></span><h3>Application process</h3><p>Understand the official application route, form, fee, appointment or biometrics steps and how the authority communicates its decision.</p></article>
         <article><span><PlaneTakeoff size={19}/></span><h3>Before you travel</h3><p>Check entry conditions, transit rules, travel dates and document validity again before departure. A visa does not always guarantee entry.</p></article>
       </section>
+
+      <section className="travel-hub-interview" aria-labelledby="interview-practice-title">
+        <div className="travel-hub-interview-heading">
+          <span className="travel-hub-eyebrow">PRACTICE BEFORE YOUR APPOINTMENT</span>
+          <h2 id="interview-practice-title">Visa interview preparation</h2>
+          <p>Practise explaining your plans clearly and truthfully. These are examples of questions a visitor may be asked; an interview is not required for every application and questions vary by case.</p>
+        </div>
+        <div className="travel-hub-interview-grid">
+          <article className="travel-hub-interview-tip">
+            <span className="travel-hub-interview-number">01</span>
+            <h3>How to prepare</h3>
+            <ul>
+              <li>Know your travel purpose, intended dates and planned length of stay.</li>
+              <li>Be familiar with who is paying for the trip and your accommodation plans.</li>
+              <li>Make sure your spoken answers match the information in your application.</li>
+              <li>If you do not know an answer, say so honestly rather than guessing.</li>
+            </ul>
+          </article>
+          <div className="travel-hub-interview-questions">
+            <h3>Common practice questions</h3>
+            <details><summary>1. What is the purpose of your visit to the UK?</summary><p>Explain your real reason for travelling, such as tourism or visiting family. Mention the main activities you genuinely plan to do.</p></details>
+            <details><summary>2. How long do you plan to stay?</summary><p>Give your intended dates or approximate duration. Keep the answer consistent with your application and travel plans.</p></details>
+            <details><summary>3. Where will you stay during your visit?</summary><p>Describe your actual accommodation plan, such as a hotel or staying with a host. Do not invent a booking or address.</p></details>
+            <details><summary>4. Who will pay for your trip?</summary><p>Explain truthfully whether you will fund the visit yourself or receive support from someone else. Be ready to describe the arrangement accurately.</p></details>
+            <details><summary>5. What do you do in your home country?</summary><p>Briefly describe your genuine work, studies, family or other commitments. Do not exaggerate or create details.</p></details>
+            <details><summary>6. Do you know anyone in the UK?</summary><p>Answer accurately. If you are visiting someone, explain your relationship and the reason for the visit.</p></details>
+            <details><summary>7. What places do you plan to visit?</summary><p>Give a simple outline of your real itinerary and the places relevant to your trip. Your plans do not need to sound memorised.</p></details>
+            <details><summary>8. When do you intend to return home?</summary><p>State your intended return date and explain your plans after the visit, consistent with the information you have provided.</p></details>
+          </div>
+        </div>
+        <p className="travel-hub-interview-note"><ShieldCheck size={16}/> There are no guaranteed or scripted answers. Never memorise a story, hide relevant facts or provide false information. Follow the instructions from the official visa authority for your own application.</p>
+      </section>
       <section className="travel-hub-content" aria-labelledby="checklist-title">
         <div className="travel-hub-card">
           <div className="travel-hub-intro-strip"><ClipboardCheck size={19}/><span>Work through each stage at your own pace. Tick items as you complete them.</span></div>
