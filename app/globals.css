@@ -1136,3 +1136,52 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
  .footer .footer-brand .wordmark{width:104px!important;height:104px!important;min-height:104px!important}
  .footer .footer-brand .wordmark img{width:100px!important;height:100px!important}
 }
+
+
+/* FLYAMOR GLOBAL PALETTE — ROYAL BLUE & PURPLE GOLD */
+:root{
+ --navy:#101B3D;--navy2:#1D2C58;--teal:#593C91;--gold:#D5B66F;
+ --ivory:#F4F0FA;--ink:#25233D;--muted:#77738B;--line:#E3DDEC;
+ --emerald:#593C91;--sage:#C7B7E2;--champagne:#D5B66F;
+}
+body{background:#F4F0FA!important;color:#25233D}
+.announcement,.visa-announcement{background:#101B3D!important;color:#F4F0FA!important}
+.announcement a,.visa-announcement a{color:#D5B66F!important}
+.site-header,.visa-header,.expanded-info-header{background:#F4F0FA!important;border-color:#DCD5E8!important}
+.wordmark,.visa-wordmark{color:#101B3D!important}
+/* Keep the existing original Flyamor logo image unchanged. */
+.wordmark img,.visa-wordmark img,.travel-hub-brand img{object-fit:contain!important}
+.wordmark span,.visa-wordmark span{color:#77738B!important}
+.desktop-nav a,.visa-header nav a,.expanded-info-nav a{
+ color:#292449!important;border-color:#C9B9E1!important;
+ background:linear-gradient(155deg,#FFFFFF,#EEE8F7)!important;
+ box-shadow:0 3px 0 #B9A7D4,0 5px 10px rgba(16,27,61,.12),inset 0 1px 0 #fff!important;
+}
+.desktop-nav a:hover,.visa-header nav a:hover,.expanded-info-nav a:hover{
+ background:linear-gradient(145deg,#F4F0FA,#DCCEF0)!important;
+ border-color:#8E70B9!important;color:#30204D!important;
+ box-shadow:0 5px 0 #76559F,0 10px 18px rgba(16,27,61,.17)!important;
+}
+.header-cta,.button-gold,.visa-header-cta,.visa-readiness-form button{
+ background:linear-gradient(145deg,#F4E4B7 0%,#D5B66F 54%,#B9954C 100%)!important;
+ border-color:#B9954C!important;color:#101B3D!important;
+ box-shadow:0 4px 0 #8E7139,0 8px 15px rgba(16,27,61,.17)!important;
+}
+.button-dark,.travel-hub-download{background:linear-gradient(145deg,#6549A0,#34245F 68%,#101B3D)!important;border-color:#8E70B9!important}
+.hero,.visa-hero,.hero-modern-panel,.footer,.closing,.site-footer{--navy:#101B3D}
+.hero-shade{background:linear-gradient(90deg,rgba(8,13,37,.82) 0%,rgba(16,27,61,.48) 47%,rgba(16,27,61,.10) 100%),linear-gradient(0deg,rgba(16,27,61,.32),transparent 40%)!important}
+h1,h2,h3,.intro h2,.section-heading h2,.promise-copy h2,.contact-copy h2{color:#101B3D}
+h2 em,.intro h2 em,.section-heading h2 em,.promise-copy h2 em,.contact-copy h2 em{color:#7655A5!important}
+.eyebrow,.text-link,.desktop-nav a:hover,.footer a:hover{color:#7655A5}
+.line,.eyebrow-light span{background:#D5B66F}
+.hero h1 em{color:#E1C77F!important}
+.hero-modern-panel{background:rgba(13,22,52,.94)!important;border-color:rgba(213,182,111,.55)!important}
+.travel-faq-list details{border-color:#DDD5E9}
+.travel-faq-list summary:after{border-color:#D5B66F;color:#7655A5}
+.travel-faq-list details[open] summary:after{background:#D5B66F;color:#101B3D}
+.footer,.site-footer{background:linear-gradient(145deg,#101B3D,#211642 72%,#34245F)!important}
+.footer-column>span,.socials{color:#D5B66F!important}
+.footer-bottom{border-color:rgba(213,182,111,.25)!important}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline-color:#7655A5}
+::selection{background:#DCCEF0;color:#101B3D}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
