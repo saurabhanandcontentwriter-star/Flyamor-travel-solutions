@@ -81,3 +81,26 @@
  .travel-hub-progress-wrap{align-self:flex-end}
  .travel-hub-progress-ring{width:66px;height:66px}
 }
+
+
+/* Heritage Emerald palette for Travel Hub */
+.travel-hub-page{background:#F4F1E8!important;color:#203632!important}
+.travel-hub-header{background:#F4F1E8!important;border-color:#E2DED2!important}
+.travel-hub-brand{color:#123B3A!important}
+.travel-hub-brand span{color:#71877C!important}
+.travel-hub-back{color:#527F70!important;border-color:#C7A66A!important;background:linear-gradient(145deg,#F9F7F0,#E4EADF)!important;box-shadow:0 4px 0 #9BB5A5,0 8px 14px rgba(18,59,58,.1)!important}
+.travel-hub-hero{background:radial-gradient(circle at 84% 18%,#315F53 0%,#1A4A45 34%,#123B3A 78%)!important}
+.travel-hub-kicker,.travel-hub-hero h1 em{color:#D9C18D!important}
+.travel-hub-kicker span{background:#C7A66A!important}
+.travel-hub-card,.visa-resource-grid article{background:#FBFAF6!important;border-color:#E2DED2!important}
+.travel-hub-card-head h2,.visa-readiness-heading h2,.visa-resource-grid h3{color:#123B3A!important}
+.travel-hub-eyebrow{color:#527F70!important}
+.travel-hub-progress-ring{background:conic-gradient(from -90deg,#C7A66A var(--progress),#527F70 var(--progress),#E5E9E1 0)!important}
+.travel-hub-checkbox{border-color:#91A99B!important;color:#123B3A!important}
+.travel-hub-task.is-checked .travel-hub-checkbox{background:#AFC6B9!important}
+.travel-hub-download,.visa-readiness-form button{background:linear-gradient(145deg,#E8D5A8,#C7A66A 60%,#A9874D)!important;color:#123B3A!important;border-color:#A9874D!important}
+.travel-hub-reset{border-color:#AFC6B9!important;color:#315F53!important}
+.visa-readiness-result{background:linear-gradient(145deg,#1B514B,#123B3A)!important;border-color:#C7A66A!important}
+.visa-readiness-result h3{color:#D9C18D!important}
+.visa-resource-grid article>span{background:#E4EADF!important;color:#527F70!important}
+@media(max-width:700px){.travel-hub-header{background:#F4F1E8!important}}
