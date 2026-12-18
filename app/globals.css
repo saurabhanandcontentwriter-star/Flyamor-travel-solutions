@@ -1582,3 +1582,69 @@ input::placeholder,textarea::placeholder{color:#707b89;opacity:1}
  .footer .wordmark img,.expanded-info-footer .wordmark img{width:84px!important;height:84px!important}
  .visa-route-logo,.travel-hub-brand{width:76px!important;height:66px!important}
 }
+
+
+/* Site-wide readability and premium dimensional controls */
+:root{ text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale }
+body{font-size:16px;line-height:1.7;color:#20243a}
+p,li{line-height:1.75}
+input,select,textarea,button{font:inherit}
+:where(main,section,article,footer) p{ text-wrap:pretty }
+:where(.info-content,.expanded-info-body,.visa-route-page,.travel-hub-page,.contact-panel,.footer) p,
+:where(.info-content,.expanded-info-body,.visa-route-page,.travel-hub-page,.contact-panel,.footer) li{
+ font-size:clamp(14px,1.05vw,16px)!important;line-height:1.8!important
+}
+:where(.info-content,.expanded-info-body,.visa-route-page,.travel-hub-page) h1{line-height:1.14!important;letter-spacing:-.025em}
+:where(.info-content,.expanded-info-body,.visa-route-page,.travel-hub-page) h2{line-height:1.2!important;letter-spacing:-.018em}
+:where(.info-content,.expanded-info-body,.visa-route-page,.travel-hub-page) h3{line-height:1.3!important}
+:where(.info-content,.expanded-info-body,.visa-route-page,.travel-hub-page) a,
+:where(.info-content,.expanded-info-body,.visa-route-page,.travel-hub-page) button{font-weight:650}
+:where(.info-content,.expanded-info-body,.visa-route-page,.travel-hub-page) small,
+:where(.info-content,.expanded-info-body,.visa-route-page,.travel-hub-page) .eyebrow{letter-spacing:.09em}
+.button,.header-cta,.form-button,.visa-route-grid article>a,
+.info-page .text-link,.expanded-info-page .text-link,
+.travel-hub-back,.travel-hub-download,.travel-hub-reset,
+.visa-readiness-form button,button[type="submit"],button[type="button"]{
+ position:relative;isolation:isolate;transform:translateY(0);
+ border-radius:13px!important;
+ border:1px solid rgba(255,255,255,.35)!important;
+ box-shadow:0 5px 0 rgba(18,27,61,.28),0 9px 18px rgba(18,27,61,.16),inset 0 1px 0 rgba(255,255,255,.55)!important;
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.12)
+}
+.button:hover,.header-cta:hover,.form-button:hover,.visa-route-grid article>a:hover,
+.info-page .text-link:hover,.expanded-info-page .text-link:hover,
+.travel-hub-back:hover,.travel-hub-download:hover,.travel-hub-reset:hover,
+.visa-readiness-form button:hover,button[type="submit"]:hover,button[type="button"]:not(:disabled):hover{
+ transform:translateY(-3px);
+ box-shadow:0 8px 0 rgba(18,27,61,.24),0 14px 24px rgba(18,27,61,.2),inset 0 1px 0 rgba(255,255,255,.65)!important;
+ filter:brightness(1.035)
+}
+.button:active,.header-cta:active,.form-button:active,.visa-route-grid article>a:active,
+.travel-hub-back:active,.travel-hub-download:active,.travel-hub-reset:active,
+button:active{
+ transform:translateY(3px);
+ box-shadow:0 2px 0 rgba(18,27,61,.25),0 4px 9px rgba(18,27,61,.13),inset 0 2px 4px rgba(0,0,0,.12)!important
+}
+.button:focus-visible,.header-cta:focus-visible,a:focus-visible,button:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline:3px solid #C7A66A!important;outline-offset:3px
+}
+.button-dark{background:linear-gradient(145deg,#34416a 0%,#172342 58%,#0d1730 100%)!important;color:#fff!important}
+.button-gold,.header-cta{background:linear-gradient(145deg,#f7e8bd 0%,#d8b76e 48%,#a98139 100%)!important;color:#172342!important}
+.circle-arrow,.destination-arrow{
+ box-shadow:0 4px 0 rgba(8,16,39,.35),0 8px 14px rgba(8,16,39,.2),inset 0 1px 0 rgba(255,255,255,.7)!important;
+ transition:transform .18s ease,box-shadow .18s ease!important
+}
+.service-card:hover .circle-arrow,.destination-card:hover .destination-arrow{transform:translateY(-3px) rotate(3deg);box-shadow:0 7px 0 rgba(8,16,39,.3),0 12px 18px rgba(8,16,39,.22)!important}
+input,select,textarea{font-size:15px!important;line-height:1.55!important}
+input::placeholder,textarea::placeholder{color:#777d8c!important;opacity:1}
+@media(max-width:760px){
+ body{font-size:15px}
+ :where(.info-content,.expanded-info-body,.visa-route-page,.travel-hub-page,.contact-panel,.footer) p,
+ :where(.info-content,.expanded-info-body,.visa-route-page,.travel-hub-page,.contact-panel,.footer) li{font-size:14px!important;line-height:1.75!important}
+ .button,.header-cta,.travel-hub-back,.travel-hub-download,.travel-hub-reset{min-height:46px}
+}
+@media(prefers-reduced-motion:reduce){
+ .button,.header-cta,.form-button,.travel-hub-back,.travel-hub-download,.travel-hub-reset{transition:none!important}
+}
