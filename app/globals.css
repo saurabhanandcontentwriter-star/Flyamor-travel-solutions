@@ -1327,3 +1327,41 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
  .hero-image{background-position:center,62% center!important}
 }
 @media(prefers-reduced-motion:reduce){.hero-image{animation:none!important;transform:none!important}}
+
+
+/* Clear visa-document hero and stronger website-wide text legibility */
+:root{--muted:#596575;--ink:#17243A}
+body{color:#17243A}
+.hero-image{
+ background-image:
+  linear-gradient(90deg,rgba(8,15,39,.84) 0%,rgba(8,15,39,.62) 42%,rgba(8,15,39,.12) 100%),
+  url("https://www.esic.edu/sites/default/files/styles/full/public/2023-05/visa-espa%C3%B1a.jpg?itok=3sBKFQm9")!important;
+ background-size:cover,cover!important;
+ background-position:center,66% 48%!important;
+ transform:scale(1.015);
+ animation:flyamorVisaHeroMotion 32s ease-in-out infinite alternate!important;
+}
+.hero-shade{
+ background:linear-gradient(90deg,rgba(7,13,39,.36) 0%,rgba(7,13,39,.18) 54%,rgba(7,13,39,.04) 100%)!important;
+}
+.hero-content{max-width:640px;z-index:3}
+.hero h1{color:#fff;text-shadow:0 3px 22px rgba(0,0,0,.35);line-height:1.08}
+.hero-content>p{color:#fff!important;font-size:clamp(14px,1.15vw,16px);line-height:1.85;text-shadow:0 2px 12px rgba(0,0,0,.45);font-weight:500}
+.hero .eyebrow-light{color:#F3D995;text-shadow:0 2px 8px #000}
+.hero-modern-panel{z-index:4}
+.hero-panel-kicker,.hero-modern-panel a{color:#fff!important;text-shadow:0 1px 5px rgba(0,0,0,.35)}
+.hero-modern-panel a{font-size:14px;font-weight:600}
+.hero-bottom-note{color:#fff!important;text-shadow:0 2px 8px #000;font-weight:700}
+p,.muted,.caption,.form-note{color:#596575}
+.intro-copy p,.section-heading>p,.service-card p,.travel-faq p,.promise-copy p,.contact-copy p,.footer p{
+ color:#596575;line-height:1.85
+}
+.service-card h3,.travel-faq summary,.contact-panel label,.signature-card span{color:#17243A}
+input,select,textarea{color:#17243A}
+input::placeholder,textarea::placeholder{color:#707b89;opacity:1}
+@media(max-width:700px){
+ .hero-image{background-position:center,68% center!important}
+ .hero-shade{background:linear-gradient(180deg,rgba(7,13,39,.18),rgba(7,13,39,.76) 42%,rgba(7,13,39,.94) 100%)!important}
+ .hero-content>p{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.hero-image{animation:none!important;transform:none!important}}
