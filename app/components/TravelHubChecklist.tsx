@@ -92,7 +92,7 @@ export default function TravelHubChecklist() {
   return (
     <main className="travel-hub-page">
       <header className="travel-hub-header">
-        <a href="/" className="travel-hub-brand">FLYAMOR<span>TRAVEL SOLUTIONS</span></a>
+        <a href="/" className="travel-hub-brand"><img src="/flyamor-logo.webp" alt="Flyamor Travel Solutions" /></a>
         <a href="/services" className="travel-hub-back"><ChevronRight size={15}/> Visa guidance</a>
       </header>
       <section className="travel-hub-hero">
