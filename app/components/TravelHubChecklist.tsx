@@ -110,7 +110,7 @@ export default function TravelHubChecklist() {
   return (
     <main className="travel-hub-page">
       <header className="travel-hub-header">
-        <a href="/" className="travel-hub-brand"><img src="/flyamor-logo.webp" alt="Flyamor Travel Solutions" /></a>
+        <a href="/" className="travel-hub-brand"><img src="/flyamor-original-logo.svg" alt="Flyamor Travel Solutions" /></a>
         <a href="/services" className="travel-hub-back"><ChevronRight size={15}/> Visa guidance</a>
       </header>
       <section className="travel-hub-hero">
@@ -184,7 +184,7 @@ export default function TravelHubChecklist() {
           <div><span className="travel-hub-eyebrow">OFFICIAL UK GUIDANCE</span><h3>Check the latest requirements.</h3><p>Visa routes, fees and supporting evidence can change. Use the official UK government service before you apply.</p><a href="https://www.gov.uk/check-uk-visa" target="_blank" rel="noreferrer">Visit GOV.UK <ChevronRight size={15}/></a></div>
         </aside>
       </section>
-      <footer className="travel-hub-footer"><a href="/">FLYAMOR</a><span>Independent travel and visa-process guidance · No visa outcome is guaranteed.</span><a href="/privacy-policy">Privacy</a></footer>
+      <footer className="travel-hub-footer"><a href="/" className="travel-hub-footer-logo"><img src="/flyamor-original-logo.svg" alt="Flyamor Travel Solutions"/></a><span>Independent travel and visa-process guidance · No visa outcome is guaranteed.</span><a href="/privacy-policy">Privacy</a></footer>
     </main>
   );
 }
