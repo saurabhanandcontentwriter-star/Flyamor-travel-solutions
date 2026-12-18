@@ -127,3 +127,8 @@
 .visa-readiness-result h3{color:#E6D18E!important}
 .visa-resource-grid article>span{background:#EEE8F7!important;color:#65499A!important}
 @media(max-width:700px){.travel-hub-header{background:#F4F0FA!important}}
+
+
+/* Travel Hub footer emblem — no frame */
+.travel-hub-footer-logo{display:inline-flex!important;width:86px;height:86px;align-items:center;justify-content:center}
+.travel-hub-footer-logo img{width:82px;height:82px;object-fit:contain;border:0;border-radius:0;background:transparent;box-shadow:none}
