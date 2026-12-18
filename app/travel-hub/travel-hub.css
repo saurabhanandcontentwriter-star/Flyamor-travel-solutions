@@ -104,3 +104,26 @@
 .visa-readiness-result h3{color:#D9C18D!important}
 .visa-resource-grid article>span{background:#E4EADF!important;color:#527F70!important}
 @media(max-width:700px){.travel-hub-header{background:#F4F1E8!important}}
+
+
+/* Royal Blue & Purple Gold palette for Travel Hub */
+.travel-hub-page{background:#F4F0FA!important;color:#25233D!important}
+.travel-hub-header{background:#F4F0FA!important;border-color:#E3DDEC!important}
+.travel-hub-brand{color:#101B3D!important}
+.travel-hub-brand span{color:#77738B!important}
+.travel-hub-back{color:#593C91!important;border-color:#BCA8D9!important;background:linear-gradient(145deg,#fff,#EDE6F6)!important;box-shadow:0 4px 0 #B9A7D4,0 8px 14px rgba(16,27,61,.12)!important}
+.travel-hub-hero{background:radial-gradient(circle at 84% 18%,#65499A 0%,#30245E 38%,#101B3D 82%)!important}
+.travel-hub-kicker,.travel-hub-hero h1 em{color:#D5B66F!important}
+.travel-hub-kicker span{background:#D5B66F!important}
+.travel-hub-card,.visa-resource-grid article{background:#FBFAFD!important;border-color:#E3DDEC!important}
+.travel-hub-card-head h2,.visa-readiness-heading h2,.visa-resource-grid h3{color:#101B3D!important}
+.travel-hub-eyebrow{color:#7655A5!important}
+.travel-hub-progress-ring{background:conic-gradient(from -90deg,#D5B66F var(--progress),#7655A5 var(--progress),#E8E1F0 0)!important}
+.travel-hub-checkbox{border-color:#A991CC!important;color:#34245F!important}
+.travel-hub-task.is-checked .travel-hub-checkbox{background:#DCCEF0!important}
+.travel-hub-download,.visa-readiness-form button{background:linear-gradient(145deg,#F4E4B7,#D5B66F 60%,#B9954C)!important;color:#101B3D!important;border-color:#B9954C!important}
+.travel-hub-reset{border-color:#C7B7E2!important;color:#593C91!important}
+.visa-readiness-result{background:linear-gradient(145deg,#34245F,#101B3D)!important;border-color:#D5B66F!important}
+.visa-readiness-result h3{color:#E6D18E!important}
+.visa-resource-grid article>span{background:#EEE8F7!important;color:#65499A!important}
+@media(max-width:700px){.travel-hub-header{background:#F4F0FA!important}}
