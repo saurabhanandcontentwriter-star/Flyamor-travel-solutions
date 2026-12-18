@@ -25,7 +25,7 @@ function Photo({ id, className = "" }: { id: string; className?: string }) {
 }
 
 function Wordmark({ light = false }: { light?: boolean }) {
-  return <a className={`wordmark ${light ? "wordmark-light" : ""}`} href="/" aria-label="Flyamor home"><img src="/flyamor-logo.webp" alt="Flyamor Travel Solutions" /></a>;
+  return <a className={`wordmark ${light ? "wordmark-light" : ""}`} href="/" aria-label="Flyamor home"><img src="/flyamor-user-logo.svg" alt="Flyamor Travel Solutions" /></a>;
 }
 
 export default function Home() {
