@@ -2111,23 +2111,10 @@ body{color:var(--flyamor-ink);background:var(--flyamor-ivory)}
 @media(max-width:600px){.flyamor-whatsapp-float{right:14px;bottom:14px;padding:13px;border-radius:50%;width:50px;height:50px;justify-content:center}.flyamor-whatsapp-float span{display:none}}
 
 
-/* Site-wide WhatsApp contact and functional homepage form */
-.flyamor-whatsapp-float{
- position:fixed;right:22px;bottom:22px;z-index:1200;display:inline-flex;align-items:center;gap:9px;
- padding:13px 18px;border-radius:999px;background:#176B50;color:#fff!important;
- border:1px solid rgba(255,255,255,.3);box-shadow:0 10px 28px rgba(10,40,31,.28);
- font-size:12px;font-weight:800;text-decoration:none;transition:transform .22s ease,box-shadow .22s ease;
-}
-.flyamor-whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(10,40,31,.34)}
+/* WhatsApp is available inside the enquiry forms, not as a floating page button. */
 .flyamor-home-enquiry-form{display:grid;gap:13px}
 .flyamor-home-enquiry-form label{display:grid;gap:7px;color:#30364a;font-size:11px;font-weight:700}
-.flyamor-home-enquiry-form input,.flyamor-home-enquiry-form select,.flyamor-home-enquiry-form textarea{
- width:100%;min-width:0;padding:12px 13px;border:1px solid #d9dce5;border-radius:7px;
- background:#fff;color:#18213c;font:inherit;font-size:12px;outline-offset:2px
-}
+.flyamor-home-enquiry-form input,.flyamor-home-enquiry-form select,.flyamor-home-enquiry-form textarea{width:100%;min-width:0;padding:12px 13px;border:1px solid #d9dce5;border-radius:7px;background:#fff;color:#18213c;font:inherit;font-size:12px;outline-offset:2px}
 .flyamor-home-enquiry-form input:focus,.flyamor-home-enquiry-form select:focus,.flyamor-home-enquiry-form textarea:focus{border-color:#9b7ac2;outline:2px solid rgba(155,122,194,.15)}
 .flyamor-home-enquiry-form .form-note{font-size:10px;line-height:1.7;color:#697184;margin:0}
 .flyamor-home-enquiry-form .form-button{display:inline-flex;align-items:center;justify-content:center;gap:9px}
-@media(max-width:640px){
- .flyamor-whatsapp-float{right:13px;bottom:14px;padding:12px 14px;font-size:11px}
-}
