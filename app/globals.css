@@ -1967,3 +1967,45 @@ body{color:var(--flyamor-ink);background:var(--flyamor-ivory)}
   animation:none!important;opacity:1!important;transform:none!important;filter:none!important
  }
 }
+
+
+/* Universal hero text animation — homepage and every inner-page hero */
+@keyframes flyamorHeroEyebrowIn{
+ 0%{opacity:0;transform:translate3d(0,12px,0);letter-spacing:.28em;filter:blur(3px)}
+ 100%{opacity:1;transform:translate3d(0,0,0);letter-spacing:inherit;filter:blur(0)}
+}
+@keyframes flyamorHeroTitleIn{
+ 0%{opacity:0;transform:translate3d(0,38px,0) rotateX(-9deg);filter:blur(7px)}
+ 65%{opacity:1}
+ 100%{opacity:1;transform:translate3d(0,0,0) rotateX(0);filter:blur(0)}
+}
+@keyframes flyamorHeroCopyIn{
+ 0%{opacity:0;transform:translate3d(0,22px,0);filter:blur(4px)}
+ 100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+@keyframes flyamorHeroCtaIn{
+ 0%{opacity:0;transform:translate3d(0,18px,0) scale(.97)}
+ 100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+:where(.hero-content,.expanded-info-hero-copy,.info-hero,.visa-route-hero,.travel-hub-hero){
+ perspective:1000px;
+}
+:where(.hero-content,.expanded-info-hero-copy,.info-hero,.visa-route-hero,.travel-hub-hero) > :where(.eyebrow,.eyebrow-light,.travel-hub-kicker,.visa-route-hero>span){
+ animation:flyamorHeroEyebrowIn .7s .08s both cubic-bezier(.2,.7,.2,1);
+}
+:where(.hero-content,.expanded-info-hero-copy,.info-hero,.visa-route-hero,.travel-hub-hero) h1{
+ animation:flyamorHeroTitleIn 1s .2s both cubic-bezier(.18,.72,.2,1)!important;
+ transform-origin:50% 100%;
+}
+:where(.hero-content,.expanded-info-hero-copy,.info-hero,.visa-route-hero,.travel-hub-hero) > p{
+ animation:flyamorHeroCopyIn .8s .52s both cubic-bezier(.2,.7,.2,1);
+}
+:where(.hero-content,.expanded-info-hero-copy,.info-hero,.visa-route-hero,.travel-hub-hero) > :where(.button,.button-gold,.hero-actions,.travel-hub-hero-pills,a){
+ animation:flyamorHeroCtaIn .75s .72s both cubic-bezier(.2,.7,.2,1);
+}
+.hero-title-animated>span{animation:flyamorHeroTitleIn .95s .2s both cubic-bezier(.18,.72,.2,1)}
+.hero-title-animated>.hero-title-second{animation-delay:.42s}
+@media(prefers-reduced-motion:reduce){
+ :where(.hero-content,.expanded-info-hero-copy,.info-hero,.visa-route-hero,.travel-hub-hero) > *,
+ .hero-title-animated>span{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+}
