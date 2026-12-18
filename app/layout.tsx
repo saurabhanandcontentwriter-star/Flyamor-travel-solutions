@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { MessageCircle } from "lucide-react";
 import "./globals.css";
 import DeferredWidgets from "./components/DeferredWidgets";
 
@@ -26,7 +25,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body>{children}<DeferredWidgets /><a className="flyamor-whatsapp-float" href="https://wa.me/919693445362?text=Hello%20Flyamor%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noreferrer" aria-label="Chat with Flyamor on WhatsApp"><MessageCircle size={22}/><span>WhatsApp us</span></a></body>
+      <body>{children}<DeferredWidgets /></body>
     </html>
   );
 }
