@@ -106,7 +106,7 @@ export default function Home() {
         </div>
       </section>
       <section className="promise-section">
-        <div className="promise-image"><Photo id="photo-1500534623283-312aade485b7" /></div>
+        <div className="promise-image"><Photo id="photo-1470770841072-f978cf4d019e" /></div>
         <div className="promise-copy"><span className="eyebrow">THE FLYAMOR DIFFERENCE</span><h2>Clear guidance.<br /><em>Careful preparation.</em></h2><p>We help you understand the preparation journey, identify common document categories and find the official sources you should check before applying.</p><ul><li><Check size={16} /> Practical visa preparation guidance</li><li><Check size={16} /> Clear communication at every step</li><li><Check size={16} /> Reminders to verify official requirements</li></ul><a className="button button-dark" href="/visa">Explore visa guidance <ArrowUpRight size={16} /></a></div>
       </section>
 
