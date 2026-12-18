@@ -2027,9 +2027,13 @@ body{color:var(--flyamor-ink);background:var(--flyamor-ivory)}
 .expanded-info-hero-copy h1 .hero-type-word{
  display:inline-block;opacity:0;will-change:transform,opacity,filter;
  animation:flyamorWordReveal .95s both cubic-bezier(.18,.76,.22,1);
- animation-delay:calc(.24s + var(--word-order,0)*.16s);
+ animation-delay:.24s;
  transform-origin:50% 100%;
 }
+.expanded-info-hero-copy h1 .word-1{animation-delay:.40s}
+.expanded-info-hero-copy h1 .word-2{animation-delay:.56s}
+.expanded-info-hero-copy h1 .word-3{animation-delay:.72s}
+.expanded-info-hero-copy h1 .word-4{animation-delay:.88s}
 .expanded-info-hero-copy h1 em .hero-type-word{color:#e8c77e}
 .expanded-info-hero-copy>.eyebrow{
  animation:flyamorHeroEyebrowReveal .75s .08s both cubic-bezier(.2,.7,.2,1);
