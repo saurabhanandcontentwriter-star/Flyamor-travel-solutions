@@ -1816,3 +1816,54 @@ input::placeholder,textarea::placeholder{color:#777d8c!important;opacity:1}
 @keyframes flyamorVisaHeadlineIn{0%{opacity:0;transform:translate3d(0,34px,0) rotateX(-12deg);filter:blur(5px)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0);filter:blur(0)}}
 @keyframes flyamorClarityGlow{0%,100%{text-shadow:0 0 0 rgba(239,202,113,0)}50%{text-shadow:0 0 22px rgba(239,202,113,.48)}}
 @media(prefers-reduced-motion:reduce){.hero-title-animated>span,.hero-title-animated em{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
+
+
+/* Site-wide page entrance motion — shared by every route */
+@keyframes flyamorPageReveal{
+ from{opacity:0;transform:translate3d(0,22px,0);filter:blur(3px)}
+ to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+@keyframes flyamorImageReveal{
+ from{opacity:.55;transform:scale(1.045)}
+ to{opacity:1;transform:scale(1)}
+}
+@keyframes flyamorAccentFloat{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-6px)}
+}
+/* Apply a short reveal to page-level content across homepage and inner routes */
+main>section,main>article,main>.info-page,main>.expanded-info-page,
+main>.visa-route-page,main>.travel-hub-page,
+.info-page main>section,.expanded-info-page main>section,
+.visa-route-page main>section,.travel-hub-page main>section{
+ animation:flyamorPageReveal .72s cubic-bezier(.2,.7,.2,1) both;
+}
+main>section:nth-of-type(2){animation-delay:.08s}
+main>section:nth-of-type(3){animation-delay:.14s}
+main>section:nth-of-type(4){animation-delay:.2s}
+main>section:nth-of-type(5){animation-delay:.26s}
+main>section:nth-of-type(n+6){animation-delay:.3s}
+main :where(.route-service-card,.service-card,.destination-card,.signature-card,.story-card,
+.visa-why-grid article,.visa-step-card,.visa-route-grid article,.travel-hub-card,.travel-hub-help,
+.info-card,.legal-card,.package-card){
+ animation:flyamorPageReveal .7s cubic-bezier(.2,.7,.2,1) both;
+}
+main :where(.route-service-card,.service-card,.destination-card,.signature-card,.story-card,
+.visa-why-grid article,.visa-step-card,.visa-route-grid article,.travel-hub-card,.travel-hub-help,
+.info-card,.legal-card,.package-card):nth-child(2){animation-delay:.07s}
+main :where(.route-service-card,.service-card,.destination-card,.signature-card,.story-card,
+.visa-why-grid article,.visa-step-card,.visa-route-grid article,.travel-hub-card,.travel-hub-help,
+.info-card,.legal-card,.package-card):nth-child(3){animation-delay:.14s}
+main :where(.route-service-card,.service-card,.destination-card,.signature-card,.story-card,
+.visa-why-grid article,.visa-step-card,.visa-route-grid article,.travel-hub-card,.travel-hub-help,
+.info-card,.legal-card,.package-card):nth-child(n+4){animation-delay:.2s}
+main :where(img:not(.wordmark img)){animation:flyamorImageReveal .9s ease-out both}
+@media(prefers-reduced-motion:reduce){
+ main>section,main>article,main>.info-page,main>.expanded-info-page,
+ main>.visa-route-page,main>.travel-hub-page,
+ main :where(.route-service-card,.service-card,.destination-card,.signature-card,.story-card,
+ .visa-why-grid article,.visa-step-card,.visa-route-grid article,.travel-hub-card,.travel-hub-help,
+ .info-card,.legal-card,.package-card),main :where(img:not(.wordmark img)){
+  animation:none!important;filter:none!important;transform:none!important;opacity:1!important
+ }
+}
