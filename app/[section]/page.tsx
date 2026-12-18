@@ -45,9 +45,10 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
   const {section}=await params;
   const page=pages[section];
   if(!page) return <main className="visa-route-page"><Link href="/"> <ArrowLeft size={15}/> Back to homepage</Link><h1>Page not found</h1></main>;
+  const heroImages: Record<string, string> = { services: "photo-1436491865332-7a61a109cc05", destinations: "photo-1470770841072-f978cf4d019e", process: "photo-1450101499163-c8848c66ca85", about: "photo-1521737711867-e3b97375f902", faq: "photo-1455390582262-044cdead277a", contact: "photo-1521791136064-7986c2920216" };
   return <main className="visa-route-page">
     <header><Link href="/" className="visa-route-logo"><img src="/flyamor-logo.webp" alt="Flyamor Travel Solutions"/></Link><Link href="/" className="site-home-button"><ArrowLeft size={14}/> Home</Link></header>
-    <section className="visa-route-hero"><span>{page.eyebrow}</span><h1>{page.title}</h1><p>{page.intro}</p></section>
+    <section className="visa-route-hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(9,29,39,.91), rgba(9,29,39,.62)), url(https://images.unsplash.com/${heroImages[section] || "photo-1488646953014-85cb44e25828"}?auto=format&fit=crop&w=1800&q=85)` }}><span>{page.eyebrow}</span><h1>{page.title}</h1><p>{page.intro}</p></section>
     <section className="visa-route-grid">{page.items.map((item,i)=><article key={item.title}><span className="visa-route-number">{String(i+1).padStart(2,"0")}</span><h2>{item.title}</h2><p>{item.text}</p>{item.url&&<a href={item.url} target="_blank" rel="noreferrer">Official information <ArrowUpRight size={14}/></a>}</article>)}</section>
     <aside className="visa-route-note"><ShieldCheck size={20}/><p>Flyamor is an independent visa assistance service. Visa decisions are made only by the relevant government authority. Always verify current rules through official sources.</p></aside>
     <footer><Link href="/">Flyamor Visa Assistance</Link><Link href="/services">Visa services</Link><Link href="/faq">FAQs</Link><Link href="/contact">Contact</Link></footer>
