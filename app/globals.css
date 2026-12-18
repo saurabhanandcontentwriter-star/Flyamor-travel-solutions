@@ -702,9 +702,28 @@ html{scroll-behavior:auto}
  .hero{height:min(680px,68vw);min-height:500px}
 }
 .hero-image{
- position:absolute;inset:0;
- background-image:url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=65");
- background-size:cover;background-position:center 53%;
+ position:absolute;inset:-2%;
+ background-image:url("https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1600&q=75");
+ background-size:cover;background-position:center 52%;
+ transform:scale(1.04);
+ transform-origin:center;
+ animation:flyamorVisaHeroKenBurns 22s ease-in-out infinite alternate;
+ will-change:transform,background-position;
+}
+.hero-image::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(112deg,transparent 28%,rgba(255,255,255,.10) 48%,transparent 66%);
+ transform:translateX(-110%);
+ animation:flyamorVisaHeroLightSweep 11s ease-in-out 1.4s infinite;
+}
+@keyframes flyamorVisaHeroKenBurns{
+ 0%{transform:scale(1.04);background-position:48% 50%}
+ 100%{transform:scale(1.13);background-position:54% 56%}
+}
+@keyframes flyamorVisaHeroLightSweep{
+ 0%,28%{transform:translateX(-110%);opacity:0}
+ 42%{opacity:1}
+ 68%,100%{transform:translateX(110%);opacity:0}
 }
 .hero-video{display:none!important}
 .photo{background-size:cover;background-repeat:no-repeat}
@@ -2047,4 +2066,12 @@ body{color:var(--flyamor-ink);background:var(--flyamor-ivory)}
  .expanded-info-hero-copy>p{
   animation:none!important;opacity:1!important;transform:none!important;filter:none!important
  }
+}
+
+
+@media(max-width:760px){
+ .hero-image{inset:-2%;background-position:58% center;animation-duration:26s}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-image,.hero-image::after{animation:none!important;transform:none!important;will-change:auto}
 }
