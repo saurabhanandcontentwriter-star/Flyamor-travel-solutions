@@ -17,7 +17,7 @@ export default function InfoPageShell({ eyebrow, title, intro, image, imageAlt, 
       <nav className="expanded-info-nav" aria-label="Main navigation">
         <a href="/services">Visa services</a><a href="/destinations">Destinations</a><a href="/process">Our process</a><a href="/about">About us</a><a href="/faq">FAQs</a>
       </nav>
-      <a className="text-link" href="/"><ArrowLeft size={15}/> Home</a>
+      <a className="site-home-button" href="/" aria-label="Go to homepage"><ArrowLeft size={15}/> Home</a>
     </header>
     <section className="expanded-info-hero">
       <img src={image} alt={imageAlt} />
