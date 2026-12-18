@@ -1365,3 +1365,169 @@ input::placeholder,textarea::placeholder{color:#707b89;opacity:1}
  .hero-content>p{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.hero-image{animation:none!important;transform:none!important}}
+
+
+/* FLYAMOR HOMEPAGE — modern editorial layout + high-legibility text */
+.hero{
+ height:clamp(680px,78vh,820px)!important;min-height:680px!important;
+ background:#101B3D!important;
+}
+.hero-image{filter:saturate(.92) contrast(1.04)}
+.hero-shade{
+ background:linear-gradient(90deg,rgba(5,10,30,.86) 0%,rgba(9,17,43,.72) 38%,rgba(16,27,61,.24) 76%,rgba(16,27,61,.12) 100%)!important;
+}
+.hero-content{
+ left:8.5%!important;top:45%!important;transform:translateY(-45%)!important;
+ width:min(610px,48%)!important;max-width:610px!important;
+}
+.hero .eyebrow-light{font-size:10px!important;letter-spacing:.2em!important;color:#F4D990!important}
+.hero h1{
+ font-size:clamp(54px,6.1vw,82px)!important;line-height:1.08!important;
+ letter-spacing:-.035em!important;margin:25px 0 22px!important;
+ max-width:660px;text-wrap:balance;text-shadow:0 3px 22px rgba(0,0,0,.42)!important;
+}
+.hero h1 em{color:#E7C979!important}
+.hero-content>p{
+ max-width:510px!important;font-size:clamp(15px,1.2vw,17px)!important;
+ line-height:1.85!important;color:#fff!important;font-weight:500!important;
+ text-shadow:0 2px 12px rgba(0,0,0,.6)!important;
+}
+.hero-actions{gap:18px!important;flex-wrap:wrap;margin-top:30px!important}
+.hero-actions .button{min-height:54px;padding:0 24px;font-size:12px;border-radius:7px}
+.hero-actions .text-link{font-size:12px;color:#fff!important;border-color:rgba(255,255,255,.7)!important}
+.hero-modern-panel{
+ right:7%!important;bottom:108px!important;width:min(380px,32vw)!important;
+ padding:25px 25px 20px!important;border-radius:14px!important;
+ background:linear-gradient(145deg,rgba(11,20,49,.97),rgba(53,36,94,.96))!important;
+ border:1px solid rgba(230,201,121,.68)!important;
+ box-shadow:0 22px 60px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.13)!important;
+}
+.hero-panel-kicker{font-size:9px!important;line-height:1.6;letter-spacing:.18em!important;color:#F0D58D!important;margin-bottom:14px!important}
+.hero-panel-links a{
+ font-size:15px!important;line-height:1.5!important;min-height:48px;padding:13px 2px!important;
+ color:#fff!important;border-color:rgba(255,255,255,.22)!important;
+}
+.hero-panel-links a svg{flex:0 0 auto}
+.hero-bottom-note{font-size:9px!important;letter-spacing:.14em!important;bottom:30px!important;color:#fff!important}
+.intro,.services-section,.signature-section,.travel-stories,.travel-faq,.contact-section{
+ position:relative;
+}
+.intro{padding-top:105px!important;padding-bottom:105px!important}
+.intro h2,.section-heading h2,.promise-copy h2,.contact-copy h2,.closing-content h2{
+ line-height:1.16!important;text-wrap:balance;
+}
+.intro-copy>p,.section-heading>p,.promise-copy>p,.contact-copy>p{
+ font-size:15px!important;line-height:1.9!important;color:#4B586B!important;
+}
+.eyebrow{font-size:10px!important;line-height:1.65!important;letter-spacing:.16em!important;color:#59408C!important}
+.services-section{padding-top:55px!important;padding-bottom:105px!important}
+.section-heading{gap:55px!important;margin-bottom:42px!important}
+.section-heading>p{max-width:390px!important}
+.service-grid{border-color:#DCD7E8!important}
+.service-card{
+ min-height:255px!important;padding-top:28px!important;
+ transition:transform .28s ease,background .28s ease,box-shadow .28s ease!important;
+}
+.service-card:hover{
+ transform:translateY(-5px);background:#F0ECF8!important;
+ box-shadow:0 12px 26px rgba(30,25,68,.08);
+}
+.service-card h3{font-size:23px!important;line-height:1.3!important}
+.service-card p{font-size:13px!important;line-height:1.8!important;color:#566176!important}
+.visa-steps-section{padding-top:100px!important;padding-bottom:105px!important}
+.visa-steps-section .section-heading-light>p{color:#E5E2EF!important;font-size:14px!important;line-height:1.85!important}
+.visa-steps-section .destination-grid{gap:17px!important}
+.visa-steps-section .destination-card{border-radius:12px;min-height:260px;box-shadow:0 14px 35px rgba(0,0,0,.2)}
+.visa-steps-section .destination-overlay{background:linear-gradient(0deg,rgba(8,13,36,.94),rgba(8,13,36,.08) 86%)!important}
+.visa-steps-section .destination-info{left:24px!important;right:20px;bottom:23px!important}
+.visa-steps-section .destination-info h3{font-size:clamp(19px,2vw,25px)!important;line-height:1.3!important}
+.visa-steps-section .destination-info p{font-size:13px!important;line-height:1.7!important;color:#F2F1F8!important}
+.signature-section{padding-top:100px!important;padding-bottom:100px!important}
+.signature-grid{gap:18px!important}
+.signature-card{border-radius:12px;overflow:hidden;box-shadow:0 12px 32px rgba(21,26,57,.12)}
+.signature-card:after{background:linear-gradient(0deg,rgba(10,16,43,.88),rgba(10,16,43,.02) 78%)!important}
+.signature-card span{font-size:17px!important;line-height:1.4!important;color:#fff!important}
+.journey-planner{border-radius:16px!important;overflow:hidden!important;margin:20px 4%!important;background:linear-gradient(125deg,#101B3D,#49327A)!important}
+.journey-planner-copy{padding:80px 8%!important}
+.journey-planner-copy h2{font-size:clamp(38px,4.5vw,60px)!important;line-height:1.16!important;color:#fff!important}
+.journey-planner-copy p{font-size:15px!important;line-height:1.9!important;color:#F1EFF8!important;max-width:500px}
+.journey-planner-art{min-height:430px!important}
+.journey-planner-art:after{background:linear-gradient(0deg,rgba(9,13,36,.82),transparent 70%)!important}
+.journey-planner-art span{font-size:12px!important;line-height:1.8!important;letter-spacing:.16em!important}
+.travel-stories{padding-top:100px!important;padding-bottom:100px!important}
+.story-gallery{gap:14px!important}
+.story-gallery .photo{border-radius:10px;overflow:hidden}
+.travel-faq{padding-top:100px!important;padding-bottom:105px!important;gap:70px!important}
+.travel-faq>div:first-child h2{font-size:clamp(36px,4vw,54px)!important;line-height:1.18!important;color:#101B3D!important}
+.travel-faq>div:first-child p{font-size:14px!important;line-height:1.9!important;color:#4B586B!important}
+.travel-faq-list details{padding:23px 0!important;border-color:#D8D0E5!important}
+.travel-faq-list summary{font-size:16px!important;line-height:1.6!important;color:#20243D!important;font-weight:600}
+.travel-faq-list details p{font-size:14px!important;line-height:1.85!important;color:#515B70!important}
+.promise-section{align-items:stretch!important}
+.promise-copy{padding:75px 8%!important}
+.promise-copy li{font-size:14px!important;line-height:1.8!important;color:#3F4B60!important;margin:12px 0}
+.contact-section{padding-top:100px!important;padding-bottom:100px!important;gap:65px!important}
+.contact-panel{border-radius:14px!important;box-shadow:0 18px 48px rgba(22,24,58,.1)!important}
+.contact-panel label{font-size:13px!important;line-height:1.6!important;color:#20243D!important}
+.contact-panel input,.contact-panel select,.contact-panel textarea{font-size:14px!important;min-height:46px;color:#20243D!important;background:#fff!important;border:1px solid #D6D0E2!important}
+.form-note{font-size:12px!important;line-height:1.7!important;color:#596579!important}
+.closing-content h2{font-size:clamp(40px,5vw,66px)!important}
+.footer-column a,.footer-column p,.footer-brand p{font-size:13px!important;line-height:1.8!important;color:#E4E2EF!important}
+.footer-column>span{font-size:10px!important;letter-spacing:.16em}
+.footer-bottom{font-size:11px!important;color:#E6E1F0!important}
+@media(max-width:900px){
+ .hero{height:auto!important;min-height:850px!important;padding:1px 0 35px!important}
+ .hero-content{left:7%!important;right:7%!important;top:36%!important;transform:translateY(-36%)!important;width:auto!important;max-width:680px!important}
+ .hero h1{font-size:clamp(48px,8vw,68px)!important}
+ .hero-modern-panel{left:7%!important;right:7%!important;bottom:86px!important;width:auto!important;max-width:560px!important;margin-left:auto!important}
+ .hero-bottom-note{left:7%!important;bottom:27px!important}
+ .intro{padding-top:75px!important;padding-bottom:75px!important}
+ .section-wrap{padding-left:7%!important;padding-right:7%!important}
+}
+@media(max-width:700px){
+ .hero{min-height:940px!important}
+ .hero-image{background-position:center,70% center!important}
+ .hero-shade{background:linear-gradient(180deg,rgba(7,13,39,.25) 0%,rgba(7,13,39,.48) 22%,rgba(7,13,39,.91) 54%,rgba(16,27,61,.98) 100%)!important}
+ .hero-content{top:31%!important;transform:translateY(-31%)!important}
+ .hero h1{font-size:clamp(43px,11.6vw,60px)!important;line-height:1.12!important;margin:18px 0!important}
+ .hero-content>p{font-size:14px!important;line-height:1.8!important;max-width:100%!important}
+ .hero-actions{gap:16px!important;margin-top:22px!important}
+ .hero-actions .button{min-height:48px;font-size:11px;padding:0 16px}
+ .hero-modern-panel{bottom:82px!important;left:7%!important;right:7%!important;padding:16px 17px!important}
+ .hero-panel-links a{font-size:14px!important;min-height:43px;padding:10px 0!important}
+ .hero-panel-kicker{font-size:8px!important}
+ .hero-bottom-note{font-size:7px!important;letter-spacing:.1em!important;bottom:24px!important}
+ .intro{padding-top:65px!important;padding-bottom:65px!important;gap:18px!important}
+ .intro h2,.section-heading h2,.promise-copy h2,.contact-copy h2{font-size:clamp(34px,9vw,44px)!important}
+ .intro-copy>p,.section-heading>p,.promise-copy>p,.contact-copy>p{font-size:14px!important}
+ .section-heading{margin-bottom:28px!important}
+ .services-section,.visa-steps-section,.signature-section,.travel-stories,.travel-faq,.contact-section{padding-top:68px!important;padding-bottom:68px!important}
+ .service-card{min-height:180px!important;padding:20px 12px!important}
+ .service-card h3{margin:20px 0 8px!important}
+ .service-card p{font-size:13px!important;max-width:100%!important}
+ .visa-steps-section .destination-grid{grid-template-columns:1fr!important;grid-template-rows:none!important}
+ .visa-steps-section .destination-card{min-height:230px!important;grid-column:auto!important;grid-row:auto!important}
+ .visa-steps-section .destination-info{left:18px!important;right:18px!important;bottom:18px!important}
+ .visa-steps-section .destination-info h3{font-size:22px!important}
+ .visa-steps-section .destination-info p{font-size:12px!important}
+ .signature-grid{grid-template-columns:1fr!important}
+ .signature-card{height:220px!important}
+ .journey-planner{margin:12px 4%!important}
+ .journey-planner-copy{padding:48px 7% 35px!important}
+ .journey-planner-copy h2{font-size:39px!important}
+ .journey-planner-copy p{font-size:14px!important}
+ .journey-planner-art{min-height:260px!important}
+ .travel-stories{padding-top:68px!important;padding-bottom:68px!important}
+ .story-gallery{grid-template-columns:1fr 1fr!important;grid-auto-rows:150px!important;height:auto!important}
+ .travel-faq{grid-template-columns:1fr!important;gap:28px!important}
+ .travel-faq-list summary{font-size:14px!important}
+ .travel-faq-list details p{font-size:13px!important}
+ .promise-copy{padding:52px 7%!important}
+ .contact-section{gap:30px!important}
+ .contact-panel{padding:22px 17px!important}
+ .contact-panel label{font-size:12px!important}
+ .footer-column a,.footer-column p,.footer-brand p{font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-image,.hero-modern-panel,.service-card{animation:none!important;transition:none!important;transform:none!important}
+}
