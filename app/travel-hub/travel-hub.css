@@ -132,3 +132,29 @@
 /* Travel Hub footer emblem — no frame */
 .travel-hub-footer-logo{display:inline-flex!important;width:86px;height:86px;align-items:center;justify-content:center}
 .travel-hub-footer-logo img{width:82px;height:82px;object-fit:contain;border:0;border-radius:0;background:transparent;box-shadow:none}
+
+
+/* Visa interview practice section */
+.travel-hub-interview{max-width:1124px;margin:0 auto 56px;padding:0 28px}
+.travel-hub-interview-heading{max-width:690px;margin-bottom:22px}
+.travel-hub-interview-heading h2{font:400 clamp(28px,3vw,39px)/1.15 'Playfair Display',serif;color:#101B3D;margin:12px 0}
+.travel-hub-interview-heading>p{font-size:11px;line-height:1.85;color:#596176}
+.travel-hub-interview-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:16px;align-items:start}
+.travel-hub-interview-tip,.travel-hub-interview-questions{background:#FBFAFD;border:1px solid #E3DDEC;border-radius:12px;padding:24px;box-shadow:0 10px 28px rgba(16,27,61,.06)}
+.travel-hub-interview-number{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#EEE8F7;color:#65499A;font-size:11px;font-weight:800}
+.travel-hub-interview-tip h3,.travel-hub-interview-questions h3{font:400 20px 'Playfair Display',serif;color:#101B3D;margin:13px 0}
+.travel-hub-interview-tip ul{padding-left:17px;margin:0;display:grid;gap:12px}
+.travel-hub-interview-tip li{font-size:11px;line-height:1.8;color:#505a70}
+.travel-hub-interview-questions details{border-top:1px solid #E8E3EF;padding:13px 0}
+.travel-hub-interview-questions summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#25233D;font-size:11px;font-weight:700;line-height:1.6}
+.travel-hub-interview-questions summary::-webkit-details-marker{display:none}
+.travel-hub-interview-questions summary:after{content:"+";font-size:18px;color:#7655A5;flex:none}
+.travel-hub-interview-questions details[open] summary:after{content:"−"}
+.travel-hub-interview-questions details p{font-size:11px;line-height:1.85;color:#596176;margin:10px 20px 0 0}
+.travel-hub-interview-note{display:flex;gap:9px;align-items:flex-start;margin:15px 0 0;padding:14px 16px;background:#F0ECF7;border-left:3px solid #D5B66F;color:#4C4567;font-size:10px;line-height:1.8}
+.travel-hub-interview-note svg{color:#7655A5;flex:none;margin-top:1px}
+@media(max-width:700px){
+ .travel-hub-interview{padding:0 14px;margin-bottom:38px}
+ .travel-hub-interview-grid{grid-template-columns:1fr}
+ .travel-hub-interview-tip,.travel-hub-interview-questions{padding:19px}
+}
