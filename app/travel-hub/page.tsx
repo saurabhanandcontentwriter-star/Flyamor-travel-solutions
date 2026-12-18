@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 import TravelHubChecklist from "../components/TravelHubChecklist";
 
 export const metadata: Metadata = {
-  title: "UK Visitor Visa Checklist & Travel Preparation Guide | Flyamor",
-  description: "Use Flyamor's UK visitor visa and tourism preparation checklist to organise your travel information, track progress and download a printable PDF. Always verify current requirements with GOV.UK.",
+  title: "Visa Preparation Hub & UK Visitor Visa Checklist | Flyamor",
+  description: "Explore Flyamor visa preparation resources, destination-specific official visa links, document guidance and a UK visitor visa checklist with progress tracking and PDF download.",
   alternates: { canonical: "/travel-hub" },
   openGraph: {
-    title: "UK Visitor Travel Checklist | Flyamor",
-    description: "A practical UK tourism and visitor visa preparation checklist from Flyamor Travel Solutions.",
+    title: "Visa Preparation Resources & Travel Checklist | Flyamor",
+    description: "Visa preparation guidance, document organisation and a UK visitor checklist from Flyamor Travel Solutions. Confirm all rules with official immigration authorities.",
     type: "website",
     url: "/travel-hub",
   },
