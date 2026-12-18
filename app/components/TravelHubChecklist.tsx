@@ -106,7 +106,32 @@ export default function TravelHubChecklist() {
   const [daily, setDaily] = useState(2500);
   const [extras, setExtras] = useState(8000);
   const [showBudgetTips, setShowBudgetTips] = useState(false);
-  const budgetTotal = flight*people + (stay+daily)*days*people + extras;
+  const [budgetAdvice, setBudgetAdvice] = useState("");
+  const [budgetAiLoading, setBudgetAiLoading] = useState(false);
+  const [budgetAiError, setBudgetAiError] = useState("");
+  const accommodationTotal = stay * days;
+  const flightTotal = flight * people;
+  const dailyTotal = daily * days * people;
+  const budgetTotal = flightTotal + accommodationTotal + dailyTotal + extras;
+  async function generateBudgetAdvice() {
+    setBudgetAiLoading(true);
+    setBudgetAiError("");
+    setBudgetAdvice("");
+    try {
+      const response = await fetch("/api/travel-budget-advice", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ destination: routeCountry, days, travellers: people, flightPerPerson: flight, accommodationPerNight: stay, dailyPerPerson: daily, otherCosts: extras, total: budgetTotal })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "AI budget assistant is not configured yet.");
+      setBudgetAdvice(data.advice);
+    } catch (error) {
+      setBudgetAiError(error instanceof Error ? error.message : "Could not generate AI advice. Please try again.");
+    } finally {
+      setBudgetAiLoading(false);
+    }
+  }
   const officialRoutes: Record<string,string> = {
     "United Kingdom":"https://www.gov.uk/check-uk-visa",
     "United States":"https://travel.state.gov/content/travel/en/us-visas.html",
@@ -115,6 +140,19 @@ export default function TravelHubChecklist() {
     "Schengen Area":"https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
     "United Arab Emirates":"https://u.ae/en/information-and-services/visa-and-emirates-id"
   };
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("flyamor-travel-timeline-v1");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length === 5 && parsed.every((item) => typeof item === "boolean")) setTimelineDone(parsed);
+      }
+    } catch { /* Keep a fresh timeline if saved data is unavailable. */ }
+  }, []);
+  useEffect(() => {
+    try { window.localStorage.setItem("flyamor-travel-timeline-v1", JSON.stringify(timelineDone)); }
+    catch { /* Timeline remains usable without browser storage. */ }
+  }, [timelineDone]);
   const completed = useMemo(() => checked.filter(Boolean).length, [checked]);
   const progress = Math.round((completed / tasks.length) * 100);
 
@@ -175,7 +213,7 @@ export default function TravelHubChecklist() {
         <div className="travel-hub-tools-heading"><span className="travel-hub-eyebrow">PLAN WITH MORE CLARITY</span><h2>Smart travel planning tools</h2><p>Explore official visa routes, organise your appointment timeline and estimate your trip budget.</p></div>
         <div className="travel-hub-tool-card">
           <div className="travel-hub-tool-title"><span className="travel-hub-tool-icon"><Route size={20}/></span><div><span className="travel-hub-eyebrow">01 · VISA ROUTE FINDER</span><h3>Find official visa information for your trip</h3></div></div>
-          <p className="travel-hub-tool-description">Select your passport nationality, destination and purpose to open the relevant government guidance. This does not determine eligibility.</p>
+          <p className="travel-hub-tool-description">Select your passport nationality, destination and purpose to find the relevant official government starting point. The authority’s rules determine the correct route; this tool does not assess eligibility.</p>
           <div className="travel-hub-tool-fields">
             <label>Passport nationality<select value={routeNationality} onChange={e=>setRouteNationality(e.target.value)}><option>India</option><option>United Kingdom</option><option>United States</option><option>Canada</option><option>Australia</option><option>Other nationality</option></select></label>
             <label>Destination<select value={routeCountry} onChange={e=>setRouteCountry(e.target.value)}>{Object.keys(officialRoutes).map(x=><option key={x}>{x}</option>)}</select></label>
@@ -188,27 +226,27 @@ export default function TravelHubChecklist() {
           <p className="travel-hub-tool-description">Add your dates and tick off each milestone as you complete it.</p>
           <div className="travel-hub-tool-fields travel-hub-date-fields"><label>Intended travel date<input type="date" value={travelDate} onChange={e=>setTravelDate(e.target.value)}/></label><label>Appointment date (if scheduled)<input type="date" value={appointmentDate} onChange={e=>setAppointmentDate(e.target.value)}/></label></div>
           <div className="travel-hub-timeline">{["Check the correct visa route and current official requirements","Complete the official application and review every detail","Book or attend biometrics / appointment if required","Organise travel plans after checking relevant conditions","Recheck entry rules and documents before departure"].map((step,i)=><label className={timelineDone[i]?"is-done":""} key={step}><input type="checkbox" checked={timelineDone[i]} onChange={e=>setTimelineDone(old=>old.map((v,j)=>i===j?e.target.checked:v))}/><span className="travel-hub-timeline-index">{String(i+1).padStart(2,"0")}</span><span>{step}</span></label>)}</div>
-          <p className="travel-hub-tool-footnote">Processing times and appointment availability vary. Avoid non-refundable bookings based only on estimates.</p>
+          <p className="travel-hub-tool-footnote">{appointmentDate && travelDate && <strong className="travel-hub-date-check">{new Date(appointmentDate+"T00:00:00").toLocaleDateString("en-IN")} appointment · {Math.round((new Date(travelDate+"T00:00:00").getTime()-new Date(appointmentDate+"T00:00:00").getTime())/86400000)} days until intended travel</strong>}<br/>Processing times and appointment availability vary. Dates are planning reminders, not processing-time predictions. Avoid non-refundable bookings based only on estimates.</p>
         </div>
         <div className="travel-hub-tool-card travel-hub-budget-card">
           <div className="travel-hub-tool-title"><span className="travel-hub-tool-icon"><Wallet size={20}/></span><div><span className="travel-hub-eyebrow">03 · SMART TRAVEL BUDGET PLANNER</span><h3>Estimate your trip costs</h3></div><span className="travel-hub-ai-label"><Sparkles size={12}/> SMART INSIGHTS</span></div>
-          <p className="travel-hub-tool-description">Enter your estimates in INR. The planner calculates your total and generates rule-based planning tips. It does not fetch live prices or connect to a generative-AI service.</p>
+          <p className="travel-hub-tool-description">Enter your estimates in INR. The AI assistant can review your inputs and suggest practical budget considerations. Prices are user-provided estimates, not live quotes.</p>
           <div className="travel-hub-budget-fields">
             <label>Trip length (days)<input type="number" min="1" max="90" value={days} onChange={e=>setDays(Math.min(90,Math.max(1,Number(e.target.value)||1)))}/></label>
             <label>Travellers<input type="number" min="1" max="20" value={people} onChange={e=>setPeople(Math.min(20,Math.max(1,Number(e.target.value)||1)))}/></label>
             <label>Flights per person (₹)<input type="number" min="0" value={flight} onChange={e=>setFlight(Math.max(0,Number(e.target.value)||0))}/></label>
-            <label>Stay per night (₹)<input type="number" min="0" value={stay} onChange={e=>setStay(Math.max(0,Number(e.target.value)||0))}/></label>
+            <label>Accommodation per night · total (₹)<input type="number" min="0" value={stay} onChange={e=>setStay(Math.max(0,Number(e.target.value)||0))}/></label>
             <label>Daily expenses / person (₹)<input type="number" min="0" value={daily} onChange={e=>setDaily(Math.max(0,Number(e.target.value)||0))}/></label>
             <label>Other costs (₹)<input type="number" min="0" value={extras} onChange={e=>setExtras(Math.max(0,Number(e.target.value)||0))}/></label>
           </div>
-          <div className="travel-hub-budget-total"><span>Estimated trip budget</span><strong>{budgetTotal.toLocaleString("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0})}</strong><small>Flights + accommodation + daily expenses + other costs</small></div>
-          <button type="button" className="travel-hub-budget-insights-button" onClick={()=>setShowBudgetTips(v=>!v)}><Sparkles size={15}/>{showBudgetTips?"Hide planning insights":"Generate smart planning insights"}</button>
-          {showBudgetTips&&<div className="travel-hub-budget-insights"><strong>Your planning insights</strong><ul><li>{people>2?"Compare shared accommodation and check per-person transport costs.":"Compare flight and accommodation options before finalising your estimate."}</li><li>{days>10?"For a longer trip, review weekly accommodation rates and set a daily spending allowance.":"Keep a daily allowance for meals, local transport and activities."}</li><li>Keep a contingency for exchange-rate changes and unexpected expenses.</li><li>Include visa fees, insurance and local taxes under other costs where relevant.</li></ul></div>}
-          <p className="travel-hub-tool-footnote">These are user-entered estimates, not quotes. Actual costs vary by dates, availability and exchange rates.</p>
+          <div className="travel-hub-budget-total"><span>Estimated trip budget</span><strong>{budgetTotal.toLocaleString("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0})}</strong><small>Flights {flightTotal.toLocaleString("en-IN")} · Accommodation {accommodationTotal.toLocaleString("en-IN")} · Daily spend {dailyTotal.toLocaleString("en-IN")} · Other {extras.toLocaleString("en-IN")}</small></div>
+          <button type="button" className="travel-hub-budget-insights-button" onClick={generateBudgetAdvice} disabled={budgetAiLoading}><Sparkles size={15}/>{budgetAiLoading?"Reviewing your budget…":"Ask AI for budget advice"}</button>
+          {budgetAiError&&<p className="travel-hub-ai-error" role="alert">{budgetAiError}</p>}{budgetAdvice&&<div className="travel-hub-budget-insights" aria-live="polite"><strong><Sparkles size={14}/> AI budget assistant</strong><p>{budgetAdvice}</p></div>}
+          <p className="travel-hub-tool-footnote">Accommodation is treated as one total nightly cost; flights and daily spend are multiplied by traveller count. Estimates exclude any items you do not enter. Actual costs vary by dates, availability and exchange rates.</p>
         </div>
         <div className="travel-hub-tool-card travel-hub-official-updates">
           <div className="travel-hub-tool-title"><span className="travel-hub-tool-icon"><Globe2 size={20}/></span><div><span className="travel-hub-eyebrow">04 · OFFICIAL VISA UPDATES</span><h3>Check requirements at the source</h3></div></div>
-          <p className="travel-hub-tool-description">Open official government sources for current categories, forms, fees and travel notices. These links are not monitored live by Flyamor.</p>
+          <p className="travel-hub-tool-description">Open official government sources for visa categories, forms, fees and travel advisories. Flyamor does not automatically monitor these pages or verify live changes.</p>
           <div className="travel-hub-official-list">{Object.entries(officialRoutes).map(([country,url])=><a key={country} href={url} target="_blank" rel="noreferrer"><span><strong>{country}</strong><small>Official immigration / visa information</small></span><ExternalLink size={15}/></a>)}<a href="https://travel.state.gov/content/travel/en/international-travel.html" target="_blank" rel="noreferrer"><span><strong>U.S. International Travel Advisories</strong><small>Official travel information and alerts</small></span><ExternalLink size={15}/></a><a href="https://www.gov.uk/foreign-travel-advice" target="_blank" rel="noreferrer"><span><strong>UK Foreign Travel Advice</strong><small>Official country travel advice</small></span><ExternalLink size={15}/></a></div>
           <p className="travel-hub-tool-footnote">Always recheck requirements before applying and before departure. Rules can change.</p>
         </div>
