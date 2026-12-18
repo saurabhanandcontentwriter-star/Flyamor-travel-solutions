@@ -996,3 +996,28 @@ html{scroll-behavior:auto}
   }
   .hero-image{background-position:center,58% center}
 }
+
+
+/* Flyamor brand system: consistent logo and subtle 3D controls across routes */
+.wordmark{width:160px;min-height:62px;justify-content:center;align-items:flex-start;perspective:700px}
+.wordmark img{display:block;width:148px;height:62px;object-fit:contain;object-position:left center;filter:drop-shadow(0 5px 5px rgba(0,0,0,.22));transition:transform .35s ease,filter .35s ease}
+.wordmark:hover img{transform:translateY(-2px) rotateX(7deg) scale(1.035);filter:drop-shadow(0 9px 7px rgba(0,0,0,.28))}
+.wordmark-light img{filter:drop-shadow(0 5px 7px rgba(0,0,0,.38))}
+.site-header{box-shadow:0 5px 18px rgba(5,20,27,.08)}
+.desktop-nav a{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 13px;border:1px solid transparent;border-radius:7px;transform:perspective(650px) translateZ(0);transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease,color .22s ease}
+.desktop-nav a:hover,.desktop-nav a:focus-visible{color:var(--navy);background:linear-gradient(145deg,#fffdf8,#e8e2d5);border-color:#d6bd87;transform:perspective(650px) translateY(-3px) rotateX(7deg);box-shadow:0 5px 0 #b99755,0 10px 18px rgba(16,44,58,.15)}
+.header-cta,.button,.mobile-menu,.travel-hub-download,.travel-hub-reset,.visa-readiness-form button{border-radius:7px;transform:perspective(700px) translateY(0);box-shadow:0 4px 0 rgba(87,66,29,.28),0 8px 15px rgba(9,27,34,.12);transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.header-cta:hover,.button:hover,.mobile-menu:hover,.travel-hub-download:hover,.travel-hub-reset:hover,.visa-readiness-form button:hover{transform:perspective(700px) translateY(-3px) rotateX(5deg);box-shadow:0 7px 0 rgba(87,66,29,.24),0 13px 22px rgba(9,27,34,.18);filter:brightness(1.04)}
+.header-cta:active,.button:active,.mobile-menu:active,.travel-hub-download:active,.travel-hub-reset:active,.visa-readiness-form button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(87,66,29,.25),0 3px 7px rgba(9,27,34,.12)}
+.button-gold,.header-cta{border:1px solid #c5a35e;background:linear-gradient(145deg,#f6e2a7 0%,#d9b77a 52%,#bd8d39 100%);color:#172c33}
+.button-dark,.travel-hub-download{background:linear-gradient(145deg,#244d59,#102c3a 65%,#091c23);border:1px solid #42616a;color:#fff}
+.header-cta{padding:12px 18px}
+.mobile-menu{border:1px solid #c5a35e;padding:9px;background:linear-gradient(145deg,#f6e2a7,#c99b43);color:#102c3a}
+.travel-hub-header{box-shadow:0 5px 18px rgba(5,20,27,.08);position:relative;z-index:2}
+.travel-hub-brand{width:160px;min-height:62px;justify-content:center;align-items:flex-start;font-size:0;gap:0}
+.travel-hub-brand img{display:block;width:148px;height:62px;object-fit:contain;object-position:left center;filter:drop-shadow(0 5px 5px rgba(0,0,0,.22));transition:transform .3s ease}
+.travel-hub-brand:hover img{transform:translateY(-2px) rotateX(6deg) scale(1.03)}
+.travel-hub-back{padding:10px 14px;border:1px solid #d6bd87;border-radius:7px;background:linear-gradient(145deg,#fffdf8,#e8e2d5);box-shadow:0 4px 0 #bda36c,0 8px 14px rgba(16,44,58,.1);transition:transform .2s,box-shadow .2s}
+.travel-hub-back:hover{transform:translateY(-3px) rotateX(5deg);box-shadow:0 7px 0 #bda36c,0 12px 18px rgba(16,44,58,.16)}
+@media(max-width:760px){.wordmark{width:132px;min-height:54px}.wordmark img{width:126px;height:54px}.travel-hub-brand{width:132px;min-height:54px}.travel-hub-brand img{width:126px;height:54px}.desktop-nav a{min-height:38px;padding:0 9px}}
+@media(prefers-reduced-motion:reduce){.wordmark img,.desktop-nav a,.header-cta,.button,.mobile-menu,.travel-hub-download,.travel-hub-reset,.visa-readiness-form button,.travel-hub-back{transition:none!important;transform:none!important}}
