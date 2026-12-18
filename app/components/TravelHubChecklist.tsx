@@ -112,6 +112,7 @@ export default function TravelHubChecklist() {
       <header className="travel-hub-header">
         <a href="/" className="travel-hub-brand"><img src="/flyamor-logo.webp" alt="Flyamor Travel Solutions" /></a>
         <a href="/services" className="travel-hub-back"><ChevronRight size={15}/> Visa guidance</a>
+        <a className="site-home-button" href="/" aria-label="Go to homepage"><ChevronRight size={15}/> Home</a>
       </header>
       <section className="travel-hub-hero">
         <div className="travel-hub-kicker"><span/> FLYAMOR VISA RESOURCE CENTRE</div>
