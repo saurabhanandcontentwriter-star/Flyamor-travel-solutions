@@ -45,7 +45,7 @@ export default function Home() {
         <div className="hero-shade" />
         <div className="hero-content">
           <div className="eyebrow eyebrow-light"><span /> YOUR JOURNEY, WITH THE RIGHT GUIDANCE</div>
-          <h1>Your visa journey<br />starts with <em>clarity.</em></h1>
+          <h1 className="hero-title-animated"><span>Your visa journey</span><br /><span className="hero-title-second">starts with <em>clarity.</em></span></h1>
           <p>Understand the process, prepare your documents and take the next step towards your international travel plans with thoughtful visa guidance from Flyamor.</p>
           <div className="hero-actions"><a className="button button-gold" href="/visa">Explore visa support <ArrowUpRight size={17} /></a><a className="text-link text-link-light" href="/contact">Talk to our team <ArrowRight size={16} /></a></div>
         </div>
