@@ -1648,3 +1648,50 @@ input::placeholder,textarea::placeholder{color:#777d8c!important;opacity:1}
 @media(prefers-reduced-motion:reduce){
  .button,.header-cta,.form-button,.travel-hub-back,.travel-hub-download,.travel-hub-reset{transition:none!important}
 }
+
+
+/* FINAL LOGO FIX: remove rectangular plaque around the emblem on every page */
+.site-header .wordmark,
+.visa-header .visa-wordmark,
+.expanded-info-header .wordmark,
+.info-header .wordmark,
+.travel-hub-header .travel-hub-brand,
+.visa-route-logo{
+ width:92px!important;height:88px!important;min-height:0!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ padding:0!important;margin:0!important;box-sizing:border-box!important;
+ border:0!important;border-radius:0!important;outline:0!important;
+ background:transparent!important;box-shadow:none!important;
+ filter:none!important;transform:none!important;
+}
+.site-header .wordmark img,
+.visa-header .visa-wordmark img,
+.expanded-info-header .wordmark img,
+.info-header .wordmark img,
+.travel-hub-header .travel-hub-brand img,
+.visa-route-logo img{
+ display:block!important;width:86px!important;height:86px!important;max-width:none!important;
+ padding:0!important;margin:0!important;object-fit:contain!important;object-position:center!important;
+ border:0!important;border-radius:0!important;outline:0!important;
+ background:transparent!important;box-shadow:none!important;filter:none!important;
+}
+.site-header .wordmark::before,.site-header .wordmark::after,
+.visa-header .visa-wordmark::before,.visa-header .visa-wordmark::after,
+.expanded-info-header .wordmark::before,.expanded-info-header .wordmark::after,
+.info-header .wordmark::before,.info-header .wordmark::after,
+.travel-hub-header .travel-hub-brand::before,.travel-hub-header .travel-hub-brand::after{
+ content:none!important;display:none!important;border:0!important;background:none!important;box-shadow:none!important
+}
+.footer .wordmark,.expanded-info-footer .wordmark{
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important
+}
+@media(max-width:760px){
+ .site-header .wordmark,.visa-header .visa-wordmark,.expanded-info-header .wordmark,
+ .info-header .wordmark,.travel-hub-header .travel-hub-brand,.visa-route-logo{
+  width:72px!important;height:68px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important
+ }
+ .site-header .wordmark img,.visa-header .visa-wordmark img,.expanded-info-header .wordmark img,
+ .info-header .wordmark img,.travel-hub-header .travel-hub-brand img,.visa-route-logo img{
+  width:66px!important;height:66px!important
+ }
+}
