@@ -58,3 +58,26 @@
  .visa-resource-grid article{padding:20px}
  .visa-readiness-result{padding:19px}
 }
+
+
+/* Saved checklist progress and dimensional completion indicator */
+.travel-hub-card-head{align-items:center}
+.travel-hub-progress-wrap{display:flex;align-items:center;gap:12px;flex:none}
+.travel-hub-progress-ring{
+ --progress:0%;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;
+ background:conic-gradient(from -90deg,#d9b77a var(--progress),#438b84 var(--progress),#e8ece8 0);
+ box-shadow:0 5px 0 #d9ddd7,0 9px 18px rgba(16,44,58,.13),inset 0 1px 2px rgba(255,255,255,.85);
+ position:relative;transition:background .35s ease,transform .25s ease;
+}
+.travel-hub-progress-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:linear-gradient(145deg,#fff,#f1f0e9);box-shadow:inset 0 2px 5px rgba(16,44,58,.12)}
+.travel-hub-progress-ring span{position:relative;z-index:1;font-size:15px;font-weight:700;color:#102c3a;font-variant-numeric:tabular-nums}
+.travel-hub-progress-caption{font-size:9px;color:#7b8988;letter-spacing:.05em;white-space:nowrap}
+.travel-hub-task-section{transition:transform .2s ease,box-shadow .2s ease}
+.travel-hub-task-section:focus-within{box-shadow:0 7px 18px rgba(16,44,58,.07)}
+.travel-hub-section-heading>span{min-width:42px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 5px rgba(16,44,58,.08)}
+.travel-hub-task.is-checked .travel-hub-checkbox{box-shadow:0 2px 5px rgba(67,139,132,.28)}
+@media(max-width:600px){
+ .travel-hub-card-head{align-items:flex-start;gap:18px}
+ .travel-hub-progress-wrap{align-self:flex-end}
+ .travel-hub-progress-ring{width:66px;height:66px}
+}
