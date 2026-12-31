@@ -15,9 +15,9 @@ export default function InfoPageShell({ eyebrow, title, intro, image, imageAlt, 
     <header className="info-header">
       <a className="wordmark" href="/" aria-label="Flyamor homepage"><img src="/flyamor-logo.webp" alt="Flyamor Travel Solutions"/></a>
       <nav className="expanded-info-nav" aria-label="Main navigation">
-        <a href="/services">Visa services</a><a href="/destinations">Destinations</a><a href="/process">Our process</a><a href="/about">About us</a><a href="/faq">FAQs</a>
+        <a href="/services">Services</a><a href="/destinations">Destinations</a><a href="/travel-hub">Travel Hub</a><a href="/about">About us</a><a href="/contact">Contact</a>
       </nav>
-      <a className="site-home-button" href="/" aria-label="Go to homepage"><ArrowLeft size={15}/> Home</a>
+      <a className="site-home-button" href="/contact" aria-label="Plan your trip">Plan your trip <ArrowUpRight size={15}/></a>
     </header>
     <section className="expanded-info-hero">
       <img src={image} alt={imageAlt} />
@@ -27,7 +27,7 @@ export default function InfoPageShell({ eyebrow, title, intro, image, imageAlt, 
     <div className="expanded-info-body">{children}</div>
     <footer className="expanded-info-footer">
       <div><a className="wordmark wordmark-light" href="/"><img src="/flyamor-logo.webp" alt="Flyamor Travel Solutions"/></a><p>Independent visa-process information and application-preparation guidance.</p></div>
-      <div className="expanded-info-footer-links"><a href="/services">Visa services</a><a href="/destinations">Destinations</a><a href="/process">Our process</a><a href="/about">About us</a><a href="/faq">FAQs</a><a href="/contact">Contact</a></div>
+      <div className="expanded-info-footer-links"><a href="/services">Services</a><a href="/destinations">Destinations</a><a href="/travel-hub">Travel Hub</a><a href="/about">About us</a><a href="/contact">Contact</a></div>
       <small>Flyamor is not a government agency or law firm. Visa decisions are made only by the relevant authorities. No approval is guaranteed.</small>
     </footer>
   </main>;
