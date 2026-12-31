@@ -210,3 +210,23 @@
  .travel-hub-official-list{grid-template-columns:1fr}
  .travel-hub-ai-label{margin-left:0}
 }
+
+
+/* Travel Hub visual alignment with the site-wide Flyamor identity. */
+.travel-hub-page{background:#f7f5f0!important;color:#17213d!important}
+.travel-hub-header{height:82px;background:rgba(250,249,246,.96)!important;border-bottom:1px solid #e6e2dc!important;position:sticky;top:0;z-index:20;backdrop-filter:blur(16px)}
+.travel-hub-brand img{width:auto;max-width:178px;height:54px;object-fit:contain}
+.travel-hub-back{border:1px solid #d8d4df!important;border-radius:999px!important;background:#fff!important;box-shadow:none!important;color:#6650a0!important;padding:11px 17px!important}
+.travel-hub-header .site-home-button{border:1px solid #d8d4df;border-radius:999px;padding:11px 17px;background:#fff;color:#101b3d;font-size:11px;font-weight:700}
+.travel-hub-hero{position:relative;overflow:hidden;padding:90px 9% 78px!important;border-radius:0 0 30px 30px;background:linear-gradient(105deg,rgba(8,16,42,.94),rgba(35,37,83,.83)),url("https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1800&q=80") center/cover!important}
+.travel-hub-hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(213,182,111,.22);border-radius:50%;right:8%;top:-120px;box-shadow:0 0 0 34px rgba(213,182,111,.035),0 0 0 68px rgba(213,182,111,.025);pointer-events:none}
+.travel-hub-hero h1{font-size:clamp(44px,6vw,76px)!important;max-width:800px}
+.travel-hub-hero>p{font-size:13px!important;max-width:620px}
+.travel-hub-hero-pills span{border:1px solid #ffffff30!important;border-radius:999px!important;background:#ffffff12!important;backdrop-filter:blur(8px)}
+.visa-readiness-section,.visa-resource-grid{max-width:1120px}
+.visa-readiness-form,.travel-hub-card,.visa-resource-grid article{border-radius:18px!important;box-shadow:0 14px 36px rgba(16,27,61,.055)!important}
+.visa-readiness-form button,.travel-hub-download{border-radius:999px!important;background:linear-gradient(135deg,#e5cc91,#c5a15a)!important;color:#101b3d!important;border:0!important;box-shadow:0 8px 18px rgba(16,27,61,.12)}
+.travel-hub-card{border-color:#e6e2dc!important;background:#fff!important}
+.travel-hub-task-section{border-radius:14px!important}
+.visa-readiness-result{border-radius:18px!important;background:linear-gradient(135deg,#17234b,#352b65)!important}
+@media(max-width:700px){.travel-hub-header{height:70px;padding-inline:5%}.travel-hub-brand img{max-width:145px;height:46px}.travel-hub-hero{padding:68px 7% 58px!important;border-radius:0 0 22px 22px}.travel-hub-hero:after{right:-130px;top:-160px}.travel-hub-hero h1{font-size:clamp(40px,11vw,58px)!important}.travel-hub-header .site-home-button{padding:9px 12px;font-size:10px}}
