@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./redesign.css";
 import DeferredWidgets from "./components/DeferredWidgets";
 
 export const metadata: Metadata = {
