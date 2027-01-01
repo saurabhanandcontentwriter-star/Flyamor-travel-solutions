@@ -2118,3 +2118,20 @@ body{color:var(--flyamor-ink);background:var(--flyamor-ivory)}
 .flyamor-home-enquiry-form input:focus,.flyamor-home-enquiry-form select:focus,.flyamor-home-enquiry-form textarea:focus{border-color:#9b7ac2;outline:2px solid rgba(155,122,194,.15)}
 .flyamor-home-enquiry-form .form-note{font-size:10px;line-height:1.7;color:#697184;margin:0}
 .flyamor-home-enquiry-form .form-button{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+
+
+/* Final compact logo fit: keep the emblem fully inside every header. */
+.site-header .wordmark,.visa-header .visa-wordmark,.expanded-info-header .wordmark,.info-header .wordmark,.travel-hub-header .travel-hub-brand,.visa-route-logo{
+ width:78px!important;height:66px!important;min-height:0!important;display:inline-flex!important;
+ align-items:center!important;justify-content:center!important;padding:0!important;margin:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+.site-header .wordmark img,.visa-header .visa-wordmark img,.expanded-info-header .wordmark img,.info-header .wordmark img,.travel-hub-header .travel-hub-brand img,.visa-route-logo img{
+ display:block!important;width:64px!important;height:64px!important;max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center!important;padding:0!important;margin:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;
+}
+@media(max-width:760px){
+ .site-header .wordmark,.visa-header .visa-wordmark,.expanded-info-header .wordmark,.info-header .wordmark,.travel-hub-header .travel-hub-brand,.visa-route-logo{width:62px!important;height:56px!important;}
+ .site-header .wordmark img,.visa-header .visa-wordmark img,.expanded-info-header .wordmark img,.info-header .wordmark img,.travel-hub-header .travel-hub-brand img,.visa-route-logo img{width:52px!important;height:52px!important;}
+}
