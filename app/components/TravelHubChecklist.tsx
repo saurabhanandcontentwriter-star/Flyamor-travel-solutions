@@ -15,14 +15,13 @@ function pdfEscape(value: string) {
   return value.normalize("NFKD").replace(/[^\x20-\x7E]/g, "").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
 }
 
-function makeChecklistPdf(checked: boolean[], logoRgbHex: string, logoAlphaHex: string) {
+function makeChecklistPdf(checked: boolean[]) {
   const lines: string[] = [];
   const addText = (x: number, y: number, size: number, text: string, font = "F1", color = "0.12 0.22 0.26") => {
     lines.push(`BT / ${font} ${size} Tf ${color} rg 1 0 0 1 ${x} ${y} Tm (${pdfEscape(text)}) Tj ET`);
   };
   lines.push("0.06 0.17 0.22 rg 0 0 595 842 re f");
   lines.push("0.97 0.96 0.93 rg 34 34 527 774 re f");
-  lines.push("q /GS1 gs 170 0 0 170 212.5 336 cm /Logo Do Q");
   addText(62, 760, 10, "FLYAMOR  /  TRAVEL SOLUTIONS", "F2", "0.22 0.46 0.44");
   addText(62, 714, 27, "UK Visitor Travel Checklist", "F2", "0.06 0.17 0.22");
   addText(62, 690, 10, "TOURISM / VISIT  •  PERSONAL PREPARATION GUIDE", "F2", "0.55 0.45 0.27");
@@ -52,14 +51,11 @@ function makeChecklistPdf(checked: boolean[], logoRgbHex: string, logoAlphaHex: 
   const objects = [
     "<< /Type /Catalog /Pages 2 0 R /PageMode /UseNone >>",
     "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> /XObject << /Logo 8 0 R >> /ExtGState << /GS1 10 0 R >> >> /Contents 6 0 R >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>",
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>",
     `<< /Length ${new TextEncoder().encode(stream).length} >>\nstream\n${stream}\nendstream`,
     "<< /Title (Flyamor UK Visitor Travel Checklist) /Author (Flyamor Travel Solutions) /Subject (UK tourism and visitor visa preparation checklist) /Keywords (Flyamor, UK visitor visa, travel checklist, tourism, visa preparation) /Creator (Flyamor Travel Hub) >>",
-    `<< /Type /XObject /Subtype /Image /Width 144 /Height 144 /ColorSpace /DeviceRGB /BitsPerComponent 8 /SMask 9 0 R /Filter /ASCIIHexDecode /Length ${logoRgbHex.length + 1} >>\nstream\n${logoRgbHex}>\nendstream`,
-    `<< /Type /XObject /Subtype /Image /Width 144 /Height 144 /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /ASCIIHexDecode /Length ${logoAlphaHex.length + 1} >>\nstream\n${logoAlphaHex}>\nendstream`,
-    "<< /Type /ExtGState /ca 0.12 /CA 0.12 >>",
   ];
   let pdf = "%PDF-1.4\n";
   const offsets = [0];
@@ -159,25 +155,8 @@ export default function TravelHubChecklist() {
   const completed = useMemo(() => checked.filter(Boolean).length, [checked]);
   const progress = Math.round((completed / tasks.length) * 100);
 
-  async function downloadPdf() {
-    const logo = new Image();
-    logo.src = "/flyamor-logo.webp";
-    await new Promise<void>((resolve, reject) => { logo.onload = () => resolve(); logo.onerror = () => reject(new Error("Could not load Flyamor logo")); });
-    const canvas = document.createElement("canvas");
-    canvas.width = 144;
-    canvas.height = 144;
-    const context = canvas.getContext("2d");
-    if (!context) throw new Error("Could not prepare the PDF watermark");
-    context.clearRect(0, 0, 144, 144);
-    context.drawImage(logo, 0, 0, 144, 144);
-    const pixels = context.getImageData(0, 0, 144, 144).data;
-    let rgb = "";
-    let alpha = "";
-    for (let i = 0; i < pixels.length; i += 4) {
-      rgb += pixels[i].toString(16).padStart(2, "0") + pixels[i + 1].toString(16).padStart(2, "0") + pixels[i + 2].toString(16).padStart(2, "0");
-      alpha += pixels[i + 3].toString(16).padStart(2, "0");
-    }
-    const url = URL.createObjectURL(makeChecklistPdf(checked, rgb, alpha));
+  function downloadPdf() {
+    const url = URL.createObjectURL(makeChecklistPdf(checked));
     const anchor = document.createElement("a");
     anchor.href = url;
     anchor.download = "Flyamor-UK-Visitor-Travel-Checklist.pdf";
