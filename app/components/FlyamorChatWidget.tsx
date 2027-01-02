@@ -68,8 +68,7 @@ export default function FlyamorChatWidget() {
     <aside className="flyamor-ai-chat" aria-label="Flyamor virtual travel assistant">
       {open && <section className="flyamor-ai-panel" aria-label="Aira chat window">
         <header className="flyamor-ai-header">
-          <div className="flyamor-ai-brandmark"><img src="/aira-avatar.svg" alt="Aira, Flyamor travel assistant" /><span className="flyamor-ai-status-dot"/></div>
-          <div className="flyamor-ai-heading"><strong>Aira <span>by Flyamor</span></strong><small><i/> Online · Travel assistant</small></div>
+          <img className="flyamor-ai-banner" src="/aira-banner.svg" alt="Aira by Flyamor — Online travel assistant" />
           <button className="flyamor-ai-icon-btn" onClick={resetChat} aria-label="Start a new conversation" title="New conversation"><RotateCcw size={16}/></button>
           <button className="flyamor-ai-icon-btn" onClick={() => setOpen(false)} aria-label="Minimise chat"><ChevronDown size={20}/></button>
         </header>
