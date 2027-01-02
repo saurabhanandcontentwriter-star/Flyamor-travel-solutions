@@ -5,7 +5,7 @@
 .flyamor-ai-launcher-dot{position:absolute;left:39px;top:9px;width:9px;height:9px;border:2px solid #111b3d;border-radius:50%;background:#50c58a}
 .flyamor-ai-panel{position:absolute;right:0;bottom:66px;width:min(390px,calc(100vw - 28px));height:min(650px,calc(100dvh - 115px));min-height:430px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #e4e2e9;border-radius:20px;background:#fff;box-shadow:0 24px 80px #111b3d30;animation:flyamorChatIn .22s ease-out}
 @keyframes flyamorChatIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-.flyamor-ai-header{display:flex;align-items:center;gap:8px;padding:10px;background:#111b3d;color:#fff}.flyamor-ai-banner{display:block;flex:1;min-width:0;width:100%;height:auto;max-height:94px;object-fit:contain;object-position:left center;border-radius:8px}
+.flyamor-ai-header{display:flex;align-items:center;gap:8px;padding:10px;background:#111b3d;color:#fff}.flyamor-ai-banner{display:block;flex:none;width:54px;height:54px;max-height:54px;object-fit:cover;object-position:center;border-radius:50%;border:2px solid #d9bd7b}
 .flyamor-ai-brandmark{position:relative;width:42px;height:42px;flex:none;overflow:visible;border-radius:14px;background:#d9bd7b}.flyamor-ai-brandmark img{display:block;width:100%;height:100%;object-fit:cover;border-radius:14px}
 .flyamor-ai-status-dot{position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border:2px solid #111b3d;border-radius:50%;background:#55c88a}
 .flyamor-ai-heading{display:grid;gap:4px;flex:1}.flyamor-ai-heading strong{font-size:14px}.flyamor-ai-heading strong span{font-weight:400;color:#e1c783}
