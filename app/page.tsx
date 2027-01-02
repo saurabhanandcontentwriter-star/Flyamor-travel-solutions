@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight, Globe2, Plane, ShieldCheck, Compass, MapPin, Clock3, Check, Instagram, Facebook, Mail, Phone, Menu, Heart, Mountain, Users } from "lucide-react";
 import HomeEnquiryForm from "./components/HomeEnquiryForm";
+import { HomeFaqStructuredData } from "./components/StructuredData";
 
 const destinations = [
   { name: "The Maldives", country: "Indian Ocean", tag: "Island escapes", image: "photo-1507525428034-b723cf961d3e" },
@@ -32,6 +33,7 @@ function Wordmark({ light = false }: { light?: boolean }) {
 export default function Home() {
   return (
     <main id="top">
+      <HomeFaqStructuredData />
       <header className="site-header">
         <Wordmark />
         <nav className="desktop-nav" aria-label="Main navigation">
