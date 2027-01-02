@@ -68,7 +68,7 @@ export default function FlyamorChatWidget() {
     <aside className="flyamor-ai-chat" aria-label="Flyamor virtual travel assistant">
       {open && <section className="flyamor-ai-panel" aria-label="Aira chat window">
         <header className="flyamor-ai-header">
-          <img className="flyamor-ai-banner" src="/aira-avatar.svg" alt="Aira by Flyamor — Online travel assistant" />
+          <img className="flyamor-ai-banner" src="/aira-banner.svg" alt="Aira by Flyamor — Online travel assistant" />
           <button className="flyamor-ai-icon-btn" onClick={resetChat} aria-label="Start a new conversation" title="New conversation"><RotateCcw size={16}/></button>
           <button className="flyamor-ai-icon-btn" onClick={() => setOpen(false)} aria-label="Minimise chat"><ChevronDown size={20}/></button>
         </header>
@@ -76,10 +76,10 @@ export default function FlyamorChatWidget() {
         <div className="flyamor-ai-thread" ref={scrollRef} aria-live="polite" aria-relevant="additions">
           <div className="flyamor-ai-date"><span>YOUR TRAVEL CONVERSATION</span></div>
           {messages.map((message, index) => <article className={message.role === "user" ? "flyamor-ai-message is-user" : "flyamor-ai-message is-assistant"} key={index}>
-            {message.role === "assistant" && <span className="flyamor-ai-mini-avatar"><img src="/aira-avatar.svg" alt="" /></span>}
+            {message.role === "assistant" && <span className="flyamor-ai-mini-avatar"><img src="/aira-banner.svg" alt="" /></span>}
             <div className="flyamor-ai-message-content"><p>{message.content}</p><time><Clock3 size={10}/> {formatTime(message.time)} {message.role === "user" && <Check size={11}/>}</time></div>
           </article>)}
-          {loading && <article className="flyamor-ai-message is-assistant"><span className="flyamor-ai-mini-avatar"><img src="/aira-avatar.svg" alt="" /></span><div className="flyamor-ai-typing" aria-label="Aira is typing"><i/><i/><i/></div></article>}
+          {loading && <article className="flyamor-ai-message is-assistant"><span className="flyamor-ai-mini-avatar"><img src="/aira-banner.svg" alt="" /></span><div className="flyamor-ai-typing" aria-label="Aira is typing"><i/><i/><i/></div></article>}
           {error && <div className="flyamor-ai-error" role="alert">{error} <button onClick={() => sendMessage(undefined, messages[messages.length - 1]?.role === "user" ? messages[messages.length - 1].content : input)}>Try again</button></div>}
         </div>
         {messages.length <= 1 && <div className="flyamor-ai-quick"><span>QUICK TOPICS</span>{QUICK_PROMPTS.map((prompt) => <button key={prompt} onClick={() => sendMessage(undefined, prompt)} disabled={loading}>{prompt}</button>)}</div>}
@@ -90,7 +90,7 @@ export default function FlyamorChatWidget() {
         <div className="flyamor-ai-footer"><span>AI responses can be inaccurate. Verify visa rules with official authorities.</span><a href={WHATSAPP} target="_blank" rel="noopener noreferrer"><MessageCircle size={12}/> WhatsApp team</a></div>
       </section>}
       <button className="flyamor-ai-launcher" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={open ? "Close Aira chat" : "Open Aira travel assistant"}>
-        <span className="flyamor-ai-launcher-icon">{open ? <X size={21}/> : <MessageCircle size={22}/>}</span><span>{open ? "Close chat" : "Chat with Aira"}</span><i className="flyamor-ai-launcher-dot"/>
+        <span className="flyamor-ai-launcher-icon">{open ? <X size={21}/> : <img src="/aira-banner.svg" alt="" /> }</span><span>{open ? "Close chat" : "Chat with Aira"}</span><i className="flyamor-ai-launcher-dot"/>
       </button>
     </aside>
   );
