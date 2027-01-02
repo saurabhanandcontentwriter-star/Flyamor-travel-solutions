@@ -38,3 +38,29 @@
 .flyamor-ai-mini-avatar{border-radius:50%;border:1px solid #d9bd7b}
 .flyamor-ai-launcher-icon{overflow:hidden;padding:0;border:2px solid #d9bd7b}
 .flyamor-ai-launcher-icon img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%}
+
+/* Responsive chat layout: stable on desktop, tablet and small mobile screens. */
+.flyamor-ai-chat{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));}
+.flyamor-ai-panel{width:min(390px,calc(100vw - 32px));max-height:calc(100dvh - 104px - env(safe-area-inset-top));min-height:0;}
+.flyamor-ai-header{min-height:76px;flex:none;}
+.flyamor-ai-thread{min-height:0; -webkit-overflow-scrolling:touch;}
+.flyamor-ai-compose{flex:none;}
+.flyamor-ai-footer{flex:none;flex-wrap:wrap;}
+@media(max-width:640px){
+ .flyamor-ai-chat{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));}
+ .flyamor-ai-panel{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:calc(66px + max(10px,env(safe-area-inset-bottom)));width:calc(100vw - 20px - env(safe-area-inset-left) - env(safe-area-inset-right));height: min( min(680px, calc(100dvh - 94px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 100dvh);max-height:calc(100dvh - 94px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:0;border-radius:18px;}
+ .flyamor-ai-header{padding:9px;min-height:68px;}
+ .flyamor-ai-header .flyamor-ai-banner{width:48px;height:48px;max-height:48px;}
+ .flyamor-ai-thread{padding:12px 10px 8px;}
+ .flyamor-ai-quick{max-height:112px;overflow-y:auto;padding:0 10px 9px;}
+ .flyamor-ai-compose{padding:8px 9px;}
+ .flyamor-ai-compose input{font-size:16px;height:42px;}
+ .flyamor-ai-footer{padding:0 10px 8px;font-size:8px;}
+ .flyamor-ai-launcher{gap:8px;padding:7px 13px 7px 7px;}
+ .flyamor-ai-launcher-icon{width:40px;height:40px;}
+}
+@media(max-height:560px) and (max-width:640px){
+ .flyamor-ai-panel{height:calc(100dvh - 82px - env(safe-area-inset-top) - env(safe-area-inset-bottom));bottom:calc(58px + env(safe-area-inset-bottom));}
+ .flyamor-ai-trust{padding:6px 10px;}
+ .flyamor-ai-quick{max-height:76px;}
+}
