@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./redesign.css";
+import "./premium.css";
 import DeferredWidgets from "./components/DeferredWidgets";
 
 export const metadata: Metadata = {
-  title: "Flyamor Travel Solutions | Travel, Holiday Packages & Visa Guidance",
+  title: "Flyamor Travel Solutions | Premium Travel Planning & Visa Guidance",
   description:
-    "Explore Flyamor Travel Solutions for holiday packages, destination inspiration, travel planning and independent visa-process guidance for international journeys.",
+    "Plan meaningful journeys with Flyamor Travel Solutions. Explore destination inspiration, thoughtful travel planning, holiday enquiries and independent visa preparation guidance.",
   metadataBase: new URL("https://flyamor-travel-solutions.vercel.app"),
   openGraph: {
-    title: "Flyamor Visa Assistance",
-    description: "Independent international visa-process guidance, application preparation information and USA B1/B2 and F1 visa support.",
+    title: "Flyamor Travel Solutions",
+    description:
+      "Thoughtful travel planning, destination inspiration and independent visa preparation guidance for your next journey.",
     type: "website",
   },
 };
