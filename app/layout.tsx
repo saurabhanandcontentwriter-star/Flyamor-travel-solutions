@@ -8,10 +8,7 @@ const siteUrl = "https://flyamor-travel-solutions.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: "Flyamor Travel Solutions | Travel Planning & Visa Guidance",
-    template: "%s | Flyamor Travel Solutions"
-  },
+  title: "Flyamor Travel Solutions | Travel Planning & Visa Guidance",
   description:
     "Explore travel planning, holiday ideas, destination information and independent visa-process preparation guidance from Flyamor Travel Solutions.",
   keywords: [
@@ -24,7 +21,6 @@ export const metadata: Metadata = {
     "international holiday planning",
     "travel destinations"
   ],
-  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
