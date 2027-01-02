@@ -1,109 +1,140 @@
 "use client";
 
-import { FormEvent, useState } from "react";
-import { MessageCircle, Send, X, Sparkles, Bot } from "lucide-react";
+import { FormEvent, useMemo, useState } from "react";
+import { MessageCircle, Send, X, Sparkles, Bot, Plane, FileCheck, Wallet, Headphones, RotateCcw } from "lucide-react";
 
 type Message = { from: "bot" | "user"; text: string };
+type Flow = "idle" | "destination" | "dates" | "travellers" | "budget" | "visa-country" | "visa-purpose" | "contact";
+type TripDetails = { destination: string; dates: string; travellers: string; budget: string; visaCountry: string; visaPurpose: string; contact: string };
+const whatsapp = "https://wa.me/919693445362?text=";
+const emptyDetails: TripDetails = { destination: "", dates: "", travellers: "", budget: "", visaCountry: "", visaPurpose: "", contact: "" };
 
-const whatsapp = "https://wa.me/919693445362?text=Hello%20Flyamor%2C%20I%20need%20travel%20assistance.";
-
-function playUiTone(kind: "typing" | "message" | "notification") {
+function playUiTone(kind: "message" | "notification") {
   try {
     const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioContextClass) return;
-    const context = new AudioContextClass();
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-    const now = context.currentTime;
-    const isTyping = kind === "typing";
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(kind === "notification" ? 660 : isTyping ? 520 : 880, now);
-    if (kind === "notification") oscillator.frequency.exponentialRampToValueAtTime(880, now + 0.14);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(isTyping ? 0.018 : 0.045, now + 0.018);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + (isTyping ? 0.075 : 0.19));
-    oscillator.connect(gain); gain.connect(context.destination);
-    oscillator.start(now); oscillator.stop(now + (isTyping ? 0.08 : 0.2));
-    oscillator.onended = () => { void context.close(); };
-  } catch { /* Sound is optional; chat remains usable if audio is blocked. */ }
+    const context = new AudioContextClass(), oscillator = context.createOscillator(), gain = context.createGain(), now = context.currentTime;
+    oscillator.type = "sine"; oscillator.frequency.setValueAtTime(kind === "notification" ? 660 : 820, now);
+    gain.gain.setValueAtTime(0.0001, now); gain.gain.exponentialRampToValueAtTime(0.025, now + 0.02); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+    oscillator.connect(gain); gain.connect(context.destination); oscillator.start(now); oscillator.stop(now + 0.17); oscillator.onended = () => { void context.close(); };
+  } catch { /* Audio is optional. */ }
+}
+
+function Avatar() {
+  return <span className="flyamor-girl-avatar" role="img" aria-label="Flyamor virtual travel assistant"><span className="flyamor-avatar-hair"/><span className="flyamor-avatar-face"><i/><i/><b/></span><span className="flyamor-avatar-neck"/><span className="flyamor-avatar-body"/><span className="flyamor-avatar-sparkle">✦</span></span>;
 }
 
 function getReply(raw: string): string {
   const q = raw.toLowerCase();
-  if (/^(hi|hello|hey|namaste|नमस्ते)/.test(q)) return "Hello! Welcome to Flyamor Travel Solutions. I can help with destinations, holiday planning, travel services, visa-process information and contacting our team. What would you like to explore?";
-  if (/whatsapp|human|agent|team|contact|call|फोन|बात/.test(q)) return "You can contact the Flyamor team directly on WhatsApp using the green button below, or send an enquiry through our Contact page. Please don't share passport numbers or sensitive documents in chat.";
-  if (/travel hub|checklist|check list|यात्रा सूची/.test(q)) return "Our Travel Hub has a step-by-step UK visitor preparation checklist, progress tracking and a PDF download. Open the Travel Hub page from the website menu.";
-  if (/visa|वीजा|विसा|b1|b2|schengen|eta|passport/.test(q)) return "Flyamor provides general visa-process and application-preparation information. Requirements depend on your nationality, destination and circumstances and can change. Check the destination's official government website before applying. Explore our Visa Guidance page for more information.";
-  if (/holiday|package|tour|trip|vacation|छुट्टी|पैकेज/.test(q)) return "We can help you explore holiday ideas and discuss a trip based on your destination, dates and preferences. Visit Holiday Packages or send an enquiry to our team. Availability and prices must be confirmed individually.";
-  if (/flight|air ticket|airfare|ticket|उड़ान/.test(q)) return "For flight planning, share your origin, destination and approximate travel dates with our team on WhatsApp. Fares and availability change and must be confirmed at enquiry time.";
-  if (/hotel|stay|accommodation|होटल/.test(q)) return "For hotel planning, tell our team your destination, dates and preferred type of stay through WhatsApp or the Contact page. Availability and prices need confirmation.";
-  if (/destination|where|dubai|bali|maldives|switzerland|कहाँ/.test(q)) return "Explore destination inspiration on our Destinations page, including places such as Dubai, Bali, the Maldives and Switzerland. Tell us the kind of trip you have in mind and we can point you to relevant information.";
-  if (/price|cost|budget|rate|कितना|कीमत/.test(q)) return "Prices depend on destination, dates, availability and the services included. Flyamor doesn't show live prices in this chat. Send your travel details to our team on WhatsApp for an enquiry.";
-  if (/thank|धन्यवाद/.test(q)) return "You're welcome! Let me know if you'd like help exploring a destination, travel service or visa information.";
-  return "Thanks for your question. I can currently help with travel services, destinations, holiday packages, flights, hotels, Travel Hub checklists and general visa-process information. For a question outside these topics, please message our team on WhatsApp so they can assist you.";
-}
-
-function Avatar() {
-  return <span className="flyamor-girl-avatar" role="img" aria-label="Flyamor virtual travel assistant">
-    <span className="flyamor-avatar-hair"/><span className="flyamor-avatar-face"><i/><i/><b/></span><span className="flyamor-avatar-neck"/><span className="flyamor-avatar-body"/>
-    <span className="flyamor-avatar-sparkle">✦</span>
-  </span>;
+  if (/^(hi|hello|hey|namaste|नमस्ते|हेलो)/.test(q)) return "Hello! Welcome to Flyamor Travel Solutions. I can help you plan a trip, understand general visa preparation, explore services and connect with our team. What would you like to do today?";
+  if (/visa|वीजा|विसा|schengen|eta|passport|embassy|immigration/.test(q)) return "Visa requirements depend on your passport nationality, destination, travel purpose and individual circumstances. I can help you organise general preparation steps, but this is not legal or immigration advice and no visa outcome is guaranteed. Start a visa-preparation enquiry and I’ll collect the basic details.";
+  if (/holiday|package|tour|trip|vacation|छुट्टी|पैकेज|plan/.test(q)) return "Let's plan your journey. I can collect your destination, approximate dates, traveller count and budget, then prepare an enquiry message for the Flyamor team. Shall we start?";
+  if (/flight|air ticket|airfare|ticket|उड़ान/.test(q)) return "Flight fares and seats change frequently. Share your origin, destination and approximate dates through a travel enquiry; our team can check the options and confirm availability.";
+  if (/hotel|stay|accommodation|होटल/.test(q)) return "Hotel options depend on destination, dates, occupancy and preferences. I can include your stay requirements in a travel enquiry for the team.";
+  if (/price|cost|budget|rate|कितना|कीमत/.test(q)) return "There are no live prices in this chat. Total cost depends on travel dates, availability, destination and inclusions. Our trip enquiry can capture your approximate budget so the team can guide you.";
+  if (/destination|where|dubai|bali|maldives|switzerland|कहाँ/.test(q)) return "You can explore destination inspiration on our Destinations page. If you tell me your preferred climate, trip style or budget, I can help you frame a useful enquiry.";
+  if (/travel hub|checklist|check list|यात्रा सूची/.test(q)) return "The Travel Hub includes a UK visitor preparation checklist, progress tracking, a trip budget estimator, date-planning reminders and official guidance links. Open Travel Hub from the website navigation.";
+  if (/contact|human|agent|team|whatsapp|call|फोन|बात/.test(q)) return "You can reach the Flyamor team directly on WhatsApp. I can also prepare a summary of your travel requirements to include in the message. Please do not send passport numbers, payment details or identity documents in this chat.";
+  if (/thank|धन्यवाद/.test(q)) return "You're welcome! I can help you start a travel or visa-preparation enquiry whenever you're ready.";
+  return "I can help with trip planning, destination ideas, holiday enquiries, flights, hotels, general visa-preparation information and the Travel Hub. For exact quotes, availability or case-specific visa advice, I’ll connect you with the Flyamor team.";
 }
 
 export default function FlyamorChatWidget() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [typing, setTyping] = useState(false);
+  const [messages, setMessages] = useState<Message[]>([{ from: "bot", text: "Welcome to Flyamor! I’m Aira, your travel information assistant. Choose a topic below or tell me what you’re planning." }]);
+  const [flow, setFlow] = useState<Flow>("idle");
+  const [details, setDetails] = useState<TripDetails>(emptyDetails);
+  const [language, setLanguage] = useState<"English" | "Hinglish">("English");
+
+  const enquiryText = useMemo(() => {
+    const rows = ["Hello Flyamor, I would like assistance with my travel enquiry.", "", `Enquiry type: ${details.visaCountry ? "Visa preparation" : "Travel planning"}`];
+    if (details.destination) rows.push(`Destination: ${details.destination}`);
+    if (details.dates) rows.push(`Travel dates: ${details.dates}`);
+    if (details.travellers) rows.push(`Travellers: ${details.travellers}`);
+    if (details.budget) rows.push(`Approximate budget: ${details.budget}`);
+    if (details.visaCountry) rows.push(`Visa destination: ${details.visaCountry}`);
+    if (details.visaPurpose) rows.push(`Travel purpose: ${details.visaPurpose}`);
+    if (details.contact) rows.push(`Preferred contact: ${details.contact}`);
+    rows.push("", "Please let me know the next steps. Thank you.");
+    return rows.join("\n");
+  }, [details]);
+
+  function bot(text: string) { setMessages(items => [...items, { from: "bot", text }]); playUiTone("message"); }
+  function user(text: string) { setMessages(items => [...items, { from: "user", text }]); }
+
+  function startTrip() {
+    setDetails(emptyDetails); setFlow("destination");
+    bot("Great! Let’s put together your trip enquiry. First, which destination or destinations are you considering?");
+  }
+  function startVisa() {
+    setDetails(emptyDetails); setFlow("visa-country");
+    bot("I can help organise a general visa-preparation enquiry. Which country are you planning to visit?");
+  }
+
+  function handleFlow(answer: string) {
+    user(answer);
+    if (flow === "destination") { setDetails(d => ({ ...d, destination: answer })); setFlow("dates"); bot("When are you hoping to travel? An approximate month or flexible dates are fine."); }
+    else if (flow === "dates") { setDetails(d => ({ ...d, dates: answer })); setFlow("travellers"); bot("How many people will be travelling?"); }
+    else if (flow === "travellers") { setDetails(d => ({ ...d, travellers: answer })); setFlow("budget"); bot("What is your approximate total trip budget? You can say ‘not sure’ if you haven't decided."); }
+    else if (flow === "budget") { setDetails(d => ({ ...d, budget: answer })); setFlow("contact"); bot("How would you prefer the team to contact you — WhatsApp or email? Please don't enter your phone number or email here; the team can collect it securely through its enquiry channel."); }
+    else if (flow === "visa-country") { setDetails(d => ({ ...d, visaCountry: answer })); setFlow("visa-purpose"); bot("What is the purpose of your visit — tourism, business, study, family visit or something else?"); }
+    else if (flow === "visa-purpose") { setDetails(d => ({ ...d, visaPurpose: answer })); setFlow("contact"); bot("How would you prefer the team to contact you — WhatsApp or email? Please don't enter personal identity or passport details here."); }
+    else if (flow === "contact") { setDetails(d => ({ ...d, contact: answer })); setFlow("idle"); bot("Thank you. Your enquiry summary is ready. Use the WhatsApp button below to send it to the Flyamor team. Nothing is submitted until you choose to open WhatsApp and send the message."); }
+  }
 
   function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const text = input.trim();
-    if (!text || typing) return;
-    setMessages((items) => [...items, { from: "user", text }]);
+    if (!text) return;
     setInput("");
-    playUiTone("typing");
-    setTyping(true);
-    window.setTimeout(() => {
-      setMessages((items) => [...items, { from: "bot", text: getReply(text) }]);
-      setTyping(false);
-      playUiTone("message");
-    }, 650);
+    if (flow !== "idle") { handleFlow(text); return; }
+    user(text);
+    const q = text.toLowerCase();
+    if (/start (a )?(trip|travel)|plan (a )?trip|holiday enquiry|trip enquiry/.test(q)) { startTrip(); return; }
+    if (/visa enquiry|start visa|visa preparation/.test(q)) { startVisa(); return; }
+    if (/^(yes|haan|ha|sure|start|let's start|chalo)$/.test(q) && messages.some(m => m.from === "bot" && /shall we start/.test(m.text))) { startTrip(); return; }
+    bot(getReply(text));
   }
 
-  return (
-    <aside className="flyamor-chat" aria-label="Flyamor travel assistant">
-      {open && <section className="flyamor-chat-panel" aria-label="Chat conversation">
-        <header className="flyamor-chat-header">
-          <Avatar/>
-          <div><strong>Aira · Flyamor Assistant</strong><span><i className="flyamor-online-dot"/> Online · Travel information assistant</span></div>
-          <button onClick={() => setOpen(false)} aria-label="Close chat"><X size={18}/></button>
-        </header>
-        <div className="flyamor-chat-welcome">
-          <span className="flyamor-welcome-chip"><Sparkles size={12}/> YOUR TRAVEL COMPANION</span>
-          <strong>Hi! Welcome to Flyamor.</strong>
-          <span>I'm Aira. Ask me about holidays, destinations, flights, hotels, Travel Hub or general visa information.</span>
-          <a href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={15}/> Chat with our team on WhatsApp</a>
-        </div>
-        <div className="flyamor-chat-messages" aria-live="polite">
-          {messages.map((message, index) => <div className={message.from === "user" ? "flyamor-chat-user" : "flyamor-chat-bot-row"} key={index}>
-            {message.from === "bot" && <Avatar/>}
-            <p className={message.from === "user" ? "flyamor-chat-user-bubble" : "flyamor-chat-bot"}>{message.text}</p>
-          </div>)}
-          {typing && <div className="flyamor-chat-bot-row"><Avatar/><p className="flyamor-chat-bot flyamor-typing">Aira is typing…</p></div>}
-        </div>
-        <div className="flyamor-chat-suggestions">
-          {["Visa guidance", "Holiday packages", "Travel checklist"].map((label) => <button type="button" key={label} onClick={() => {setMessages((items) => [...items, {from:"user",text:label},{from:"bot",text:getReply(label)}]); playUiTone("message");}}>{label}</button>)}
-        </div>
-        <form className="flyamor-chat-compose" onSubmit={sendMessage}>
-          <input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Type your travel question…" aria-label="Type your message"/>
-          <button type="submit" aria-label="Send message" disabled={!input.trim() || typing}><Send size={17}/></button>
-        </form>
-        <small className="flyamor-chat-disclaimer">Aira provides general information, not live booking, legal or immigration advice. For detailed support, contact our team on WhatsApp. Never send passport or payment details here.</small>
-      </section>}
-      <button className="flyamor-chat-launcher" onClick={() => { if (!open) playUiTone("notification"); setOpen((value) => !value); }} aria-expanded={open}>
-        <span className="flyamor-launcher-avatar"><Avatar/></span>{open ? "Close chat" : "Chat with Aira"}
-      </button>
-    </aside>
-  );
+  function quickAction(label: string, action: "trip" | "visa" | "hub" | "services") {
+    user(label);
+    if (action === "trip") startTrip();
+    else if (action === "visa") startVisa();
+    else if (action === "hub") bot("The Travel Hub offers a UK visitor checklist, budget planner, date reminders and official links. <Open Travel Hub>.");
+    else bot("Explore our services, holiday planning and travel support on the Services page. For a tailored quote, start a trip enquiry here.");
+  }
+
+  const sendLink = whatsapp + encodeURIComponent(enquiryText);
+  return <aside className="flyamor-chat" aria-label="Flyamor travel assistant">
+    {open && <section className="flyamor-chat-panel flyamor-chat-panel-pro" aria-label="Chat conversation">
+      <header className="flyamor-chat-header">
+        <Avatar/><div><strong>Aira · Flyamor Assistant</strong><span><i className="flyamor-online-dot"/> Available · Travel information assistant</span></div>
+        <button type="button" onClick={() => setOpen(false)} aria-label="Close chat"><X size={18}/></button>
+      </header>
+      <div className="flyamor-chat-welcome">
+        <span className="flyamor-welcome-chip"><Sparkles size={12}/> YOUR TRAVEL DESK</span>
+        <strong>How can I help you today?</strong>
+        <span>Plan a journey, prepare for a visa enquiry or explore our travel resources.</span>
+        <div className="flyamor-chat-language"><button type="button" className={language === "English" ? "active" : ""} onClick={() => setLanguage("English")}>English</button><button type="button" className={language === "Hinglish" ? "active" : ""} onClick={() => setLanguage("Hinglish")}>हिन्दी / Hinglish</button></div>
+      </div>
+      <div className="flyamor-chat-messages" aria-live="polite">
+        {messages.map((message, index) => <div className={message.from === "user" ? "flyamor-chat-user-row" : "flyamor-chat-bot-row"} key={index}>{message.from === "bot" && <Avatar/>}<p className={message.from === "user" ? "flyamor-chat-user-bubble" : "flyamor-chat-bot"}>{message.text}</p></div>)}
+      </div>
+      {flow === "idle" ? <div className="flyamor-chat-suggestions">
+        <button type="button" onClick={() => quickAction("Plan a trip", "trip")}><Plane size={13}/> Plan a trip</button>
+        <button type="button" onClick={() => quickAction("Visa preparation", "visa")}><FileCheck size={13}/> Visa guidance</button>
+        <button type="button" onClick={() => quickAction("Travel Hub", "hub")}><Wallet size={13}/> Travel Hub</button>
+        <button type="button" onClick={() => quickAction("Our services", "services")}><Headphones size={13}/> Our services</button>
+      </div> : <div className="flyamor-chat-flow-note">Enquiry step in progress · You can type a short answer below.</div>}
+      <form className="flyamor-chat-compose" onSubmit={sendMessage}>
+        <input value={input} onChange={event => setInput(event.target.value)} placeholder={flow === "idle" ? "Ask about your journey…" : "Type your answer…"} aria-label="Type your message"/>
+        <button type="submit" aria-label="Send message" disabled={!input.trim()}><Send size={17}/></button>
+      </form>
+      {flow === "idle" && (details.destination || details.visaCountry) && <a className="flyamor-chat-whatsapp" href={sendLink} target="_blank" rel="noopener noreferrer"><MessageCircle size={15}/> Send enquiry summary on WhatsApp</a>}
+      {flow === "idle" && <button type="button" className="flyamor-chat-reset" onClick={() => { setDetails(emptyDetails); setFlow("idle"); setMessages([{from:"bot",text:"Let’s start fresh. What can I help you with?"}]); }}><RotateCcw size={12}/> Start a new conversation</button>}
+      <small className="flyamor-chat-disclaimer">Aira is an automated information assistant, not a live agent or an AI-powered booking system. It does not check live prices, availability or visa decisions. Verify visa rules with official authorities. Never share passport numbers, payment details or sensitive documents here.</small>
+    </section>}
+    <button type="button" className="flyamor-chat-launcher" onClick={() => { if (!open) playUiTone("notification"); setOpen(v => !v); }} aria-expanded={open}><span className="flyamor-launcher-avatar"><Avatar/></span>{open ? "Close assistant" : "Chat with Aira"}</button>
+  </aside>;
 }
