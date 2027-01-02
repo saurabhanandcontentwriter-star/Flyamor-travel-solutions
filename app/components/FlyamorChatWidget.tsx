@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
-import { MessageCircle, Send, X, Sparkles, Bot, Plane, FileCheck, Wallet, Headphones, RotateCcw } from "lucide-react";
+import { MessageCircle, Send, X, Sparkles, Plane, FileCheck, Wallet, Headphones, RotateCcw } from "lucide-react";
 
 type Message = { from: "bot" | "user"; text: string };
 type Flow = "idle" | "destination" | "dates" | "travellers" | "budget" | "visa-country" | "visa-purpose" | "contact";
@@ -45,7 +45,6 @@ export default function FlyamorChatWidget() {
   const [messages, setMessages] = useState<Message[]>([{ from: "bot", text: "Welcome to Flyamor! I’m Aira, your travel information assistant. Choose a topic below or tell me what you’re planning." }]);
   const [flow, setFlow] = useState<Flow>("idle");
   const [details, setDetails] = useState<TripDetails>(emptyDetails);
-  const [language, setLanguage] = useState<"English" | "Hinglish">("English");
 
   const enquiryText = useMemo(() => {
     const rows = ["Hello Flyamor, I would like assistance with my travel enquiry.", "", `Enquiry type: ${details.visaCountry ? "Visa preparation" : "Travel planning"}`];
@@ -116,7 +115,6 @@ export default function FlyamorChatWidget() {
         <span className="flyamor-welcome-chip"><Sparkles size={12}/> YOUR TRAVEL DESK</span>
         <strong>How can I help you today?</strong>
         <span>Plan a journey, prepare for a visa enquiry or explore our travel resources.</span>
-        <div className="flyamor-chat-language"><button type="button" className={language === "English" ? "active" : ""} onClick={() => setLanguage("English")}>English</button><button type="button" className={language === "Hinglish" ? "active" : ""} onClick={() => setLanguage("Hinglish")}>हिन्दी / Hinglish</button></div>
       </div>
       <div className="flyamor-chat-messages" aria-live="polite">
         {messages.map((message, index) => <div className={message.from === "user" ? "flyamor-chat-user-row" : "flyamor-chat-bot-row"} key={index}>{message.from === "bot" && <Avatar/>}<p className={message.from === "user" ? "flyamor-chat-user-bubble" : "flyamor-chat-bot"}>{message.text}</p></div>)}
