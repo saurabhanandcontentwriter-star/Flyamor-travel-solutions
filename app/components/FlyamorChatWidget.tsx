@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { Bot, Check, ChevronDown, Clock3, MessageCircle, RotateCcw, Send, ShieldCheck, Sparkles, X } from "lucide-react";
+import { Check, ChevronDown, Clock3, MessageCircle, RotateCcw, Send, ShieldCheck, X } from "lucide-react";
 import "../chat.css";
 
 type ChatMessage = { role: "user" | "assistant"; content: string; time: number };
@@ -68,7 +68,7 @@ export default function FlyamorChatWidget() {
     <aside className="flyamor-ai-chat" aria-label="Flyamor virtual travel assistant">
       {open && <section className="flyamor-ai-panel" aria-label="Aira chat window">
         <header className="flyamor-ai-header">
-          <div className="flyamor-ai-brandmark"><Bot size={22}/><span className="flyamor-ai-status-dot"/></div>
+          <div className="flyamor-ai-brandmark"><img src="/aira-avatar.svg" alt="Aira, Flyamor travel assistant" /><span className="flyamor-ai-status-dot"/></div>
           <div className="flyamor-ai-heading"><strong>Aira <span>by Flyamor</span></strong><small><i/> Online · Travel assistant</small></div>
           <button className="flyamor-ai-icon-btn" onClick={resetChat} aria-label="Start a new conversation" title="New conversation"><RotateCcw size={16}/></button>
           <button className="flyamor-ai-icon-btn" onClick={() => setOpen(false)} aria-label="Minimise chat"><ChevronDown size={20}/></button>
@@ -77,10 +77,10 @@ export default function FlyamorChatWidget() {
         <div className="flyamor-ai-thread" ref={scrollRef} aria-live="polite" aria-relevant="additions">
           <div className="flyamor-ai-date"><span>YOUR TRAVEL CONVERSATION</span></div>
           {messages.map((message, index) => <article className={message.role === "user" ? "flyamor-ai-message is-user" : "flyamor-ai-message is-assistant"} key={index}>
-            {message.role === "assistant" && <span className="flyamor-ai-mini-avatar"><Sparkles size={13}/></span>}
+            {message.role === "assistant" && <span className="flyamor-ai-mini-avatar"><img src="/aira-avatar.svg" alt="" /></span>}
             <div className="flyamor-ai-message-content"><p>{message.content}</p><time><Clock3 size={10}/> {formatTime(message.time)} {message.role === "user" && <Check size={11}/>}</time></div>
           </article>)}
-          {loading && <article className="flyamor-ai-message is-assistant"><span className="flyamor-ai-mini-avatar"><Sparkles size={13}/></span><div className="flyamor-ai-typing" aria-label="Aira is typing"><i/><i/><i/></div></article>}
+          {loading && <article className="flyamor-ai-message is-assistant"><span className="flyamor-ai-mini-avatar"><img src="/aira-avatar.svg" alt="" /></span><div className="flyamor-ai-typing" aria-label="Aira is typing"><i/><i/><i/></div></article>}
           {error && <div className="flyamor-ai-error" role="alert">{error} <button onClick={() => sendMessage(undefined, messages[messages.length - 1]?.role === "user" ? messages[messages.length - 1].content : input)}>Try again</button></div>}
         </div>
         {messages.length <= 1 && <div className="flyamor-ai-quick"><span>QUICK TOPICS</span>{QUICK_PROMPTS.map((prompt) => <button key={prompt} onClick={() => sendMessage(undefined, prompt)} disabled={loading}>{prompt}</button>)}</div>}
