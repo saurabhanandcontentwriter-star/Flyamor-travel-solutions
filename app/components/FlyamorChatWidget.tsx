@@ -1,108 +1,97 @@
 "use client";
 
-import { FormEvent, useState } from "react";
-import { MessageCircle, Send, X, Sparkles, Bot } from "lucide-react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import { Bot, Check, ChevronDown, Clock3, MessageCircle, RotateCcw, Send, ShieldCheck, Sparkles, X } from "lucide-react";
+import "../chat.css";
 
-type Message = { from: "bot" | "user"; text: string };
+type ChatMessage = { role: "user" | "assistant"; content: string; time: number };
+const QUICK_PROMPTS = ["Explore holiday packages", "Visa preparation help", "Flights & hotels", "Talk to the Flyamor team"];
+const WHATSAPP = "https://wa.me/919693445362?text=Hello%20Flyamor%2C%20I%20need%20travel%20assistance.";
 
-const whatsapp = "https://wa.me/919693445362?text=Hello%20Flyamor%2C%20I%20need%20travel%20assistance.";
-
-function playUiTone(kind: "typing" | "message" | "notification") {
-  try {
-    const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AudioContextClass) return;
-    const context = new AudioContextClass();
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-    const now = context.currentTime;
-    const isTyping = kind === "typing";
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(kind === "notification" ? 660 : isTyping ? 520 : 880, now);
-    if (kind === "notification") oscillator.frequency.exponentialRampToValueAtTime(880, now + 0.14);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(isTyping ? 0.018 : 0.045, now + 0.018);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + (isTyping ? 0.075 : 0.19));
-    oscillator.connect(gain); gain.connect(context.destination);
-    oscillator.start(now); oscillator.stop(now + (isTyping ? 0.08 : 0.2));
-    oscillator.onended = () => { void context.close(); };
-  } catch { /* Sound is optional; chat remains usable if audio is blocked. */ }
+function welcome(): ChatMessage {
+  return { role: "assistant", content: "Hello! I'm Aira, your Flyamor travel assistant. I can help you explore destinations, holiday ideas, travel services, general visa preparation information and ways to contact our team. What would you like help with?", time: Date.now() };
 }
 
-function getReply(raw: string): string {
-  const q = raw.toLowerCase();
-  if (/^(hi|hello|hey|namaste|नमस्ते)/.test(q)) return "Hello! Welcome to Flyamor Travel Solutions. I can help with destinations, holiday planning, travel services, visa-process information and contacting our team. What would you like to explore?";
-  if (/whatsapp|human|agent|team|contact|call|फोन|बात/.test(q)) return "You can contact the Flyamor team directly on WhatsApp using the green button below, or send an enquiry through our Contact page. Please don't share passport numbers or sensitive documents in chat.";
-  if (/travel hub|checklist|check list|यात्रा सूची/.test(q)) return "Our Travel Hub has a step-by-step UK visitor preparation checklist, progress tracking and a PDF download. Open the Travel Hub page from the website menu.";
-  if (/visa|वीजा|विसा|b1|b2|schengen|eta|passport/.test(q)) return "Flyamor provides general visa-process and application-preparation information. Requirements depend on your nationality, destination and circumstances and can change. Check the destination's official government website before applying. Explore our Visa Guidance page for more information.";
-  if (/holiday|package|tour|trip|vacation|छुट्टी|पैकेज/.test(q)) return "We can help you explore holiday ideas and discuss a trip based on your destination, dates and preferences. Visit Holiday Packages or send an enquiry to our team. Availability and prices must be confirmed individually.";
-  if (/flight|air ticket|airfare|ticket|उड़ान/.test(q)) return "For flight planning, share your origin, destination and approximate travel dates with our team on WhatsApp. Fares and availability change and must be confirmed at enquiry time.";
-  if (/hotel|stay|accommodation|होटल/.test(q)) return "For hotel planning, tell our team your destination, dates and preferred type of stay through WhatsApp or the Contact page. Availability and prices need confirmation.";
-  if (/destination|where|dubai|bali|maldives|switzerland|कहाँ/.test(q)) return "Explore destination inspiration on our Destinations page, including places such as Dubai, Bali, the Maldives and Switzerland. Tell us the kind of trip you have in mind and we can point you to relevant information.";
-  if (/price|cost|budget|rate|कितना|कीमत/.test(q)) return "Prices depend on destination, dates, availability and the services included. Flyamor doesn't show live prices in this chat. Send your travel details to our team on WhatsApp for an enquiry.";
-  if (/thank|धन्यवाद/.test(q)) return "You're welcome! Let me know if you'd like help exploring a destination, travel service or visa information.";
-  return "Thanks for your question. I can currently help with travel services, destinations, holiday packages, flights, hotels, Travel Hub checklists and general visa-process information. For a question outside these topics, please message our team on WhatsApp so they can assist you.";
-}
-
-function Avatar() {
-  return <span className="flyamor-girl-avatar" role="img" aria-label="Flyamor virtual travel assistant">
-    <span className="flyamor-avatar-hair"/><span className="flyamor-avatar-face"><i/><i/><b/></span><span className="flyamor-avatar-neck"/><span className="flyamor-avatar-body"/>
-    <span className="flyamor-avatar-sparkle">✦</span>
-  </span>;
+function formatTime(time: number) {
+  return new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit" }).format(time);
 }
 
 export default function FlyamorChatWidget() {
   const [open, setOpen] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>([welcome()]);
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [typing, setTyping] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  function sendMessage(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const text = input.trim();
-    if (!text || typing) return;
-    setMessages((items) => [...items, { from: "user", text }]);
+  useEffect(() => {
+    if (open) {
+      scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+      const id = window.setTimeout(() => inputRef.current?.focus(), 180);
+      return () => window.clearTimeout(id);
+    }
+  }, [open, messages, loading]);
+
+  async function sendMessage(event?: FormEvent<HTMLFormElement>, suggested?: string) {
+    event?.preventDefault();
+    const text = (suggested ?? input).trim();
+    if (!text || loading) return;
+    const history = [...messages, { role: "user" as const, content: text, time: Date.now() }];
+    setMessages(history);
     setInput("");
-    playUiTone("typing");
-    setTyping(true);
-    window.setTimeout(() => {
-      setMessages((items) => [...items, { from: "bot", text: getReply(text) }]);
-      setTyping(false);
-      playUiTone("message");
-    }, 650);
+    setError("");
+    setLoading(true);
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history.slice(-12).map(({ role, content }) => ({ role, content })) }),
+      });
+      const data = await response.json();
+      if (!response.ok || typeof data.reply !== "string") throw new Error(data.error || "Aira is temporarily unavailable. Please try again.");
+      setMessages((current) => [...current, { role: "assistant", content: data.reply, time: Date.now() }]);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Message could not be sent. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function resetChat() {
+    setMessages([welcome()]);
+    setError("");
+    setInput("");
   }
 
   return (
-    <aside className="flyamor-chat" aria-label="Flyamor travel assistant">
-      {open && <section className="flyamor-chat-panel" aria-label="Chat conversation">
-        <header className="flyamor-chat-header">
-          <Avatar/>
-          <div><strong>Aira · Flyamor Assistant</strong><span><i className="flyamor-online-dot"/> Online · Travel information assistant</span></div>
-          <button onClick={() => setOpen(false)} aria-label="Close chat"><X size={18}/></button>
+    <aside className="flyamor-ai-chat" aria-label="Flyamor virtual travel assistant">
+      {open && <section className="flyamor-ai-panel" aria-label="Aira chat window">
+        <header className="flyamor-ai-header">
+          <div className="flyamor-ai-brandmark"><Bot size={22}/><span className="flyamor-ai-status-dot"/></div>
+          <div className="flyamor-ai-heading"><strong>Aira <span>by Flyamor</span></strong><small><i/> Online · Travel assistant</small></div>
+          <button className="flyamor-ai-icon-btn" onClick={resetChat} aria-label="Start a new conversation" title="New conversation"><RotateCcw size={16}/></button>
+          <button className="flyamor-ai-icon-btn" onClick={() => setOpen(false)} aria-label="Minimise chat"><ChevronDown size={20}/></button>
         </header>
-        <div className="flyamor-chat-welcome">
-          <span className="flyamor-welcome-chip"><Sparkles size={12}/> YOUR TRAVEL COMPANION</span>
-          <strong>Hi! Welcome to Flyamor.</strong>
-          <span>I'm Aira. Ask me about holidays, destinations, flights, hotels, Travel Hub or general visa information.</span>
-          <a href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={15}/> Chat with our team on WhatsApp</a>
+        <div className="flyamor-ai-trust"><ShieldCheck size={13}/> Travel information assistant · Your messages are not saved by this widget.</div>
+        <div className="flyamor-ai-thread" ref={scrollRef} aria-live="polite" aria-relevant="additions">
+          <div className="flyamor-ai-date"><span>YOUR TRAVEL CONVERSATION</span></div>
+          {messages.map((message, index) => <article className={message.role === "user" ? "flyamor-ai-message is-user" : "flyamor-ai-message is-assistant"} key={index}>
+            {message.role === "assistant" && <span className="flyamor-ai-mini-avatar"><Sparkles size={13}/></span>}
+            <div className="flyamor-ai-message-content"><p>{message.content}</p><time><Clock3 size={10}/> {formatTime(message.time)} {message.role === "user" && <Check size={11}/>}</time></div>
+          </article>)}
+          {loading && <article className="flyamor-ai-message is-assistant"><span className="flyamor-ai-mini-avatar"><Sparkles size={13}/></span><div className="flyamor-ai-typing" aria-label="Aira is typing"><i/><i/><i/></div></article>}
+          {error && <div className="flyamor-ai-error" role="alert">{error} <button onClick={() => sendMessage(undefined, messages[messages.length - 1]?.role === "user" ? messages[messages.length - 1].content : input)}>Try again</button></div>}
         </div>
-        <div className="flyamor-chat-messages" aria-live="polite">
-          {messages.map((message, index) => <div className={message.from === "user" ? "flyamor-chat-user" : "flyamor-chat-bot-row"} key={index}>
-            {message.from === "bot" && <Avatar/>}
-            <p className={message.from === "user" ? "flyamor-chat-user-bubble" : "flyamor-chat-bot"}>{message.text}</p>
-          </div>)}
-          {typing && <div className="flyamor-chat-bot-row"><Avatar/><p className="flyamor-chat-bot flyamor-typing">Aira is typing…</p></div>}
-        </div>
-        <div className="flyamor-chat-suggestions">
-          {["Visa guidance", "Holiday packages", "Travel checklist"].map((label) => <button type="button" key={label} onClick={() => {setMessages((items) => [...items, {from:"user",text:label},{from:"bot",text:getReply(label)}]); playUiTone("message");}}>{label}</button>)}
-        </div>
-        <form className="flyamor-chat-compose" onSubmit={sendMessage}>
-          <input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Type your travel question…" aria-label="Type your message"/>
-          <button type="submit" aria-label="Send message" disabled={!input.trim() || typing}><Send size={17}/></button>
+        {messages.length <= 1 && <div className="flyamor-ai-quick"><span>QUICK TOPICS</span>{QUICK_PROMPTS.map((prompt) => <button key={prompt} onClick={() => sendMessage(undefined, prompt)} disabled={loading}>{prompt}</button>)}</div>}
+        <form className="flyamor-ai-compose" onSubmit={sendMessage}>
+          <input ref={inputRef} value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask Aira anything about travel…" aria-label="Your message" maxLength={1200} disabled={loading}/>
+          <button type="submit" aria-label="Send message" disabled={!input.trim() || loading}><Send size={17}/></button>
         </form>
-        <small className="flyamor-chat-disclaimer">Aira provides general information, not live booking, legal or immigration advice. For detailed support, contact our team on WhatsApp. Never send passport or payment details here.</small>
+        <div className="flyamor-ai-footer"><span>AI responses can be inaccurate. Verify visa rules with official authorities.</span><a href={WHATSAPP} target="_blank" rel="noopener noreferrer"><MessageCircle size={12}/> WhatsApp team</a></div>
       </section>}
-      <button className="flyamor-chat-launcher" onClick={() => { if (!open) playUiTone("notification"); setOpen((value) => !value); }} aria-expanded={open}>
-        <span className="flyamor-launcher-avatar"><Avatar/></span>{open ? "Close chat" : "Chat with Aira"}
+      <button className="flyamor-ai-launcher" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={open ? "Close Aira chat" : "Open Aira travel assistant"}>
+        <span className="flyamor-ai-launcher-icon">{open ? <X size={21}/> : <MessageCircle size={22}/>}</span><span>{open ? "Close chat" : "Chat with Aira"}</span><i className="flyamor-ai-launcher-dot"/>
       </button>
     </aside>
   );
