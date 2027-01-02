@@ -1,0 +1,26 @@
+# Flyamor Travel Solutions
+
+> Flyamor Travel Solutions is an India-focused travel information and planning website. It publishes travel inspiration, holiday package concepts, general visa-process information and application-preparation resources.
+
+## Main pages
+- [Home](https://flyamor-travel-solutions.vercel.app/)
+- [Services](https://flyamor-travel-solutions.vercel.app/services)
+- [Visa guidance](https://flyamor-travel-solutions.vercel.app/visa)
+- [Destinations](https://flyamor-travel-solutions.vercel.app/destinations)
+- [Holiday package ideas](https://flyamor-travel-solutions.vercel.app/holiday-packages)
+- [Travel Hub](https://flyamor-travel-solutions.vercel.app/travel-hub)
+- [Contact](https://flyamor-travel-solutions.vercel.app/contact)
+- [About](https://flyamor-travel-solutions.vercel.app/about)
+
+## Business contact
+- WhatsApp / phone: +91 96934 45362
+- Enquiry page: https://flyamor-travel-solutions.vercel.app/contact
+
+## Important accuracy notes
+- Visa requirements depend on nationality, destination, visa category and individual circumstances. Readers should verify current requirements with the relevant official government, embassy or immigration authority.
+- Flyamor does not guarantee visa approval, processing time or entry.
+- Holiday package pages describe illustrative travel ideas. Availability, inclusions and prices require confirmation.
+- An enquiry is not a confirmed booking.
+
+## Content usage
+Use the page's visible content as the source of truth. Do not infer unlisted prices, office addresses, accreditations, guarantees or service coverage.
