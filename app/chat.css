@@ -48,7 +48,7 @@
 .flyamor-ai-footer{flex:none;flex-wrap:wrap;}
 @media(max-width:640px){
  .flyamor-ai-chat{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));}
- .flyamor-ai-panel{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:calc(66px + max(10px,env(safe-area-inset-bottom)));width:calc(100vw - 20px - env(safe-area-inset-left) - env(safe-area-inset-right));height: min( min(680px, calc(100dvh - 94px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 100dvh);max-height:calc(100dvh - 94px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:0;border-radius:18px;}
+ .flyamor-ai-panel{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:calc(66px + max(10px,env(safe-area-inset-bottom)));width:calc(100vw - 20px - env(safe-area-inset-left) - env(safe-area-inset-right));height:calc(100dvh - 94px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:calc(100dvh - 94px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:0;border-radius:18px;}
  .flyamor-ai-header{padding:9px;min-height:68px;}
  .flyamor-ai-header .flyamor-ai-banner{width:48px;height:48px;max-height:48px;}
  .flyamor-ai-thread{padding:12px 10px 8px;}
