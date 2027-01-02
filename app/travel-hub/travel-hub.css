@@ -230,3 +230,17 @@
 .travel-hub-task-section{border-radius:14px!important}
 .visa-readiness-result{border-radius:18px!important;background:linear-gradient(135deg,#17234b,#352b65)!important}
 @media(max-width:700px){.travel-hub-header{height:70px;padding-inline:5%}.travel-hub-brand img{max-width:145px;height:46px}.travel-hub-hero{padding:68px 7% 58px!important;border-radius:0 0 22px 22px}.travel-hub-hero:after{right:-130px;top:-160px}.travel-hub-hero h1{font-size:clamp(40px,11vw,58px)!important}.travel-hub-header .site-home-button{padding:9px 12px;font-size:10px}}
+
+
+/* Match the Services page shared shell while retaining all Travel Hub tools. */
+.travel-hub-embedded{min-height:0;background:transparent!important;padding:0;color:var(--ink)}
+.travel-hub-embedded .visa-readiness-section{margin:0 auto 30px;padding:0;max-width:none}
+.travel-hub-embedded .visa-resource-grid{margin:0 auto 42px;padding:0;max-width:none}
+.travel-hub-embedded .travel-hub-tools,.travel-hub-embedded .travel-hub-interview{max-width:none;margin:0 auto 48px;padding:0}
+.travel-hub-embedded .travel-hub-content{max-width:none;margin:0;padding:0 0 12px;grid-template-columns:minmax(0,1fr) 260px}
+.travel-hub-embedded .travel-hub-hero,.travel-hub-embedded .travel-hub-header{display:none}
+.travel-hub-embedded .travel-hub-tools-heading h2,.travel-hub-embedded .travel-hub-interview-heading h2{font-family:Georgia,serif;color:var(--fly-navy);letter-spacing:-.035em}
+.travel-hub-embedded .travel-hub-tool-card,.travel-hub-embedded .travel-hub-interview-tip,.travel-hub-embedded .travel-hub-interview-questions{border-radius:16px;box-shadow:0 14px 36px rgba(16,27,61,.055)}
+.travel-hub-embedded .travel-hub-footer{display:none}
+@media(max-width:850px){.travel-hub-embedded .travel-hub-content{grid-template-columns:1fr}}
+@media(max-width:700px){.travel-hub-embedded .visa-resource-grid{grid-template-columns:1fr}.travel-hub-embedded .travel-hub-interview-grid{grid-template-columns:1fr}}

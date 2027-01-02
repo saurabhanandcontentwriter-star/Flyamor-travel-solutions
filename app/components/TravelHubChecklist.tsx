@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import InfoPageShell from "./InfoPageShell";
 import { ArrowDownToLine, CheckCircle2, ChevronRight, FileCheck2, ShieldCheck, RotateCcw, ClipboardCheck, Globe2, PlaneTakeoff, FileText, ListChecks, CalendarDays, Wallet, Sparkles, ExternalLink, Route } from "lucide-react";
 
 
@@ -170,18 +171,14 @@ export default function TravelHubChecklist() {
   }
 
   return (
-    <main className="travel-hub-page">
-      <header className="travel-hub-header">
-        <a href="/" className="travel-hub-brand"><img src="/flyamor-logo.webp" alt="Flyamor Travel Solutions" /></a>
-        <a href="/services" className="travel-hub-back"><ChevronRight size={15}/> Visa guidance</a>
-        <a className="site-home-button" href="/" aria-label="Go to homepage"><ChevronRight size={15}/> Home</a>
-      </header>
-      <section className="travel-hub-hero">
-        <div className="travel-hub-kicker"><span/> FLYAMOR VISA RESOURCE CENTRE</div>
-        <h1>Prepare with clarity.<br/><em>Travel with confidence.</em></h1>
-        <p>Explore visa preparation resources, organise common documents and create a personal preparation checklist. Always confirm the rules for your destination with its official immigration authority.</p>
-        <div className="travel-hub-hero-pills"><span><Globe2 size={14}/> Destination guidance</span><span><ListChecks size={14}/> Document preparation</span><span><PlaneTakeoff size={14}/> Travel readiness</span></div>
-      </section>
+    <InfoPageShell
+      eyebrow="FLYAMOR VISA RESOURCE CENTRE"
+      title={<><span className="hero-type-line"><span className="hero-type-word word-0">Prepare</span>{" "}<span className="hero-type-word word-1">with</span></span><br/><em><span className="hero-type-line"><span className="hero-type-word word-2">clarity.</span>{" "}<span className="hero-type-word word-3">Travel</span>{" "}<span className="hero-type-word word-4">with</span>{" "}<span className="hero-type-word word-5">confidence.</span></span></em></>}
+      intro="Explore visa preparation resources, organise common documents and create a personal preparation checklist. Always confirm the rules for your destination with its official immigration authority."
+      image="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1900&q=88"
+      imageAlt="Travel luggage and travel essentials ready for a journey"
+    >
+      <div className="travel-hub-page travel-hub-embedded">
       <section className="visa-readiness-section" aria-labelledby="visa-readiness-title">
         <div className="visa-readiness-heading"><span className="travel-hub-eyebrow">START WITH YOUR TRIP</span><h2 id="visa-readiness-title">Build your visa preparation plan.</h2><p>Select a destination and travel purpose to see a general preparation guide. This tool does not assess eligibility or predict visa decisions.</p></div>
         <div className="visa-readiness-form">
@@ -323,7 +320,7 @@ export default function TravelHubChecklist() {
           <div><span className="travel-hub-eyebrow">OFFICIAL UK GUIDANCE</span><h3>Check the latest requirements.</h3><p>Visa routes, fees and supporting evidence can change. Use the official UK government service before you apply.</p><a href="https://www.gov.uk/check-uk-visa" target="_blank" rel="noreferrer">Visit GOV.UK <ChevronRight size={15}/></a></div>
         </aside>
       </section>
-      <footer className="travel-hub-footer"><a href="/" className="travel-hub-footer-logo"><img src="/flyamor-logo.webp" alt="Flyamor Travel Solutions"/></a><span>Independent travel and visa-process guidance · No visa outcome is guaranteed.</span><a href="/privacy-policy">Privacy</a></footer>
-    </main>
+      </div>
+    </InfoPageShell>
   );
 }

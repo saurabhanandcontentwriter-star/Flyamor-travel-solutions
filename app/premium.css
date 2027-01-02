@@ -1,0 +1,144 @@
+/* Flyamor premium experience layer — additive overrides, preserving existing routes and tools. */
+:root{
+  --navy:#101b3d;--navy2:#1a2c52;--teal:#477f79;--gold:#d5b66f;
+  --ivory:#f8f7f3;--ink:#18233e;--muted:#68738a;--line:#e7e4dc;
+  --fly-shadow:0 22px 60px rgba(16,27,61,.10);
+}
+html{scroll-padding-top:92px}
+body{background:var(--ivory);color:var(--ink)}
+::selection{background:#d5b66f55;color:#101b3d}
+.site-header{
+  position:sticky;top:0;height:78px;padding-inline:clamp(22px,7.2%,110px);
+  background:rgba(250,249,246,.94);border-bottom:1px solid rgba(16,27,61,.07);
+  box-shadow:0 8px 28px rgba(16,27,61,.035);backdrop-filter:blur(18px);
+}
+.wordmark img{width:148px;height:auto;max-height:55px;object-fit:contain}
+.desktop-nav{gap:clamp(16px,2.2vw,32px)}
+.desktop-nav a{font-size:11px;font-weight:600;letter-spacing:.015em}
+.header-cta{border-radius:3px;background:var(--navy);border-color:var(--navy);color:#fff;padding:13px 18px}
+.header-cta:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.hero{min-height:650px;height:min(760px,78vw);isolation:isolate}
+.hero-shade{background:linear-gradient(90deg,rgba(8,17,43,.86),rgba(8,17,43,.55) 48%,rgba(8,17,43,.08)),linear-gradient(0deg,rgba(8,17,43,.34),transparent 50%)}
+.hero-content{max-width:660px}
+.hero h1{font-size:clamp(52px,6.6vw,92px);line-height:1.02}
+.hero-content>p{font-size:14px;line-height:2;max-width:470px}
+.button{border-radius:3px;min-height:50px;letter-spacing:.035em}
+.button-gold{background:linear-gradient(120deg,#e8d39a,#c9a65c);box-shadow:0 10px 24px rgba(213,182,111,.16)}
+.button-dark{background:var(--navy)}
+.text-link{transition:gap .2s,color .2s}
+.text-link:hover{gap:17px;color:var(--teal)}
+.hero-modern-panel{border:1px solid rgba(255,255,255,.22);background:rgba(12,25,52,.55);backdrop-filter:blur(16px);border-radius:8px}
+.hero-panel-links a{transition:color .2s,transform .2s}
+.hero-panel-links a:hover{color:var(--gold);transform:translateX(3px)}
+.section-wrap{width:min(1240px,100%);margin-inline:auto}
+.intro{padding-top:118px;padding-bottom:118px}
+.intro-copy h2,.section-heading h2,.travel-faq h2,.contact-copy h2,.promise-copy h2{
+  color:var(--navy);letter-spacing:-.035em
+}
+.intro-copy p,.section-heading>p,.travel-faq>div>p,.contact-copy>p,.promise-copy>p{
+  color:#68738a;line-height:2
+}
+.service-card{
+  border:1px solid #e8e5dd;border-radius:8px;background:linear-gradient(155deg,#fff,#faf9f5);
+  box-shadow:0 12px 34px rgba(16,27,61,.045);transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.service-card:hover{transform:translateY(-6px);box-shadow:var(--fly-shadow);border-color:#d5b66f}
+.service-card h3{color:var(--navy)}
+.circle-arrow{border-radius:50%;background:#f2ecdc;color:var(--navy)}
+.destinations-section{background:linear-gradient(135deg,#101b3d,#1d3156);border-radius:0}
+.destination-card{border-radius:7px;overflow:hidden}
+.destination-card .photo{transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.destination-card:hover .photo{transform:scale(1.055)}
+.destination-overlay{background:linear-gradient(0deg,rgba(8,17,43,.76),rgba(8,17,43,0) 65%)}
+.signature-card{border-radius:7px;overflow:hidden;box-shadow:0 14px 34px rgba(16,27,61,.07)}
+.signature-card .photo{transition:transform .55s}
+.signature-card:hover .photo{transform:scale(1.04)}
+.journey-planner{background:linear-gradient(120deg,#101b3d,#1c3157);border-radius:8px;overflow:hidden}
+.journey-planner-art{border:1px solid rgba(213,182,111,.35);border-radius:7px;overflow:hidden}
+.journey-planner-art:after{background:linear-gradient(0deg,rgba(16,27,61,.65),transparent)}
+.travel-faq{gap:clamp(40px,8vw,120px)}
+.travel-faq-list details{border-bottom:1px solid #e4e1d9}
+.travel-faq-list summary{padding:20px 4px;color:var(--navy);font-weight:600;line-height:1.6}
+.travel-faq-list details p{color:#68738a;line-height:1.9}
+.promise-section{border-radius:8px;overflow:hidden;box-shadow:var(--fly-shadow)}
+.promise-copy{background:#fff}
+.promise-copy li{color:#4e5a70}
+.contact-section{gap:clamp(38px,7vw,100px)}
+.contact-panel{border:1px solid #e7e2d7;border-radius:8px;background:#fff;box-shadow:var(--fly-shadow)}
+.flyamor-home-enquiry-form input,.flyamor-home-enquiry-form select,.flyamor-home-enquiry-form textarea{
+  border-radius:4px!important;border-color:#dededc!important;background:#fbfbf9!important;
+  transition:border-color .2s,box-shadow .2s;
+}
+.flyamor-home-enquiry-form input:focus,.flyamor-home-enquiry-form select:focus,.flyamor-home-enquiry-form textarea:focus{
+  outline:none;border-color:#b99a56!important;box-shadow:0 0 0 3px rgba(213,182,111,.16)
+}
+.closing-quote{border-radius:8px;overflow:hidden}
+.footer{background:#0d1734}
+.footer a{transition:color .2s}
+.footer-bottom{border-color:rgba(255,255,255,.14)}
+/* Inner information pages */
+.expanded-info-page,.info-page{background:var(--ivory)}
+.expanded-info-hero{min-height:540px}
+.expanded-info-hero-overlay{background:linear-gradient(90deg,rgba(8,16,42,.91),rgba(16,27,61,.68) 58%,rgba(16,27,61,.28))}
+.route-service-card,.route-destination-card,.route-values-grid article,.route-contact-grid article,.info-grid article,.info-feature{
+  border-radius:8px;box-shadow:0 14px 38px rgba(16,27,61,.055);transition:transform .22s,box-shadow .22s;
+}
+.route-service-card:hover,.route-destination-card:hover,.route-values-grid article:hover,.info-grid article:hover{
+  transform:translateY(-3px);box-shadow:var(--fly-shadow)
+}
+.route-callout,.legal-note{border-radius:8px}
+.site-home-button{border-radius:4px}
+.expanded-info-footer{background:#0d1734}
+/* Travel Hub */
+.travel-hub-page{background:var(--ivory)}
+.travel-hub-header{position:sticky;top:78px;z-index:4;background:rgba(248,247,243,.94);backdrop-filter:blur(16px);border-bottom:1px solid #e7e4dc}
+.travel-hub-brand{color:var(--navy)}
+.travel-hub-back{color:var(--teal);font-weight:700}
+.travel-hub-hero{background:radial-gradient(circle at 82% 22%,#4b422c 0%,#1b3154 31%,#0d1734 78%);padding-top:88px;padding-bottom:88px}
+.travel-hub-hero h1{font-size:clamp(46px,5.8vw,76px)}
+.travel-hub-content{gap:24px}
+.travel-hub-card,.travel-hub-help,.visa-readiness-form,.visa-resource-grid article,.visa-readiness-result{
+  border-radius:8px;box-shadow:0 14px 40px rgba(16,27,61,.065)
+}
+.travel-hub-card{border:1px solid #e9e5dc}
+.travel-hub-task-section{border-radius:6px;overflow:hidden}
+.travel-hub-section-heading{background:#f8f7f3}
+.travel-hub-download,.travel-hub-reset,.visa-readiness-form button{border-radius:4px}
+.travel-hub-download{background:var(--navy)}
+.travel-hub-download:hover{background:var(--teal)}
+.travel-hub-help{border-top-color:var(--gold);background:#f0ede5}
+.visa-readiness-form{border:1px solid #e7e2d7}
+.visa-readiness-form select{border-radius:4px}
+.visa-readiness-result{border-radius:8px}
+.visa-resource-grid article{border-radius:8px;transition:transform .2s,box-shadow .2s}
+.visa-resource-grid article:hover{transform:translateY(-3px);box-shadow:var(--fly-shadow)}
+/* Chat assistant */
+.flyamor-chat-panel{border:1px solid #e5e0d4!important;border-radius:14px!important;box-shadow:0 24px 70px rgba(8,17,43,.22)!important;overflow:hidden}
+.flyamor-chat-header{background:linear-gradient(120deg,#101b3d,#24395f)!important}
+.flyamor-chat-launcher{border-radius:999px!important;background:var(--navy)!important;box-shadow:0 12px 30px rgba(16,27,61,.24)!important}
+.flyamor-chat-compose input{border-radius:8px!important}
+@media(max-width:800px){
+ .site-header{height:70px;padding-inline:6%}
+ .travel-hub-header{top:70px}
+ .hero{height:690px;min-height:600px}
+ .hero-content{left:7%;right:7%;max-width:560px}
+ .intro{padding-top:78px;padding-bottom:78px}
+ .section-wrap{padding-inline:7%}
+ .destinations-section,.journey-planner,.promise-section{border-radius:0}
+ .contact-section{padding-block:75px}
+}
+@media(max-width:560px){
+ .site-header{height:66px}
+ .wordmark img{width:128px}
+ .travel-hub-header{top:66px}
+ .hero{min-height:620px}
+ .hero h1{font-size:clamp(44px,12vw,62px)}
+ .hero-actions{align-items:flex-start;flex-direction:column;gap:18px}
+ .hero-modern-panel{border-radius:7px}
+ .travel-hub-hero{padding-top:60px;padding-bottom:58px}
+ .travel-hub-card{border-radius:7px}
+ .flyamor-chat-panel{width:min(360px,calc(100vw - 28px))!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .service-card,.destination-card .photo,.signature-card .photo,.route-service-card,.route-destination-card,.route-values-grid article,.info-grid article,.visa-resource-grid article{transition:none!important}
+}
